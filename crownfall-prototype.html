@@ -69,6 +69,73 @@ nav.bottom svg{width:20px;height:20px}
 ul.clean{list-style:none;margin:0;padding:0}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stat-box{border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.85);padding:8px}
+/* ---- Premium motion layer: animated battle, forge, city life, story scenes ---- */
+.stage{position:relative;overflow:hidden}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes shimmerMove{from{background-position:180% 0}to{background-position:-80% 0}}
+@keyframes sparkleFloat{0%{opacity:0;transform:translateY(12px) scale(.6)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translateY(-48px) scale(1.15)}}
+@keyframes lungeR{0%{transform:translateX(0)}35%{transform:translateX(48px) scale(1.05)}60%{transform:translateX(38px)}100%{transform:translateX(0)}}
+@keyframes lungeL{0%{transform:translateX(0)}35%{transform:translateX(-48px) scale(1.05)}60%{transform:translateX(-38px)}100%{transform:translateX(0)}}
+@keyframes hitShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-1.6deg)}40%{transform:translateX(7px)}60%{transform:translateX(-5px) rotate(1deg)}80%{transform:translateX(3px)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.14)}32%{transform:translate(-50%,-12px) scale(1)}100%{opacity:0;transform:translate(-50%,-62px) scale(.98)}}
+@keyframes bannerIn{0%{opacity:0;transform:translate(-50%,-16px) scale(.92)}18%{opacity:1;transform:translate(-50%,0) scale(1.04)}30%{transform:translate(-50%,0) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+@keyframes glowPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes ringPulse{0%{box-shadow:0 6px 16px rgba(35,60,96,.35),0 0 0 0 rgba(232,207,150,.8)}100%{box-shadow:0 6px 16px rgba(35,60,96,.35),0 0 0 15px rgba(232,207,150,0)}}
+@keyframes emberRise{0%{opacity:0;transform:translateY(0) translateX(0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translateY(-200px) translateX(var(--drift,14px)) scale(.35)}}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes choiceIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes forgeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@keyframes morphSettle{0%{transform:scale(1.07);filter:brightness(1.55) saturate(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-12px) rotate(0deg)}100%{opacity:0;transform:translateY(260px) rotate(330deg)}}
+@keyframes activeGlow{0%,100%{box-shadow:0 0 0 2px #e8cf96,0 10px 26px rgba(169,130,63,.5)}50%{box-shadow:0 0 0 3.5px #fff2cf,0 14px 34px rgba(169,130,63,.75)}}
+@keyframes chargePulse{0%,100%{box-shadow:0 0 0 2px rgba(170,73,62,.55),0 14px 30px rgba(35,60,96,.4)}50%{box-shadow:0 0 0 5px rgba(220,80,60,.85),0 14px 34px rgba(170,73,62,.55)}}
+.tab-in{animation:tabIn .38s cubic-bezier(.22,1,.36,1) both}
+.fig{position:absolute;z-index:5;text-align:center;transition:opacity .4s,filter .4s}
+.fig .portrait{border:2.5px solid #c5a46d;border-radius:16px 16px 10px 10px;box-shadow:0 14px 30px rgba(35,60,96,.42),inset 0 0 0 2px rgba(255,255,255,.65);background-repeat:no-repeat;position:relative;overflow:hidden;background-color:#e9dfc8}
+.fig .plate{margin-top:5px;background:linear-gradient(180deg,rgba(255,253,246,.97),rgba(253,240,213,.97));border:1.5px solid #c5a46d;border-radius:10px;padding:4px 6px 6px;box-shadow:0 6px 16px rgba(35,60,96,.3)}
+.fig.idle{animation:bob 2.8s ease-in-out infinite}
+.fig.acting-r{animation:lungeR .62s cubic-bezier(.22,1,.36,1)}
+.fig.acting-l{animation:lungeL .62s cubic-bezier(.22,1,.36,1)}
+.fig.hit{animation:hitShake .55s ease-in-out}
+.fig.hit .portrait::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,90,70,.55),rgba(170,73,62,.22) 72%);animation:glowPulse .55s ease-out}
+.fig.active-fig .portrait{animation:activeGlow 1.6s ease-in-out infinite;border-color:#e8cf96}
+.fig.charging .portrait{animation:chargePulse 1.1s ease-in-out infinite;border-color:#dc503c}
+.fig.acted{filter:saturate(.7) brightness(.97)}
+.fig.fallen{opacity:.55;filter:grayscale(.85)}
+.fig.fallen .portrait{transform:rotate(-5deg)}
+.fig .movetag{position:absolute;left:50%;top:-13px;transform:translateX(-50%);z-index:7;background:linear-gradient(180deg,#e8cf96,#c5a46d);color:#2a1e08;font-size:10px;font-weight:900;letter-spacing:.1em;border:1.5px solid #96702c;border-radius:999px;padding:2px 9px;white-space:nowrap;box-shadow:0 5px 14px rgba(169,130,63,.5)}
+.mini-bar{height:7px;border-radius:999px;background:rgba(35,60,96,.22);border:1px solid rgba(169,130,63,.55);overflow:hidden;position:relative}
+.mini-fill{height:100%;border-radius:999px;transition:width .85s cubic-bezier(.22,1,.36,1)}
+.shield-fill{position:absolute;top:0;left:0;height:100%;background:repeating-linear-gradient(115deg,rgba(150,210,255,.95) 0 6px,rgba(90,160,240,.95) 6px 12px);border-radius:999px;transition:width .85s cubic-bezier(.22,1,.36,1)}
+.floater{position:absolute;z-index:40;pointer-events:none;font-weight:900;font-size:24px;text-shadow:0 2px 0 rgba(255,255,255,.92),0 4px 14px rgba(35,60,96,.45);animation:floatUp 1.3s cubic-bezier(.22,1,.36,1) forwards;white-space:nowrap}
+.floater.dmg{color:#c0392b}.floater.crit{color:#e67e22;font-size:33px}.floater.heal{color:#1e7a4c}.floater.shield{color:#2471a3;font-size:19px}.floater.info{color:#8a6a2f;font-size:16px;text-transform:uppercase;letter-spacing:.08em}.floater.gold{color:#a9823f}
+.turn-banner{position:absolute;z-index:35;left:50%;top:54px;transform:translateX(-50%);background:linear-gradient(180deg,#2e4a73,#233c60);color:#f7ead0;border:2px solid #c5a46d;border-radius:999px;padding:7px 26px;font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 14px 34px rgba(35,60,96,.5);animation:bannerIn 1.6s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none;white-space:nowrap;max-width:94%}
+.spark{position:absolute;bottom:7%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f2b544 60%,rgba(242,181,68,0));pointer-events:none;animation:emberRise var(--dur,2.6s) ease-out infinite;z-index:6}
+.sparkle{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#ffffff,#ffe9a8 55%,rgba(255,233,168,0));pointer-events:none;animation:sparkleFloat var(--dur,4s) ease-in-out infinite;z-index:4}
+.pennant{position:absolute;top:0;width:32px;height:62px;background:linear-gradient(90deg,transparent 43%,rgba(232,207,150,.9) 43%,rgba(232,207,150,.9) 57%,transparent 57%),linear-gradient(180deg,#1e7a4c,#14532d);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform-origin:top center;animation:sway 4.2s ease-in-out infinite;z-index:4;pointer-events:none}
+.shimmer-band{position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 50%,transparent 68%);background-size:260% 100%;animation:shimmerMove 5.5s linear infinite;z-index:3}
+.hotspot-pips{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.hotspot-pips .diamond{width:8px;height:8px}
+.hotspot-ready{animation:ringPulse 1.6s ease-out infinite}
+.dialogue-box{position:absolute;left:10px;right:10px;bottom:10px;z-index:8;display:flex;gap:10px;align-items:flex-start;background:linear-gradient(165deg,rgba(255,253,246,.97),rgba(253,240,213,.95));border:1.5px solid #c5a46d;border-radius:14px;padding:10px 12px;box-shadow:0 16px 36px rgba(35,60,96,.35)}
+.dialogue-box.static{position:relative;left:auto;right:auto;bottom:auto}
+.dialogue-box .speaker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:#a9823f}
+.choice-card{width:100%;text-align:left;border-radius:14px;padding:14px 16px;transition:transform .18s,box-shadow .18s,filter .18s;animation:choiceIn .5s cubic-bezier(.22,1,.36,1) both}
+.choice-card:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.choice-card .ct{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-size:21px;font-weight:700;display:block;line-height:1.15}
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-65%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s;pointer-events:none}
+.btn-gold:hover:not(:disabled)::after{left:125%}
+.forge-stage .weapon-layer{position:absolute;inset:0;background-repeat:no-repeat;transition:opacity .95s ease,background-position .8s ease}
+.forge-hammering{animation:forgeShake .16s linear infinite}
+.forge-morph{animation:morphSettle 1.05s cubic-bezier(.22,1,.36,1) both}
+.forge-glowband{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 72% at 50% 44%,rgba(255,205,110,.52),transparent 70%);animation:glowPulse 2.2s ease-in-out infinite;z-index:3}
+.confetti{position:absolute;top:-8px;width:8px;height:13px;border-radius:2px;pointer-events:none;animation:confettiFall var(--dur,1.9s) ease-in forwards;z-index:5}
+.reward-big{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.crest{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;border:2.5px solid #e8cf96;box-shadow:0 8px 20px rgba(35,60,96,.35);flex-shrink:0}
+.log-latest{border-left:3px solid #c29a4e;background:rgba(253,240,213,.75);border-radius:0 8px 8px 0;padding-left:8px!important;font-weight:600}
+@media(prefers-reduced-motion:reduce){.fig.idle,.pennant,.sparkle,.spark,.shimmer-band,.forge-glowband,.hotspot-ready,.fig.active-fig .portrait,.fig.charging .portrait,.forge-hammering{animation:none}.fig.acting-r,.fig.acting-l,.fig.hit,.floater,.turn-banner,.forge-morph,.confetti{animation-duration:.01s}.tab-in,.choice-card{animation:none}.btn-gold::after{display:none}.mini-fill,.shield-fill,.forge-stage .weapon-layer{transition:none}}
 </style>
 </head>
 <body>
@@ -335,8 +402,14 @@ if(win){draft.gold+=60;draft.materials+=5;rewardsText="Emergency contract comple
 else{draft.gold+=30;draft.materials+=2;rewardsText="The escort failed, but the farmers pay a reduced gratitude: +30 gold, +2 materials. This counts toward the weekly recovery cap.";}}
 payDeferredIfPossible(draft,notes);return{notes:notes,rewardsText:rewardsText};}
 if(win){var scale=1+(cs.wins-1)*0.08;var g2=Math.round(b.contract.rewardGold*scale),m2=Math.round(b.contract.rewardMaterials*scale);
+var ironR=null;draft.rivals.forEach(function(r){if(r.id==="iron")ironR=r;});
+var bidBonus=(b.contract.id==="defense"&&ironR&&ironR.influence>=55)?20:0;
+if(bidBonus)g2+=bidBonus;
 draft.gold+=g2;draft.materials+=m2;draft.reputation+=b.contract.rewardRep;draft.influence=Math.min(100,draft.influence+4);draft.boardWins+=1;
-rewardsText="+"+g2+" gold · +"+m2+" materials · +"+b.contract.rewardRep+" reputation · influence +4 (now "+draft.influence+").";
+rewardsText="+"+g2+" gold · +"+m2+" materials · +"+b.contract.rewardRep+" reputation · influence +4 (now "+draft.influence+")."+(bidBonus?" Includes the +20G bidding-war bonus — Iron Covenant wanted this gate.":"");
+if((b.contract.id==="defense"||b.contract.id==="mine-clear")&&ironR){ironR.influence=Math.max(0,ironR.influence-3);
+notes.push("Iron Covenant was bidding on this work — denied. Their Hollow Woods influence falls to "+ironR.influence+".");
+addNews(draft,"Ravenwood took the "+(b.contract.id==="defense"?"Millbrook gate":"Sunken Mine")+" work Iron Covenant was bidding on. Their influence slips to "+ironR.influence+".");}
 if(b.contract.boss){draft.bossDone=b.contract.id;draft.legacy+=10;rewardsText+=" Legacy +10.";
 addNews(draft,b.contract.id==="guardian-destroy"?"Ravenwood destroyed the Hollow Gate Guardian. Iron Covenant takes note; Golden Pact asks about the ore.":"Ravenwood sealed the Hollow Gate. Whatever sleeps behind it, sleeps still — and the guild knows the way back.");}
 var drop2=nextDrop(draft);if(drop2)notes.push(drop2);
@@ -370,6 +443,7 @@ if(def&&teamOk){savedBattle.contract=def;
 savedBattle.roundsSurvived=savedBattle.roundsSurvived||0;
 savedBattle.actionsTaken=savedBattle.actionsTaken||0;
 battle=savedBattle;battleApplied=false;
+fx={acting:null,floaters:[],banner:"Resumed · Round "+battle.round,hitEnemy:false,hitHeroes:[]};
 notice="Battle resumed exactly where you left it — round "+battle.round+", "+def.enemy+" at "+fmt(battle.enemyHp)+" HP. Preparation already spent stays spent.";}
 else game.activeBattle=null;}
 if(!battle&&game.pendingPrep){/* Legacy save from before battle persistence: nothing to resume. */
@@ -390,20 +464,107 @@ function chips(list){return '<div class="chips">'+list.map(function(c){return '<
 function renderHeader(){document.getElementById("header").innerHTML=
 '<div class="hrow"><img src="'+IMG.city+'" alt="" /><div><div class="hname font-display">Ravenwood Guild</div>'+
 '<div class="hsub">Week '+game.week+' · '+game.heroes.length+' hero'+(game.heroes.length===1?"":"es")+' · Influence '+game.influence+'</div></div></div>'+
-'<div class="pills"><span class="chip" title="Gold"><span aria-hidden="true">🪙</span>'+fmt(game.gold)+'</span>'+
-'<span class="chip" title="Materials"><span aria-hidden="true">◆</span>'+fmt(game.materials)+'</span>'+
-'<span class="chip" title="Reputation"><span aria-hidden="true">★</span>'+fmt(game.reputation)+'</span></div>';}
+'<div class="pills"><span class="chip" title="Gold"><span aria-hidden="true">🪙</span><span id="hdr-gold">'+fmt(game.gold)+'</span></span>'+
+'<span class="chip" title="Materials"><span aria-hidden="true">◆</span><span id="hdr-materials">'+fmt(game.materials)+'</span></span>'+
+'<span class="chip" title="Reputation"><span aria-hidden="true">★</span><span id="hdr-reputation">'+fmt(game.reputation)+'</span></span></div>';}
 var TABS=[{id:"guild",label:"Guild",icon:"M4 21 V10 L12 4 L20 10 V21 H14 V15 H10 V21 Z"},{id:"heroes",label:"Heroes",icon:"M12 4 a3.5 3.5 0 1 1 0.1 0 M5 21 C5 16 8.5 14 12 14 C15.5 14 19 16 19 21"},{id:"contracts",label:"Contracts",icon:"M6 3 H18 V21 H6 Z M9 8 H15 M9 12 H15 M9 16 H13"},{id:"forge",label:"Forge",icon:"M6 3 H18 L16 9 H8 Z M12 9 V15 M7 21 H17 M9 15 H15 V21 H9 Z"},{id:"journal",label:"Journal",icon:"M12 21 a9 9 0 1 1 0.1 0 M3 12 H21 M12 3 C15 7 15 17 12 21 C9 17 9 7 12 3"}];
 function renderNav(){document.getElementById("nav").innerHTML=TABS.map(function(t){
 return '<button type="button" data-act="tab" data-id="'+t.id+'" aria-label="'+t.label+'"'+(tab===t.id?' aria-current="page"':"")+' class="'+(tab===t.id&&!battle?"active":"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="'+t.icon+'"/></svg>'+t.label+'</button>';}).join("");}
 function renderToast(){document.getElementById("toast").innerHTML=notice?'<div role="status" class="toast rise-in">'+esc(notice)+'</div>':"";}
 /* Restoration: 0% in the ruins, rising with every building level founded/upgraded (max 9). */
+/* ---------- Premium FX layer: battle animation, floaters, count-ups ----------
+   Pure presentation. fx is computed from a before/after battle snapshot, read
+   once by renderBattle (lunge/hit classes), then consumed by applyFx after
+   the DOM update (floating numbers + turn banner). Nothing here is saved. */
+var fx=null,forgeFx=null,forgeTimers=[],cityFx=false,forgeBurst=false,tabChanged=false,headerShown=null;
+function reducedMotion(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}}
+function snapshotBattle(b){var s={enemyHp:b.enemyHp,caravanHp:b.caravanHp,round:b.round,logLen:b.log.length,team:{}};
+b.team.forEach(function(c){s.team[c.heroId]={hp:c.hp,shield:c.shield};});return s;}
+function battleFxFrom(before,b,actor){
+var floaters=[],newLog=b.log.slice(before.logLen).join(" ");
+var enemyDmg=Math.round(before.enemyHp-b.enemyHp);
+if(enemyDmg>0)floaters.push({anchor:"enemy",text:"-"+enemyDmg+(newLog.indexOf("CRIT")>=0?" CRIT":""),cls:newLog.indexOf("CRIT")>=0?"crit":"dmg"});
+if(newLog.indexOf("Mark:")>=0)floaters.push({anchor:"enemy",text:"Marked +25%",cls:"info"});
+if(newLog.indexOf("Armor-Break stack")>=0||newLog.indexOf("Titan impact")>=0)floaters.push({anchor:"enemy",text:"Armor Break",cls:"info"});
+if(newLog.indexOf("interrupts the charged")>=0)floaters.push({anchor:"enemy",text:"Interrupted!",cls:"info"});
+if(newLog.indexOf("Oathguard Shield")>=0)floaters.push({anchor:"hero-"+actor,text:"Taunting",cls:"info"});
+b.team.forEach(function(c){var prev=before.team[c.heroId];if(!prev)return;
+var dh=Math.round(c.hp-prev.hp),ds=Math.round(c.shield-prev.shield);
+if(dh<0)floaters.push({anchor:"hero-"+c.heroId,text:""+dh,cls:"dmg"});
+else if(dh>0)floaters.push({anchor:"hero-"+c.heroId,text:"+"+dh,cls:"heal"});
+if(ds>0)floaters.push({anchor:"hero-"+c.heroId,text:"🛡 +"+ds,cls:"shield"});
+if(c.hp<=0&&prev.hp>0)floaters.push({anchor:"hero-"+c.heroId,text:"Fallen",cls:"info"});});
+if(b.caravanMaxHp>0&&b.caravanHp<before.caravanHp)floaters.push({anchor:"caravan",text:"-"+Math.round(before.caravanHp-b.caravanHp),cls:"dmg"});
+var banner=null;
+if(b.finished==="win")banner="Victory";
+else if(b.finished==="lose")banner="Defeat";
+else if(b.choicePending)banner="Choose";
+else if(newLog.indexOf("unleashes")>=0)banner=b.contract.charged;
+else if(b.round!==before.round)banner="Round "+b.round;
+return{acting:actor,floaters:floaters,banner:banner,hitEnemy:enemyDmg>0,
+hitHeroes:b.team.filter(function(c){var p=before.team[c.heroId];return p&&c.hp<p.hp;}).map(function(c){return c.heroId;})};}
+function burst(container,n,kind){if(!container||reducedMotion())return;
+for(var i=0;i<n;i++){(function(i){var s=document.createElement("span");
+s.className=kind==="confetti"?"confetti":"spark";
+s.style.left=(6+Math.random()*88)+"%";
+s.style.setProperty("--dur",(1.7+Math.random()*1.7)+"s");
+s.style.setProperty("--drift",Math.round(Math.random()*76-38)+"px");
+s.style.animationDelay=(Math.random()*0.55)+"s";
+if(kind==="confetti")s.style.background=["#c5a46d","#1e7a4c","#2e5f9e","#e8cf96","#aa493e"][i%5];
+container.appendChild(s);
+setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},4600);})(i);}}
+function applyFx(){
+if(cityFx){cityFx=false;burst(document.querySelector("[data-city-stage]"),18,"spark");}
+if(forgeBurst){forgeBurst=false;burst(document.querySelector("[data-forge-stage]"),26,"spark");}
+if(!fx)return;var f=fx;fx=null;
+var stage=document.querySelector("[data-battle-stage]");if(!stage)return;
+if(f.banner){var bn=document.createElement("div");bn.className="turn-banner";bn.textContent=f.banner;
+stage.appendChild(bn);
+setTimeout(function(){if(bn.parentNode)bn.parentNode.removeChild(bn);},1750);}
+f.floaters.forEach(function(fl,i){
+var anchor=stage.querySelector('[data-anchor="'+fl.anchor+'"]');if(!anchor)return;
+var el=document.createElement("div");el.className="floater "+fl.cls;el.textContent=fl.text;
+el.style.left=(anchor.offsetLeft+anchor.offsetWidth/2+(Math.random()*34-17))+"px";
+el.style.top=Math.max(4,anchor.offsetTop-16-i*5)+"px";
+el.style.animationDelay=(i*0.13)+"s";stage.appendChild(el);
+setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2400);});}
+function countUp(el,from,to,dur){if(!el)return;
+if(reducedMotion()||from===to){el.textContent=fmt(to);return;}
+var start=null;
+function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/(dur||900));
+var eased=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*eased);
+if(p<1)requestAnimationFrame(step);}
+requestAnimationFrame(step);}
+function animateHeader(){
+var cur={gold:game.gold,materials:game.materials,reputation:game.reputation};
+if(!headerShown){headerShown=cur;return;}
+[["hdr-gold","gold"],["hdr-materials","materials"],["hdr-reputation","reputation"]].forEach(function(pair){
+if(headerShown[pair[1]]!==cur[pair[1]])countUp(document.getElementById(pair[0]),headerShown[pair[1]],cur[pair[1]],850);});
+headerShown=cur;}
+function animateReportRewards(){
+if(!report||report.animated)return;report.animated=true;
+var sheet=document.querySelector("#overlay .sheet");if(!sheet)return;
+sheet.querySelectorAll("[data-countup]").forEach(function(el){
+countUp(el,0,parseInt(el.getAttribute("data-countup"),10)||0,1050);});
+if(report.battle&&report.battle.finished==="win")burst(sheet,26,"confetti");}
+function sparksHtml(n,baseLeft,spread){var h="";
+for(var i=0;i<n;i++){var left=baseLeft+((i*37)%Math.max(1,spread));
+h+='<span class="spark" aria-hidden="true" style="left:'+left+'%;--dur:'+(2.2+(i%5)*0.55)+'s;--drift:'+((i%7)-3)*13+'px;animation-delay:'+(i*0.34)+'s"></span>';}
+return h;}
+function sparklesHtml(n){var h="";
+for(var i=0;i<n;i++){h+='<span class="sparkle" aria-hidden="true" style="left:'+(6+(i*41)%86)+'%;top:'+(18+(i*29)%52)+'%;--dur:'+(3.4+(i%4)*0.9)+'s;animation-delay:'+(i*0.47)+'s"></span>';}
+return h;}
+function dialogueBox(speakerId,lines,staticBox){
+var thumb=speakerId?heroImage(speakerId,"height:56px;width:44px;flex-shrink:0;border-radius:10px;border:2px solid #c5a46d;"):"";
+return '<div class="dialogue-box'+(staticBox?" static":"")+'">'+thumb+'<div style="min-width:0">'
++lines.map(function(l){return '<p style="margin:2px 0;font-size:14.5px;line-height:1.38"><span class="speaker">'+esc(l[0])+'</span><br><span style="color:#33415c">“'+esc(l[1])+'”</span></p>';}).join("")
++'</div></div>';}
 function restorationPct(){var total=game.buildings.tavern+game.buildings.blacksmith+game.buildings.academy;return Math.round(total/9*100);}
 /* Building facade treatment changes visibly per level: rubble → timber → ivory/blue → gilded. */
 function buildingFacade(def,level,height){
 var roofs=["linear-gradient(180deg,#8a8378,#6f695e)","linear-gradient(180deg,#a4713e,#7d5527)","linear-gradient(180deg,#2e5f9e,#1f4472)","linear-gradient(180deg,#e8cf96,#a9823f)"];
 var walls=["repeating-linear-gradient(90deg,#b8b0a0 0 14px,#9d9584 14px 18px)","repeating-linear-gradient(90deg,#e6d3ae 0 16px,#c8ab7a 16px 20px)","repeating-linear-gradient(90deg,#fffaf0 0 16px,#d8c9a3 16px 20px)","repeating-linear-gradient(90deg,#fffdf6 0 16px,#c5a46d 16px 20px)"];
-var banners=level===0?"":'<span style="position:absolute;top:34%;left:12%;width:14px;height:'+(18+level*8)+'px;background:linear-gradient(180deg,#1e7a4c,#14532d);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)"></span><span style="position:absolute;top:34%;right:12%;width:14px;height:'+(18+level*8)+'px;background:linear-gradient(180deg,#1e7a4c,#14532d);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)"></span>';
+var banners=level===0?"":'<span style="position:absolute;top:34%;left:12%;width:14px;height:'+(18+level*8)+'px;background:linear-gradient(180deg,#1e7a4c,#14532d);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);animation:sway 4s ease-in-out infinite;transform-origin:top center"></span><span style="position:absolute;top:34%;right:12%;width:14px;height:'+(18+level*8)+'px;background:linear-gradient(180deg,#1e7a4c,#14532d);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);animation:sway 4s ease-in-out infinite;transform-origin:top center"></span>';
 var windows="";for(var i=0;i<level+1;i++)windows+='<span style="position:absolute;bottom:18%;left:'+(18+i*22)+'%;width:12px;height:18px;border-radius:6px 6px 2px 2px;background:'+(level===0?"#5d574c":"linear-gradient(180deg,#bfe3f7,#5e9ee0)")+';box-shadow:inset 0 0 0 2px '+(level>=3?"#c5a46d":"rgba(90,70,40,.45)")+'"></span>';
 return '<div aria-hidden="true" style="position:relative;height:'+height+'px;overflow:hidden;background:'+walls[level]+'">'
 +'<div style="position:absolute;left:-4%;right:-4%;top:0;height:34%;background:'+roofs[level]+';clip-path:polygon(8% 100%,50% 8%,92% 100%)"></div>'
@@ -427,16 +588,36 @@ return '<section id="building-detail" class="gold-frame" style="margin-top:12px;
 :'<p class="small" style="font-weight:600;color:var(--emerald)">Prototype maximum reached.</p>')
 :'<p class="small dim">This site is still rubble. The first foundation is chosen in Quest 2, A Home in Ruins — then buildings are managed here and below.</p>')
 +'</div></section>';}
+function rivalPower(r){return Math.round(r.gold/10+r.roster*25+r.influence);}
+function rivalNextMove(r){var w=game.week%3;
+if(r.id==="iron")return w===1?"Scouts: Iron Covenant will take the Millbrook defense contract this week (+160G, influence up, yours down).":w===2?"Scouts: Iron Covenant is funding a region move (40G) — influence up.":"Scouts: Iron Covenant will clear a mine contract (+120G, +10M).";
+return w===1?"Scouts: Golden Pact caravans return this week — materials price rises to 12G. Buy before the week turns.":w===2?"Scouts: Golden Pact invests in production — materials price eases to 9G.":"Scouts: Golden Pact hires a river-road escort — materials back to 10G.";}
+function newsTag(text){
+if(text.indexOf("Materials price")>=0||text.indexOf("Materials back")>=0)return["Price move","bad"];
+if(text.indexOf("influence")>=0||text.indexOf("Influence")>=0)return["Influence",""];
+if(text.indexOf("released a hero")>=0)return["Roster","bad"];
+if(text.indexOf("contract")>=0)return["Contract",""];
+if(text.indexOf("joined the")>=0)return["Transfer",""];
+return["World",""];}
 function renderGuild(){var wages=weeklyWages(game),locked=game.deferredWages>0,h="";
 var restore=restorationPct();
 var cityFilter="saturate("+(0.82+restore/100*0.28).toFixed(2)+") brightness("+(0.98+restore/100*0.06).toFixed(2)+")";
+var canManage=["door","free"].indexOf(game.stage)>=0;
 var hotspots=[{id:"tavern",left:"4%",top:"46%",transform:"translateY(-50%)"},{id:"academy",left:"50%",top:"26%",transform:"translate(-50%,-50%)"},{id:"blacksmith",right:"4%",top:"46%",transform:"translateY(-50%)"}];
-h+='<section class="gold-frame" style="margin-top:12px;overflow:hidden;position:relative" aria-label="Guild city, restoration '+restore+' percent. Tap a building to manage it.">'
+h+='<section class="gold-frame" data-city-stage="1" style="margin-top:12px;overflow:hidden;position:relative" aria-label="Guild city, restoration '+restore+' percent. Tap a building to manage it.">'
 +'<img src="'+IMG.city+'" alt="" aria-hidden="true" style="height:340px;width:100%;object-fit:cover;object-position:50% 38%;filter:'+cityFilter+'" />'
 +(restore<100?'<img src="'+IMG.cityRuins+'" alt="'+(restore<25?"The guild courtyard in ruins: broken blue roofs, scaffolding, rubble and a dry cracked fountain where the city will rise again":"The guild city under restoration: scaffolding and rubble giving way to ivory stone, royal blue roofs and emerald banners")+'" style="position:absolute;left:0;right:0;top:0;height:340px;width:100%;object-fit:cover;object-position:50% 38%;opacity:'+((100-restore)/100).toFixed(2)+';transition:opacity .8s" />'
 :'<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Fully restored sunlit guild city: ivory stone, royal blue roofs, emerald banners, a busy market and a working blacksmith.</span>')
++(restore>0?'<span class="pennant" aria-hidden="true" style="left:7%;opacity:'+(0.35+restore/100*0.65).toFixed(2)+'"></span>'
++'<span class="pennant" aria-hidden="true" style="right:7%;animation-delay:1.3s;opacity:'+(0.35+restore/100*0.65).toFixed(2)+'"></span>'
++'<span class="pennant" aria-hidden="true" style="left:46%;height:48px;width:26px;animation-delay:2.1s;opacity:'+(restore/100).toFixed(2)+'"></span>'
++'<div class="shimmer-band" aria-hidden="true" style="left:32%;right:32%;top:30%;height:38%;opacity:'+(restore/100).toFixed(2)+'"></div>'
++'<div aria-hidden="true" style="position:absolute;inset:0;opacity:'+(restore/100).toFixed(2)+'">'+sparklesHtml(9)+'</div>':"")
 +hotspots.map(function(spot){var def=buildingDef(spot.id),level=game.buildings[spot.id];
-return '<button type="button" data-act="building-hotspot" data-id="'+spot.id+'" aria-label="Open '+def.name+', '+def.tiers[level]+', level '+level+' of 3" aria-pressed="'+(ui.selectedBuilding===spot.id)+'" style="position:absolute;z-index:3;top:'+spot.top+';'+(spot.left?"left:"+spot.left+";":"right:"+spot.right+";")+'transform:'+spot.transform+';min-height:44px;border-radius:999px;border:2px solid '+(ui.selectedBuilding===spot.id?"#fff":"#c5a46d")+';background:'+(level===0?"rgba(70,64,54,.88)":level===1?"rgba(125,85,39,.92)":level===2?"rgba(31,68,114,.92)":"linear-gradient(180deg,#e8cf96,#a9823f)")+';color:'+(level>=3?"#2a1e08":"#fff")+';font-size:12px;font-weight:800;padding:8px 12px;box-shadow:0 6px 16px rgba(35,60,96,.35)">'+def.name+' · Lv '+level+'</button>';}).join("")
+var cost=level<3?def.costs[level]:null;
+var ready=canManage&&cost&&game.gold>=cost.gold&&game.materials>=cost.materials&&!locked;
+var pips='<span class="hotspot-pips" aria-hidden="true">'+[0,1,2].map(function(i){return '<span class="diamond'+(i<level?" on":"")+'"></span>';}).join("")+'</span>';
+return '<button type="button" data-act="building-hotspot" data-id="'+spot.id+'" aria-label="Open '+def.name+', '+def.tiers[level]+', level '+level+' of 3'+(ready?", upgrade affordable":"")+'" aria-pressed="'+(ui.selectedBuilding===spot.id)+'" class="'+(ready?"hotspot-ready":"")+'" style="position:absolute;z-index:3;top:'+spot.top+';'+(spot.left?"left:"+spot.left+";":"right:"+spot.right+";")+'transform:'+spot.transform+';min-height:44px;border-radius:999px;border:2px solid '+(ui.selectedBuilding===spot.id?"#fff":"#c5a46d")+';background:'+(level===0?"rgba(70,64,54,.88)":level===1?"rgba(125,85,39,.92)":level===2?"rgba(31,68,114,.92)":"linear-gradient(180deg,#e8cf96,#a9823f)")+';color:'+(level>=3?"#2a1e08":"#fff")+';font-size:12px;font-weight:800;padding:8px 12px;box-shadow:0 6px 16px rgba(35,60,96,.35)">'+def.name+' · Lv '+level+pips+(ready?' <span aria-hidden="true">⬆</span>':"")+'</button>';}).join("")
 +'<div style="position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(to top,#fffaf0,rgba(255,250,240,.92),transparent);padding:64px 16px 12px">'
 +'<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px"><div>'
 +'<h1 class="font-display" style="font-size:30px;font-weight:700;line-height:1;margin:0">Ravenwood Guild</h1>'
@@ -447,39 +628,42 @@ return '<button type="button" data-act="building-hotspot" data-id="'+spot.id+'" 
 +bar(restore,100,"#c29a4e","Guild restoration")+'</div></div></section>';
 h+=buildingDetailPanel();
 if(game.stage==="seal"){
-h+='<section class="panel" style="margin-top:16px;overflow:hidden" aria-label="Chapter I quest 1 The Last Seal"><div class="grid" style="gap:0">'
-+heroImage("ilyra","height:224px;")
-+'<div style="padding:16px"><div class="kicker">Chapter I · Quest 1 of 4</div>'
-+'<h2 class="font-display" style="font-size:30px;font-weight:700;margin:4px 0 0">The Last Seal</h2>'
-+'<p class="small dim">The Council is burning the guild archive in broad daylight. Ilyra holds the courtyard door. You have control — now.</p>'
-+dialogue([["Ilyra","They're not here to question us. They're here to erase us."],["Council Captain","By order of the Council, this guild no longer exists."],["Ilyra","Then why are you burning paper, Captain? Dead guilds don't need fires."]])
-+'<div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="small"><strong>Formation:</strong></span>'
+h+='<section class="panel" style="margin-top:16px;overflow:hidden" aria-label="Chapter I quest 1 The Last Seal">'
++'<div class="stage">'+heroImage("ilyra","height:340px;")
++'<div style="position:absolute;left:0;right:0;top:0;background:linear-gradient(to bottom,rgba(35,60,96,.72),transparent);padding:12px 16px 44px;color:#fff">'
++'<div class="kicker" style="color:#e2c98f">Chapter I · Quest 1 of 4</div>'
++'<h2 class="font-display" style="font-size:32px;font-weight:700;line-height:1.05;margin:2px 0 0">The Last Seal</h2></div>'
++dialogueBox("ilyra",[["Ilyra","They're not here to question us. They're here to erase us."],["Council Captain","By order of the Council, this guild no longer exists."],["Ilyra","Then why are you burning paper, Captain? Dead guilds don't need fires."]])
++'</div><div style="padding:16px">'
++'<p class="small dim" style="margin-top:0">The Council is burning the guild archive in broad daylight. Ilyra holds the courtyard door. You have control — now.</p>'
++'<div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="small"><strong>Formation:</strong></span>'
 +["front","back"].map(function(pos){return '<button type="button" data-act="ilyra-pos" data-id="'+pos+'" aria-label="Ilyra '+pos+' row" aria-pressed="'+(ui.ilyraPos===pos)+'" class="'+(ui.ilyraPos===pos?"btn-gold":"btn-ghost")+'" style="padding:8px 16px;font-size:14px;text-transform:capitalize">'+pos+' row'+(pos==="front"?" (+10% DEF)":" (−15% damage taken)")+'</button>';}).join("")
 +'</div><p class="muted-sm" style="margin-top:8px">Tactics: Oathguard Shield caps at 30% of max HP. Radiant Rebuke exploits their Holy weakness. In round 3, fire reaches the second floor — and you will have to choose.</p>'
 +'<p class="small" style="margin-top:8px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px"><strong>Win:</strong> make the archive-or-Tomas decision in round 3, then win the fight (or be dragged clear after choosing). <strong>Retreat never completes this quest and grants no XP</strong> — it stays open to retry, decision included.</p>'
-+'<button type="button" data-act="begin-seal" class="btn-gold" style="margin-top:16px;width:100%;padding:12px 20px;font-size:16px">Begin the battle</button>'
-+'</div></div></section>';}
++'<button type="button" data-act="begin-seal" class="btn-gold" style="margin-top:16px;width:100%;padding:13px 20px;font-size:17px">⚔ Begin the battle</button>'
++'</div></section>';}
 if(game.stage==="ruins"){
 h+='<section class="panel" style="margin-top:16px;padding:16px" aria-label="Chapter I quest 2 A Home in Ruins">'
 +'<div class="kicker">Chapter I · Quest 2 of 4</div><h2 class="font-display" style="font-size:30px;font-weight:700;margin:4px 0 0">A Home in Ruins</h2>'
 +'<p class="small dim">An abandoned mill yard. Ilyra hangs the scorched banner on a broken pole. Starting treasury: <strong>'+fmt(game.gold)+' gold · '+fmt(game.materials)+' materials</strong>. Weekly wages for the current roster: <strong>'+wages+'G</strong> (accrues ⅓ per completed contract, settled weekly).</p>'
 +'<h3 style="margin:16px 0 0">1 · Lay the first foundation (free)</h3><div class="grid grid2" style="margin-top:8px">'
-+["tavern","blacksmith"].map(function(id){var def=buildingDef(id);return '<button type="button" data-act="foundation" data-id="'+id+'" aria-label="Foundation '+def.name+'" aria-pressed="'+(ui.foundationPick===id)+'" class="pick'+(ui.foundationPick===id?" sel":"")+'"><span class="font-display" style="font-size:18px;font-weight:700">'+def.name+'</span><span class="small dim" style="display:block">'+buildingEffect(id,1)+'. The other building can be built later for gold + materials.</span></button>';}).join("")
++["tavern","blacksmith"].map(function(id){var def=buildingDef(id);return '<button type="button" data-act="foundation" data-id="'+id+'" aria-label="Foundation '+def.name+'" aria-pressed="'+(ui.foundationPick===id)+'" class="choice-card pick'+(ui.foundationPick===id?" sel":"")+'"><span class="ct">'+def.name+'</span><span class="small dim" style="display:block">'+buildingEffect(id,1)+'. The other building can be built later for gold + materials.</span></button>';}).join("")
 +'</div><h3 style="margin:20px 0 0">2 · The signature</h3><div style="margin-top:8px">'
-+dialogue([["Ilyra","Before I bleed for this banner again — the order that emptied Millbrook. Was that your signature?"]])+'</div><div style="margin-top:8px;display:grid;gap:8px">'
++dialogueBox("ilyra",[["Ilyra","Before I bleed for this banner again — the order that emptied Millbrook. Was that your signature?"]],true)
++'</div><div style="margin-top:10px;display:grid;gap:8px">'
 +[["honest","Yes. I signed the resource order. I never saw the evacuation page.","Ilyra trust starts at 70. Honesty now means a harder test later: you promised her the truth."],
 ["guarded","I signed what I was given. That's all I'll say.","Ilyra trust starts at 55. Walls now, flexibility later."],
-["deflect","Ask me when we have proof, not rumors.","Ilyra trust starts at 40. She keeps her shield — for now."]].map(function(o){
-return '<button type="button" data-act="signature" data-id="'+o[0]+'" aria-label="Signature answer '+o[0]+'" aria-pressed="'+(ui.signaturePick===o[0])+'" class="pick'+(ui.signaturePick===o[0]?" sel":"")+'"><span style="font-weight:600">“'+esc(o[1])+'”</span><span class="small dim" style="display:block">'+esc(o[2])+'</span></button>';}).join("")
-+'</div><button type="button" data-act="raise-banner" class="btn-gold" style="margin-top:16px;width:100%;padding:12px 20px;font-size:16px"'+(!ui.foundationPick||!ui.signaturePick?" disabled":"")+'>Raise the banner</button>'
+["deflect","Ask me when we have proof, not rumors.","Ilyra trust starts at 40. She keeps her shield — for now."]].map(function(o,i){
+return '<button type="button" data-act="signature" data-id="'+o[0]+'" aria-label="Signature answer '+o[0]+'" aria-pressed="'+(ui.signaturePick===o[0])+'" class="choice-card pick'+(ui.signaturePick===o[0]?" sel":"")+'" style="animation-delay:'+(i*0.09)+'s"><span style="font-weight:600">“'+esc(o[1])+'”</span><span class="small dim" style="display:block">'+esc(o[2])+'</span></button>';}).join("")
++'</div><button type="button" data-act="raise-banner" class="btn-gold" style="margin-top:16px;width:100%;padding:13px 20px;font-size:17px"'+(!ui.foundationPick||!ui.signaturePick?" disabled":"")+'>Raise the banner</button>'
 +(!ui.foundationPick||!ui.signaturePick?'<p class="muted-sm" style="text-align:center;margin-top:8px">Choose a foundation and answer Ilyra to continue.</p>':"")
 +'</section>';}
 if(game.stage==="door"){
 h+='<section style="margin-top:16px" aria-label="Chapter I quest 3 Three at the Door"><div class="panel" style="padding:16px">'
 +'<div class="kicker">Chapter I · Quest 3 of 4</div><h2 class="font-display" style="font-size:30px;font-weight:700;margin:4px 0 0">Three at the Door</h2>'
 +'<p class="small dim">Evening. Three candidates, one wage you can carry (18G/week, signing is free). The two you refuse keep their careers in the world — their methods stay reachable later, at a price.</p>'
-+'<p style="font-size:15px"><strong>Ilyra: </strong>“We can feed one more sword. Pick the one we\'ll miss least when they\'re not here.”</p></div>'
-+'<div class="grid grid3" style="margin-top:12px">'
++dialogueBox("ilyra",[["Ilyra","We can feed one more sword. Pick the one we'll miss least when they're not here."]],true)
++'</div><div class="grid grid3" style="margin-top:12px">'
 +CANDIDATES.map(function(id){var def=heroDef(id);var st=heroStats(freshHero(id));
 return '<article class="panel" style="overflow:hidden">'+heroImage(id,"height:256px;")+'<div style="padding:12px">'
 +'<h3 class="font-display" style="font-size:20px;font-weight:700;line-height:1.15;margin:0">'+def.name+'</h3>'
@@ -491,16 +675,18 @@ return '<article class="panel" style="overflow:hidden">'+heroImage(id,"height:25
 +'</div></article>';}).join("")+'</div></section>';}
 if(game.stage==="first-contract"){
 h+='<section class="panel" style="margin-top:16px;overflow:hidden" aria-label="Chapter I quest 4 The First Contract">'
-+'<img src="'+IMG.combat+'" alt="Ilyra guarding a Golden Pact caravan wagon from thorn wolves in the sunlit Hollow Woods" style="height:256px;width:100%;object-fit:cover;object-position:50% 42%" />'
-+'<div style="padding:16px"><div class="kicker">Chapter I · Quest 4 of 4</div>'
-+'<h2 class="font-display" style="font-size:30px;font-weight:700;margin:4px 0 0">The First Contract</h2><div style="margin-top:8px">'
-+dialogue([["Caravan Master","Last guild that guarded us ran at the first arrow. Prove you're not them."],["Ilyra","We don't run. We invoice."]])+'</div>'
-+'<p class="small dim">Reward <strong>110 gold · 9 materials</strong>, minus cargo damage (floor 50G). Enemies target the wagons first — Oathguard taunt draws their fire.</p>'
++'<div class="stage"><img src="'+IMG.combat+'" alt="Ilyra guarding a Golden Pact caravan wagon from thorn wolves in the sunlit Hollow Woods" style="height:330px;width:100%;object-fit:cover;object-position:50% 42%" />'
++'<div style="position:absolute;left:0;right:0;top:0;background:linear-gradient(to bottom,rgba(35,60,96,.72),transparent);padding:12px 16px 44px;color:#fff">'
++'<div class="kicker" style="color:#e2c98f">Chapter I · Quest 4 of 4</div>'
++'<h2 class="font-display" style="font-size:32px;font-weight:700;line-height:1.05;margin:2px 0 0">The First Contract</h2></div>'
++dialogueBox("ilyra",[["Caravan Master","Last guild that guarded us ran at the first arrow. Prove you're not them."],["Ilyra","We don't run. We invoice."]])
++'</div><div style="padding:16px">'
++'<p class="small dim" style="margin-top:0">Reward <strong>110 gold · 9 materials</strong>, minus cargo damage (floor 50G). Enemies target the wagons first — Oathguard taunt draws their fire.</p>'
 +'<p class="small" style="margin-top:8px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px"><strong>Win:</strong> the caravan is still standing after the enemy\'s <strong>3rd turn</strong> resolves — the battle then ends immediately in victory; you do not need to kill the pack. <strong>Lose:</strong> caravan HP reaches 0, or the team falls. <strong>Retreat</strong> never completes the quest and grants no quest XP.</p>'
 +'<h3 style="margin:16px 0 0">Route</h3><div class="grid grid2" style="margin-top:8px">'
-+'<button type="button" data-act="route" data-id="main" aria-label="Route main road" aria-pressed="'+(ui.routePick==="main")+'" class="pick'+(ui.routePick==="main"?" sel":"")+'"><span style="font-weight:700">Main road</span><span class="small dim" style="display:block">Short. Ambush at full strength.</span></button>'
-+'<button type="button" data-act="route" data-id="creek" aria-label="Route creek bed" aria-pressed="'+(ui.routePick==="creek")+'" class="pick'+(ui.routePick==="creek"?" sel":"")+'"><span style="font-weight:700">Creek bed</span><span class="small dim" style="display:block">'+(game.secondHero==="rowan"?"Rowan scouted it: the ambush is spotted, enemy weakened 15%.":"Longer and quieter: enemy weakened 5%, but no scout to confirm it.")+'</span></button>'
-+'</div><button type="button" data-act="guard-caravan" class="btn-gold" style="margin-top:16px;width:100%;padding:12px 20px;font-size:16px">Guard the caravan</button>'
++'<button type="button" data-act="route" data-id="main" aria-label="Route main road" aria-pressed="'+(ui.routePick==="main")+'" class="choice-card pick'+(ui.routePick==="main"?" sel":"")+'"><span class="ct">Main road</span><span class="small dim" style="display:block">Short. Ambush at full strength.</span></button>'
++'<button type="button" data-act="route" data-id="creek" aria-label="Route creek bed" aria-pressed="'+(ui.routePick==="creek")+'" class="choice-card pick'+(ui.routePick==="creek"?" sel":"")+'" style="animation-delay:.09s"><span class="ct">Creek bed</span><span class="small dim" style="display:block">'+(game.secondHero==="rowan"?"Rowan scouted it: the ambush is spotted, enemy weakened 15%.":"Longer and quieter: enemy weakened 5%, but no scout to confirm it.")+'</span></button>'
++'</div><button type="button" data-act="guard-caravan" class="btn-gold" style="margin-top:16px;width:100%;padding:13px 20px;font-size:17px">⚔ Guard the caravan</button>'
 +'</div></section>';}
 if(game.stage==="free"){
 h+='<section class="panel" style="margin-top:16px;padding:16px" aria-label="Next steps"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div>'
@@ -529,24 +715,41 @@ h+='<section class="panel" style="padding:16px"><div style="display:flex;flex-wr
 +'<button type="button" data-act="buy-mats" class="btn-ghost" style="padding:10px 16px;font-size:14px" aria-label="Buy 5 materials">Buy 5M · '+(game.materialsPrice*5)+'G</button>'
 +'<button type="button" data-act="sell-mats" class="btn-ghost" style="padding:10px 16px;font-size:14px" aria-label="Sell 5 materials">Sell 5M · '+(Math.floor(game.materialsPrice/2)*5)+'G</button>'
 +'</div></div></section>';
-h+=sectionTitle("Rival Guilds & World News","Two deep rival guilds with real budgets. They move when you complete contracts — never while you are away.");
+h+=sectionTitle("Rival Guilds & World News","Two deep rival guilds with real budgets, rosters and ledgers. They move when you complete contracts — never while you are away — and their moves change your prices, your influence and which contracts pay a bidding-war bonus.");
 h+='<div class="grid grid2">'+game.rivals.map(function(r){
-return '<article class="panel" style="padding:16px"><h3 class="font-display" style="font-size:20px;font-weight:700;margin:0">'+r.name+'</h3>'
-+'<p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)">'+r.strategy+'</p>'
-+chips([["🪙 "+fmt(r.gold)+"G"],["◆ "+fmt(r.materials)+"M"],[r.roster+" heroes"],["Influence "+r.influence],["Relation "+(r.relation>0?"+":"")+r.relation]])
-+'<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span class="dim">Hollow Woods influence</span><strong>'+r.influence+' vs your '+game.influence+'</strong></div>'
-+bar(r.influence,100,r.id==="iron"?"#aa493e":"#c29a4e",r.name+" influence")+'</div></article>';}).join("")+'</div>';
+var crest=r.id==="iron"?"background:linear-gradient(160deg,#8e3b34,#5e2620)":"background:linear-gradient(160deg,#c5a46d,#8a6a2f)";
+var glyph=r.id==="iron"?"⚔":"⚖";
+var rosterPips="";for(var i=0;i<Math.min(8,r.roster);i++)rosterPips+='<span aria-hidden="true" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+(r.id==="iron"?"#aa493e":"#c29a4e")+';margin-right:3px"></span>';
+return '<article class="panel" style="padding:16px;overflow:hidden;position:relative">'
++'<div style="display:flex;gap:12px;align-items:center"><div class="crest" style="'+crest+'" aria-hidden="true">'+glyph+'</div><div style="min-width:0">'
++'<h3 class="font-display" style="font-size:21px;font-weight:700;margin:0;line-height:1.1">'+r.name+'</h3>'
++'<p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:2px 0 0">'+r.strategy+'</p></div>'
++'<div style="margin-left:auto;text-align:right"><div class="reward-big" style="font-size:24px;color:#8a6a2f">'+rivalPower(r)+'</div><div class="muted-sm">guild power</div></div></div>'
++'<div style="margin-top:12px">'+chips([["🪙 "+fmt(r.gold)+"G"],["◆ "+fmt(r.materials)+"M"],["Relation "+(r.relation>0?"+":"")+r.relation]])+'</div>'
++'<div style="margin-top:10px;display:flex;align-items:center;gap:8px"><span class="muted-sm" style="font-weight:700">'+r.roster+' heroes</span><span>'+rosterPips+'</span>'
++'<span class="muted-sm" style="margin-left:auto">wages '+r.roster*18+'G/wk</span></div>'
++'<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span class="dim">Hollow Woods influence</span><strong>'+r.influence+' vs your '+game.influence+'</strong></div>'
++bar(r.influence,100,r.id==="iron"?"#aa493e":"#c29a4e",r.name+" influence")+'</div>'
++'<p class="small" style="margin:10px 0 0;border:1px solid var(--border);background:rgba(255,255,255,.8);border-radius:10px;padding:8px 10px">🔭 '+esc(rivalNextMove(r))+'</p>'
++'</article>';}).join("")+'</div>';
 h+='<section class="panel" style="margin-top:12px;padding:16px" aria-label="World news"><h3 class="font-display" style="font-size:18px;font-weight:700;margin:0">World News</h3>'
-+'<ul class="clean" style="margin-top:8px">'+game.news.slice(0,6).map(function(n){return '<li class="small" style="display:flex;gap:8px;padding:4px 0"><strong style="color:#a9823f;flex-shrink:0">W'+n.week+'</strong><span>'+esc(n.text)+'</span></li>';}).join("")+'</ul></section>';}
++'<ul class="clean" style="margin-top:8px">'+game.news.slice(0,6).map(function(n){var tag=newsTag(n.text);
+return '<li class="small" style="display:flex;gap:8px;padding:5px 0;align-items:flex-start"><strong style="color:#a9823f;flex-shrink:0">W'+n.week+'</strong><span style="flex:1">'+esc(n.text)+'</span><span class="chip '+tag[1]+'" style="flex-shrink:0">'+tag[0]+'</span></li>';}).join("")+'</ul></section>';}
 return h;}
+
 function renderHeroProfile(hero){var def=heroDef(hero.id),st=heroStats(hero),trainCost=45+hero.level*22,h="";
-h+='<section class="gold-frame" style="margin-bottom:16px;overflow:hidden" aria-label="Profile of '+esc(def.name)+'"><div class="grid" style="gap:0">'
-+heroImage(hero.id,"height:320px;")+'<div style="padding:16px">'
-+'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div>'
-+'<h3 class="font-display" style="font-size:28px;font-weight:700;line-height:1;margin:0">'+def.name+'</h3>'
-+'<p class="small dim" style="margin:4px 0 0">'+def.epithet+' · Level '+hero.level+' '+def.heroClass+' · age '+def.age+' · potential '+def.potential+'</p></div>'
-+'<button type="button" data-act="close-profile" class="btn-ghost" style="padding:6px 12px;font-size:14px;flex-shrink:0" aria-label="Close hero profile">Close</button></div>'
-+'<p class="small">'+esc(def.bio)+'</p><p class="small" style="font-style:italic;color:#33415c">“'+esc(def.quote)+'”</p>'
+var rarityColor={Common:"#8a8378",Fine:"#426f50",Rare:"#2e5f9e",Epic:"#7d4fa3"};
+h+='<section class="gold-frame" style="margin-bottom:16px;overflow:hidden" aria-label="Profile of '+esc(def.name)+'">'
++'<div class="stage">'+heroImage(hero.id,"height:430px;")
++'<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">'+sparklesHtml(7)+'</div>'
++'<div style="position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px">'
++'<span class="chip" style="background:rgba(255,253,246,.94);font-size:12px">Potential '+def.potential+' · '+def.traits+'</span>'
++'<button type="button" data-act="close-profile" class="btn-ghost" style="padding:6px 12px;font-size:14px;flex-shrink:0;background:rgba(255,255,255,.94)" aria-label="Close hero profile">Close</button></div>'
++'<div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(35,60,96,.88),rgba(35,60,96,.45),transparent);padding:56px 16px 14px;color:#fff">'
++'<h3 class="font-display" style="font-size:34px;font-weight:700;line-height:1;margin:0;text-shadow:0 2px 14px rgba(35,60,96,.6)">'+def.name+'</h3>'
++'<p style="margin:4px 0 0;font-size:14px;font-weight:600;color:#f0e2c4">'+def.epithet+' · Level '+hero.level+' '+def.heroClass+' · age '+def.age+'</p>'
++'<p style="margin:6px 0 0;font-size:14.5px;font-style:italic;color:#fff">“'+esc(def.quote)+'”</p></div></div>'
++'<div style="padding:16px"><p class="small" style="margin-top:0">'+esc(def.bio)+'</p>'
 +'<div class="stat-grid" style="margin-top:12px">'
 +[["HP",st.maxHp],["ATK",st.atk],["DEF",st.def],["SPD",st.spd],["Crit",st.crit+"%"],["Wage",def.wage+"G/wk"]].map(function(x){
 return '<div class="stat-box"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)">'+x[0]+'</div><div style="font-size:18px;font-weight:700">'+x[1]+'</div></div>';}).join("")+'</div>'
@@ -555,21 +758,38 @@ return '<div class="stat-box"><div style="font-size:11px;font-weight:700;text-tr
 return '<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px"><span class="dim">'+x[0]+'</span><strong>'+x[1]+'</strong></div>'+bar(x[1],100,x[2],x[0])+'</div>';}).join("")
 +'<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px"><span class="dim">XP to level '+Math.min(12,hero.level+1)+'</span><strong>'+(hero.level>=12?"MAX":hero.xp+"/"+xpForLevel(hero.level))+'</strong></div>'
 +bar(hero.level>=12?1:hero.xp,hero.level>=12?1:xpForLevel(hero.level),"#9b7ec8","Experience")+'</div></div>'
-+'<div style="margin-top:12px">'+chips([[weaponName(hero.weaponLevel,hero.branch)+" +"+hero.weaponLevel+(hero.branch?" ("+BRANCH_INFO[hero.branch].name+")":"")],[hero.wins+"/"+hero.missions+" contracts won"]].concat(def.tags.map(function(t){return[TAG_LABEL[t],"good"];})).concat(hero.wounded>0?[["Wounded — "+hero.wounded+" contracts, −20% stats","bad"]]:[]))+'</div>'
++'<div style="margin-top:14px;display:flex;gap:12px;align-items:stretch;border:1.5px solid #c5a46d;border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#fffdf6,#fdf0d5)">'
++'<div role="img" aria-label="Equipped weapon: '+esc(weaponName(hero.weaponLevel,hero.branch))+' plus '+hero.weaponLevel+'" style="width:92px;flex-shrink:0;background-image:url('+IMG.forge+');background-size:340% auto;background-position:'+weaponCropX(hero.weaponLevel,hero.branch)+'% 38%;background-repeat:no-repeat"></div>'
++'<div style="padding:10px 12px 10px 0;min-width:0;flex:1">'
++'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#a9823f">Equipped weapon</div>'
++'<div class="font-display" style="font-size:21px;font-weight:700;line-height:1.1">'+weaponName(hero.weaponLevel,hero.branch)+' +'+hero.weaponLevel+'</div>'
++'<div style="display:flex;gap:5px;margin-top:5px" aria-label="Enhancement '+hero.weaponLevel+' of 6">'+[0,1,2,3,4,5].map(function(i){return '<span class="diamond'+(i<hero.weaponLevel?" on":"")+'"></span>';}).join("")+'</div>'
++'<p class="muted-sm" style="margin:5px 0 0">'+(hero.branch?BRANCH_INFO[hero.branch].desc:hero.weaponLevel>=3?"Oathforged: emerald pommel, new guard, new silhouette.":"Forge it to +3 to transform the blade; +6 chooses Titan, Phantom or Tempest.")+'</p>'
++'<button type="button" data-act="goto-forge" data-id="'+hero.id+'" class="btn-ghost" style="margin-top:8px;padding:6px 14px;font-size:13px" aria-label="Open the forge for '+esc(def.name)+'">Open in Forge →</button>'
++'</div></div>'
++'<div style="margin-top:12px">'+chips([[hero.wins+"/"+hero.missions+" contracts won"]].concat(def.tags.map(function(t){return[TAG_LABEL[t],"good"];})).concat(hero.wounded>0?[["Wounded — "+hero.wounded+" contracts, −20% stats","bad"]]:[]))+'</div>'
 +'<h4 style="margin:16px 0 0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">Abilities</h4><ul class="clean small" style="margin-top:4px">'
 +abilitiesFor(def.heroClass).map(function(a){return '<li style="padding:2px 0"><strong>'+a.name+'</strong>'+(a.cooldown?" (CD "+a.cooldown+")":"")+' — '+esc(a.desc)+'</li>';}).join("")+'</ul>'
-+'<h4 style="margin:16px 0 0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">Equipment</h4><div style="margin-top:6px;display:grid;gap:6px">'
++'<h4 style="margin:16px 0 0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">Equipment</h4>'
++'<div class="grid grid3" style="margin-top:8px;gap:8px">'
 +["armor","charm","relic"].map(function(slot){var currentId=hero.equipment[slot];var current=currentId?equipDef(currentId):null;
 var options=game.inventory.map(equipDef).filter(function(e){return e&&e.slot===slot;});
-return '<div class="small" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="width:56px;font-weight:700;text-transform:capitalize">'+slot+'</span>'
-+'<span style="flex:1;min-width:140px">'+(current?esc(current.name+" — "+current.behavior):"Empty")+'</span>'
+var slotIcon=slot==="armor"?"🛡":slot==="charm"?"◆":"✦";
+return '<div style="border:2px solid '+(current?rarityColor[current.rarity]:"var(--border)")+';border-radius:12px;background:rgba(255,255,255,.88);padding:10px">'
++'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)">'+slotIcon+' '+slot+'</div>'
++(current?'<div style="font-weight:700;margin-top:3px">'+esc(current.name)+'</div>'
++'<div class="muted-sm" style="color:'+rarityColor[current.rarity]+';font-weight:700">'+current.rarity+' · ATK +'+current.atk+' · DEF +'+current.def+' · HP +'+current.hp+'</div>'
++'<p class="muted-sm" style="margin:4px 0 0">'+esc(current.behavior)+'</p>'
+:'<div class="small dim" style="margin-top:3px">Empty slot</div>')
++'<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">'
 +(current?'<button type="button" data-act="unequip" data-id="'+slot+'" class="btn-ghost" style="padding:4px 10px;font-size:12px;min-height:36px" aria-label="Unequip '+esc(current.name)+'">Unequip</button>':"")
 +options.map(function(item){return '<button type="button" data-act="equip" data-id="'+item.id+'" class="btn-ghost" style="padding:4px 10px;font-size:12px;min-height:36px" aria-label="Equip '+esc(item.name)+' on '+esc(def.name)+'">Equip '+esc(item.name)+'</button>';}).join("")
-+'</div>';}).join("")+'</div>'
++'</div></div>';}).join("")+'</div>'
 +'<button type="button" data-act="train" data-id="'+hero.id+'" class="btn-gold" style="margin-top:16px;padding:10px 20px;font-size:14px" aria-label="Train '+esc(def.name)+' for '+trainCost+' gold">Train in Academy · '+trainCost+'G'+(game.buildings.academy===0?" (build Academy first)":" · +"+Math.round(58*(1+game.buildings.academy*0.25))+" XP")+'</button>'
 +'<h4 style="margin:16px 0 0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">Career Chronicle</h4>'
 +'<ul class="clean small dim" style="margin-top:6px">'+hero.chronicle.slice(0,6).map(function(e){return '<li style="display:flex;gap:8px;padding:3px 0"><span style="color:#c29a4e">◆</span><span>'+esc(e)+'</span></li>';}).join("")+'</ul>'
-+'</div></div></section>';return h;}
++'</div></section>';return h;}
+
 function renderHeroes(){var recruitable=HEROES.filter(function(d){return d.recruitCost>0&&!findHero(game,d.id);});
 var cap=rosterCap(game),h=sectionTitle("Heroes","Roster "+game.heroes.length+" / "+cap+" · weekly wages "+weeklyWages(game)+"G · level cap 12 in the prototype");
 h+='<div style="margin-bottom:16px;display:flex;gap:8px" role="tablist" aria-label="Hero sections">'
@@ -620,6 +840,7 @@ var emergency=emergencyAvailable(game);
 var selected=ui.selectedContract==="emergency"?EMERGENCY:CONTRACTS.filter(function(c){return c.id===ui.selectedContract;})[0]||null;
 var teamList=Object.keys(ui.team).map(function(id){return{heroId:id,position:ui.team[id]};});
 var wages=weeklyWages(game);
+var ironInf=0;game.rivals.forEach(function(r){if(r.id==="iron")ironInf=r.influence;});
 var h=sectionTitle("Contract Board","The Hollow Woods — the prototype's one region. Rewards, risks, weaknesses and wages are posted before you commit. Preparation: 12G per normal contract.");
 h+='<article class="panel" style="margin-bottom:12px;padding:16px;'+(emergency.ok?"border-color:var(--emerald)":"opacity:.92")+'">'
 +'<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0;flex:1">'
@@ -640,7 +861,8 @@ return '<article class="panel" style="overflow:hidden;'+(ui.selectedContract===c
 +(cs&&cs.retreats>0&&cs.wins===0?'<span class="chip bad">Alerted +10% HP</span>':"")
 +(game.bossDone===c.id?'<span class="chip good">Completed</span>':"")+'</div>'
 +'<p class="small dim">'+esc(c.desc)+'</p><div style="margin-top:8px">'
-+chips([["HP "+fmt(c.hp*scale)],["ATK "+c.atk],["DEF "+c.def],["Weak: "+c.weakness.map(function(t){return TAG_LABEL[t];}).join(" · "),"good"]].concat(c.resistance.length?[["Resists: "+c.resistance.map(function(t){return TAG_LABEL[t];}).join(" · "),"bad"]]:[]))
++chips([["HP "+fmt(c.hp*scale)],["ATK "+c.atk],["DEF "+c.def],["Weak: "+c.weakness.map(function(t){return TAG_LABEL[t];}).join(" · "),"good"]].concat(c.resistance.length?[["Resists: "+c.resistance.map(function(t){return TAG_LABEL[t];}).join(" · "),"bad"]]:[])
+.concat(c.id==="defense"||c.id==="mine-clear"?[["⚔ Iron Covenant bidding"+(c.id==="defense"&&ironInf>=55?" · +20G bidding-war bonus":" · win to deny them influence"),"bad"]]:[]))
 +'</div><p class="small"><strong>Objective:</strong> '+esc(c.objective)+'. <span class="dim">Charged: '+c.charged+' every 3rd round — interrupt it.</span></p>'
 +'<p class="small" style="font-weight:600;color:#8a6a2f">Reward '+fmt(c.rewardGold*(1+((cs&&cs.wins)||0)*0.08))+'G · '+fmt(c.rewardMaterials*(1+((cs&&cs.wins)||0)*0.08))+'M · '+c.rewardRep+' rep · prep 12G · wage accrual '+fmt(wages/3)+'G</p>'
 +'<button type="button" data-act="select-contract" data-id="'+c.id+'" '+(locked?"disabled":"")+' aria-label="'+(locked?c.title+" locked":"Select contract "+c.title)+'" class="'+(ui.selectedContract===c.id?"btn-gold":"btn-ghost")+'" style="margin-top:12px;width:100%;padding:10px 16px;font-size:14px">'
@@ -672,13 +894,26 @@ function renderForge(){var hero=findHero(game,ui.forgeHero)||game.heroes[0];ui.f
 var def=heroDef(hero.id),level=hero.weaponLevel,nextCost=level<6?FORGE_STEPS[level]:null;
 var forgeCap=game.buildings.blacksmith===0?0:game.buildings.blacksmith===1?3:6;
 var canForge=Boolean(nextCost)&&level<forgeCap&&game.gold>=(nextCost?nextCost.gold:0)&&game.materials>=(nextCost?nextCost.materials:0)&&game.deferredWages===0;
+var animating=forgeFx&&forgeFx.heroId===hero.id;
+var previewing=level===5&&!animating;
+var baseLevel=animating?forgeFx.fromLevel:level;
+var baseBranch=animating?forgeFx.fromBranch:hero.branch;
+var baseCrop=previewing?BRANCH_INFO[ui.branchPick].cropX:weaponCropX(baseLevel,baseBranch);
 var h=sectionTitle("The Forge","Weapons only: +0 → +6 in the prototype, branch at +6. Armor, charms and relics progress through drops, not the same button sixteen times.");
 if(game.buildings.blacksmith===0)h+='<p class="panel small" style="margin-bottom:12px;padding:16px;border-color:var(--crimson)"><strong>The forge is cold.</strong> Build the Blacksmith in the Guild tab (160G · 15M) to forge to +3; level 2 unlocks +6 and the branch choice.</p>';
 h+='<div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px" role="tablist" aria-label="Forge hero">'
 +game.heroes.map(function(x){return '<button type="button" role="tab" aria-selected="'+(hero.id===x.id)+'" data-act="forge-hero" data-id="'+x.id+'" class="'+(hero.id===x.id?"btn-gold":"btn-ghost")+'" style="padding:10px 16px;font-size:14px">'+heroDef(x.id).name.split(" ")[0]+' · +'+x.weaponLevel+'</button>';}).join("")+'</div>';
-h+='<section class="gold-frame" style="overflow:hidden" aria-label="Forge '+esc(def.name)+' weapon"><div style="position:relative">'
-+'<div role="img" aria-label="Forge weapon display: plain iron, oathforged, Titan greatblade, Phantom curved blade and Tempest crystal blade" style="height:380px;width:100%;transition:background-position .5s;background-image:url('+IMG.forge+');background-size:320% auto;background-position:'+weaponCropX(level,hero.branch)+'% 40%;background-repeat:no-repeat"></div>'
-+'<div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,#fffaf0,rgba(255,250,240,.9),transparent);padding:56px 16px 12px">'
+h+='<section class="gold-frame" style="overflow:hidden" aria-label="Forge '+esc(def.name)+' weapon">'
++'<div class="stage forge-stage" data-forge-stage="1" style="height:400px">'
++'<div role="img" aria-label="Forge weapon display: plain iron, oathforged, Titan greatblade, Phantom curved blade and Tempest crystal blade" class="weapon-layer'+(animating&&forgeFx.phase==="hammer"?" forge-hammering":"")+'" style="background-image:url('+IMG.forge+');background-size:320% auto;background-position:'+baseCrop+'% 40%"></div>'
++(animating&&forgeFx.phase==="morph"
+?'<div aria-hidden="true" class="weapon-layer forge-morph" style="background-image:url('+IMG.forge+');background-size:320% auto;background-position:'+weaponCropX(forgeFx.toLevel,forgeFx.toBranch)+'% 40%"></div>'
++'<div class="turn-banner" style="top:34px">+'+forgeFx.toLevel+' · '+weaponName(forgeFx.toLevel,forgeFx.toBranch)+'</div>':"")
++'<div class="forge-glowband" aria-hidden="true"></div>'
++sparksHtml(animating?20:9,18,64)
++(previewing?'<span class="chip" style="position:absolute;z-index:8;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,253,246,.95);font-size:12px;white-space:nowrap">Previewing '+BRANCH_INFO[ui.branchPick].name+' — not yet forged</span>':"")
++(animating&&forgeFx.phase==="hammer"?'<span class="chip" style="position:absolute;z-index:8;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,253,246,.95);font-size:12px;white-space:nowrap">⚒ The hammer falls…</span>':"")
++'<div style="position:absolute;z-index:7;left:0;right:0;bottom:0;background:linear-gradient(to top,#fffaf0,rgba(255,250,240,.9),transparent);padding:56px 16px 12px">'
 +'<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px"><div>'
 +'<h3 class="font-display" style="font-size:28px;font-weight:700;line-height:1;margin:0">'+weaponName(level,hero.branch)+' +'+level+'</h3>'
 +'<p class="small" style="font-weight:500;color:var(--dim);margin:4px 0 0">'+def.name+' · power index '+(100+level*7.5)+' / 145 at +6</p></div>'
@@ -686,11 +921,11 @@ h+='<section class="gold-frame" style="overflow:hidden" aria-label="Forge '+esc(
 +'</div></div></div><div style="padding:16px">'
 +'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:11px;font-weight:700">'
 +[["+0 Iron",0],["+3 Oathforged",21],["+6 Titan",49],["+6 Phantom",76],["+6 Tempest",100]].map(function(x){
-var on=weaponCropX(level,hero.branch)===x[1];
-return '<div style="border:1px solid '+(on?"#c29a4e":"var(--border)")+';background:'+(on?"#fdf0d5":"#fff")+';color:'+(on?"#8a6a2f":"var(--dim)")+';border-radius:8px;padding:6px 4px">'+x[0]+'</div>';}).join("")+'</div>';
+var on=baseCrop===x[1];
+return '<div style="border:1px solid '+(on?"#c29a4e":"var(--border)")+';background:'+(on?"#fdf0d5":"#fff")+';color:'+(on?"#8a6a2f":"var(--dim)")+';border-radius:8px;padding:6px 4px;transition:all .4s">'+x[0]+'</div>';}).join("")+'</div>';
 if(hero.branch)h+='<p class="small" style="margin-top:12px"><strong>'+BRANCH_INFO[hero.branch].name+' branch:</strong> '+BRANCH_INFO[hero.branch].desc+'</p>';
 if(level===5){
-h+='<h4 style="margin:16px 0 0">Choose the +6 branch — silhouette, guard, crystal and behavior all change</h4>'
+h+='<h4 style="margin:16px 0 0">Choose the +6 branch — silhouette, guard, crystal and behavior all change. The stage above previews each blade.</h4>'
 +'<div class="grid grid3" style="margin-top:8px;gap:8px">'
 +Object.keys(BRANCH_INFO).map(function(branch){
 return '<button type="button" data-act="branch" data-id="'+branch+'" aria-label="Branch '+BRANCH_INFO[branch].name+'" aria-pressed="'+(ui.branchPick===branch)+'" class="pick" style="padding:0;overflow:hidden;border-color:'+(ui.branchPick===branch?"#c29a4e":"var(--border)")+';background:'+(ui.branchPick===branch?"#fdf0d5":"#fff")+'">'
@@ -702,11 +937,13 @@ h+='<p class="small dim" style="margin-top:12px">Next step +'+(level+1)+': <stro
 +(level+1===3?" — the blade becomes Oathforged: new guard, emerald pommel, new silhouette.":"")
 +(level+1===6?" — "+BRANCH_INFO[ui.branchPick].name+" transformation.":"")
 +(level>=forgeCap?" Blacksmith level "+game.buildings.blacksmith+" caps forging at +"+forgeCap+".":"")+'</p>'
-+'<button type="button" data-act="forge-upgrade" class="'+(canForge?"btn-gold":"btn-ghost")+'" style="margin-top:12px;width:100%;padding:12px 20px;font-size:16px" aria-label="Forge upgrade '+esc(def.name)+' weapon to plus '+(level+1)+'">Forge Upgrade to +'+(level+1)+' · '+nextCost.gold+'G · '+nextCost.materials+'M</button>';
++'<button type="button" data-act="forge-upgrade" '+(animating?"disabled":"")+' class="'+(canForge&&!animating?"btn-gold":"btn-ghost")+'" style="margin-top:12px;width:100%;padding:13px 20px;font-size:16px" aria-label="Forge upgrade '+esc(def.name)+' weapon to plus '+(level+1)+'">'
++(animating?"⚒ Forging…":"⚒ Forge Upgrade to +"+(level+1)+" · "+nextCost.gold+"G · "+nextCost.materials+"M")+'</button>';
 }else{
 h+='<p class="small" style="margin-top:12px;border:1px solid var(--emerald);background:#fff;border-radius:12px;padding:12px;font-weight:600;color:var(--emerald)">+6 reached — prototype maximum. The +9 Crowned Blade arrives with the full vertical slice.</p>';}
 h+='<p class="muted-sm" style="margin-top:8px">Total +0 → +6: 490G · 74M (GDD locked table). Branch bonuses live inside the 145 power index — no branch is a straight upgrade over another.</p>'
 +'</div></section>';return h;}
+
 function renderJournal(){var quests=[
 {title:"The Last Seal",done:game.stage!=="seal"},
 {title:"A Home in Ruins",done:["seal","ruins"].indexOf(game.stage)<0},
@@ -730,6 +967,14 @@ h+='<section class="panel" style="overflow:hidden"><div class="grid" style="gap:
 h+=sectionTitle("Chronicle");
 h+='<div style="display:grid;gap:10px">'+game.journal.map(function(e){
 return '<article class="panel" style="padding:16px"><h3 class="font-display" style="font-size:18px;font-weight:700;margin:0">'+esc(e.title)+'</h3><p class="small" style="margin:2px 0 0;color:#33415c">'+esc(e.text)+'</p></article>';}).join("")+'</div>';
+h+=sectionTitle("Rival Standings","The living world at a glance — full ledgers and scout reports live in the Guild tab.");
+h+='<div class="grid grid2">'+game.rivals.map(function(r){
+return '<article class="panel" style="padding:14px"><div style="display:flex;align-items:center;gap:10px">'
++'<div class="crest" style="width:42px;height:42px;font-size:19px;'+(r.id==="iron"?"background:linear-gradient(160deg,#8e3b34,#5e2620)":"background:linear-gradient(160deg,#c5a46d,#8a6a2f)")+'" aria-hidden="true">'+(r.id==="iron"?"⚔":"⚖")+'</div>'
++'<div style="min-width:0;flex:1"><h3 class="font-display" style="font-size:18px;font-weight:700;margin:0">'+r.name+'</h3>'
++'<p class="muted-sm" style="margin:1px 0 0">Power '+rivalPower(r)+' · '+fmt(r.gold)+'G · '+r.roster+' heroes · influence '+r.influence+' vs your '+game.influence+'</p></div></div>'
++'<div style="margin-top:10px">'+bar(r.influence,100,r.id==="iron"?"#aa493e":"#c29a4e",r.name+" influence")+'</div>'
++'<p class="muted-sm" style="margin:8px 0 0">🔭 '+esc(rivalNextMove(r))+'</p></article>';}).join("")+'</div>';
 h+=sectionTitle("Settings","Erases this campaign — heroes, buildings, choices, chronicle, everything.");
 h+='<section class="panel" style="padding:16px"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div>'
 +'<p style="font-weight:600;margin:0">Found a new guild</p>'
@@ -738,74 +983,129 @@ h+='<section class="panel" style="padding:16px"><div style="display:flex;flex-wr
 :'<div style="display:flex;gap:8px"><button type="button" data-act="reset-cancel" class="btn-ghost" style="padding:10px 16px;font-size:14px">Keep my guild</button>'
 +'<button type="button" data-act="reset-confirm" style="background:#aa493e;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700">Yes, erase everything</button></div>')
 +'</div></section>';return h;}
+function enemyCrop(c){
+if(c.id==="briar-hunt"||c.id==="defense"||c.id==="story-caravan")return{size:"300% auto",pos:"86% 60%"};
+if(c.id==="rescue")return{size:"330% auto",pos:"94% 33%"};
+return null;}
+function enemyGlyph(c){return c.boss?"♜":c.id==="mine-clear"?"⛏":c.id==="emergency"?"🗡":"⚔";}
+function miniBar(value,max,color,shield){
+var pct=max>0?Math.max(0,Math.min(100,value/max*100)):0;
+var spct=shield&&max>0?Math.max(0,Math.min(100,shield/max*100)):0;
+return '<div class="mini-bar"><div class="mini-fill" style="width:'+pct+'%;background:'+color+'"></div>'
++(spct>0?'<div class="shield-fill" style="width:'+spct+'%"></div>':"")+'</div>';}
+var ABILITY_ICONS={basic:"⚔",oathguard:"🛡",rebuke:"✦",mark:"◎",pinning:"➶",sunder:"⚒",turret:"⚙",mend:"✚",cleanse:"❋"};
 function renderBattle(){var b=battle;
 var active=null;b.team.forEach(function(c){if(!active&&c.hp>0&&!c.acted)active=c;});
 var activeDef=active?heroDef(active.heroId):null;
 var salvage=retreatSalvage(b,game);
 var scene=b.storyId==="seal"?IMG.city:IMG.combat;
-var sceneAlt=b.storyId==="seal"?"The guild archive courtyard in bright daylight":"Ilyra guarding the caravan from thorn wolves in the Hollow Woods";
-var h='<section class="gold-frame" style="margin-top:12px;overflow:hidden;position:relative" aria-label="Battle against '+esc(b.contract.enemy)+'">'
-+'<img src="'+scene+'" alt="'+sceneAlt+'" style="height:300px;width:100%;object-fit:cover;object-position:50% 40%" />'
-+'<div style="position:absolute;left:0;right:0;top:0;background:linear-gradient(to bottom,rgba(35,60,96,.8),transparent);padding:12px 16px 40px;color:#fff">'
-+'<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px"><div>'
-+'<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#e2c98f">Round '+b.round+' · '+b.contract.kind+'</div>'
-+'<h2 class="font-display" style="font-size:26px;font-weight:700;line-height:1.15;margin:0">'+b.contract.title+'</h2></div>'
-+'<button type="button" data-act="retreat" '+(b.finished?"disabled":"")+' aria-label="Retreat, salvage '+salvage+' gold" style="border-radius:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);padding:8px 14px;font-size:14px;font-weight:700;color:#fff">Retreat · '+salvage+'G</button>'
+var sceneAlt=b.storyId==="seal"?"The guild archive courtyard in bright daylight":"The Hollow Woods battlefield: sunlit ruins, waterfalls and the caravan road";
+var scenePos=b.storyId==="seal"?"50% 42%":"50% 58%";
+var f=fx;
+var n=b.team.length;
+var heroW=n===1?118:n===2?102:n===3?90:80;
+var heroLefts=n===1?[5]:n===2?[2,19]:n===3?[1,14,27]:[0,11.5,23,34.5];
+var crop=enemyCrop(b.contract);
+var enemyW=b.contract.boss?168:148;
+var charging=b.round%3===2&&!b.finished;
+var h='<section class="gold-frame stage" data-battle-stage="1" style="margin-top:12px;height:412px" aria-label="Battle against '+esc(b.contract.enemy)+'">'
++'<img src="'+scene+'" alt="'+sceneAlt+'" style="position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:'+scenePos+'" />'
++'<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(to top,rgba(255,250,240,.94),rgba(255,250,240,.35),transparent);pointer-events:none"></div>'
++'<div style="position:absolute;z-index:10;left:0;right:0;top:0;background:linear-gradient(to bottom,rgba(35,60,96,.82),transparent);padding:10px 14px 38px;color:#fff">'
++'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div style="min-width:0">'
++'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:#e2c98f">Round '+b.round+' · '+b.contract.kind+(b.roundsSurvived?" · survived "+b.roundsSurvived+" enemy turn"+(b.roundsSurvived>1?"s":""):"")+'</div>'
++'<h2 class="font-display" style="font-size:25px;font-weight:700;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+b.contract.title+'</h2></div>'
++'<button type="button" data-act="retreat" '+(b.finished?"disabled":"")+' aria-label="Retreat, salvage '+salvage+' gold" style="flex-shrink:0;border-radius:10px;border:1.5px solid rgba(255,255,255,.75);background:rgba(35,60,96,.45);padding:8px 14px;font-size:14px;font-weight:700;color:#fff">Retreat · '+salvage+'G</button>'
 +'</div></div>'
-+'<div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,#fffaf0,rgba(255,250,240,.9),transparent);padding:48px 16px 12px">'
-+'<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><div style="min-width:0;flex:1">'
-+'<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span style="color:#7e3037;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+b.contract.enemy+'</span><span>'+fmt(b.enemyHp)+' / '+fmt(b.enemyMaxHp)+' HP</span></div>'
-+bar(b.enemyHp,b.enemyMaxHp,"#aa493e","Enemy health")
-+'<div style="margin-top:4px">'+chips(
+/* Enemy figure, right side of the field */
++'<div class="fig '+(f&&f.acting==="enemy"?"acting-l":f&&f.hitEnemy?"hit":"idle")+(charging?" charging":"")+(b.enemyHp<=0?" fallen":"")+'" data-anchor="enemy" style="right:2.5%;bottom:74px;width:'+enemyW+'px;animation-delay:.4s">'
++(charging?'<span class="movetag" style="background:linear-gradient(180deg,#e88a7a,#aa493e);color:#fff;border-color:#7e3037">⚠ Charging</span>':"")
++(crop
+?'<div class="portrait" role="img" aria-label="'+esc(b.contract.enemy)+'" style="height:'+(b.contract.boss?188:168)+'px;background-image:url('+IMG.combat+');background-size:'+crop.size+';background-position:'+crop.pos+'"></div>'
+:'<div class="portrait" role="img" aria-label="'+esc(b.contract.enemy)+'" style="height:'+(b.contract.boss?188:168)+'px;background:radial-gradient(circle at 50% 34%,#fdf0d5,#e8cf96 46%,#a9823f 78%,#6e551f);display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font-size:74px;color:#5e2620;text-shadow:0 3px 0 rgba(255,255,255,.55)">'+enemyGlyph(b.contract)+'</span></div>')
++'<div class="plate"><div style="font-size:13px;font-weight:800;color:#7e3037;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+b.contract.enemy+'</div>'
++miniBar(b.enemyHp,b.enemyMaxHp,"linear-gradient(90deg,#aa493e,#d96a5a)")
++'<div style="font-size:11px;font-weight:700;margin-top:2px">'+fmt(b.enemyHp)+' / '+fmt(b.enemyMaxHp)+' HP · DEF '+Math.round(enemyDefEff(b))+'</div></div></div>'
+/* Caravan token, center field */
++(b.caravanMaxHp>0
+?'<div class="fig idle" data-anchor="caravan" style="left:45%;bottom:70px;width:96px;animation-delay:1.1s">'
++'<div class="portrait" role="img" aria-label="Golden Pact caravan wagon" style="height:66px;background-image:url('+IMG.combat+');background-size:340% auto;background-position:26% 34%"></div>'
++'<div class="plate"><div style="font-size:11px;font-weight:800">⚜ Caravan</div>'
++miniBar(b.caravanHp,b.caravanMaxHp,"linear-gradient(90deg,#c29a4e,#e8cf96)")
++'<div style="font-size:11px;font-weight:700;margin-top:2px">'+b.caravanHp+'/'+b.caravanMaxHp+'</div></div></div>':"")
+/* Hero figures, left side; front row lower and larger */
++b.team.map(function(c,i){var def=heroDef(c.heroId);
+var isActive=active&&active.heroId===c.heroId;
+var front=c.position==="front";
+var w=front?heroW:Math.round(heroW*0.88);
+var cls="fig "+(f&&f.acting===c.heroId?"acting-r":f&&f.hitHeroes&&f.hitHeroes.indexOf(c.heroId)>=0?"hit":"idle")
++(isActive?" active-fig":"")+(c.acted&&c.hp>0?" acted":"")+(c.hp<=0?" fallen":"");
+return '<div class="'+cls+'" data-anchor="hero-'+c.heroId+'" style="left:'+heroLefts[i]+'%;bottom:'+(front?66:104)+'px;width:'+w+'px;z-index:'+(front?6:5)+';animation-delay:'+(i*0.45)+'s">'
++(isActive?'<span class="movetag">Your move</span>':"")
++heroImage(c.heroId,"height:"+(front?Math.round(w*1.32):Math.round(w*1.32))+"px;","portrait")
++'<div class="plate"><div style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+def.name.split(" ")[0]+' <span style="color:var(--dim);font-weight:600;text-transform:capitalize">· '+c.position+'</span></div>'
++miniBar(c.hp,c.maxHp,c.hp/c.maxHp>0.35?"linear-gradient(90deg,#426f50,#5da873)":"linear-gradient(90deg,#aa493e,#d96a5a)",c.shield)
++'<div style="font-size:11px;font-weight:700;margin-top:2px">'+fmt(c.hp)+'/'+fmt(c.maxHp)+(c.shield>0?' · 🛡'+fmt(c.shield):"")+'</div>'
++'<div style="font-size:10.5px;font-weight:700;color:var(--dim)">'+(c.hp<=0?"Fallen":c.acted?"Acted ✓":isActive?"Choose below":"Waiting")+(c.taunt>0?" · taunting":"")+'</div>'
++'</div></div>';}).join("")
+/* Status strip */
++'<div style="position:absolute;z-index:9;left:0;right:0;bottom:0;padding:0 12px 9px;pointer-events:none">'
++chips(
 (b.armorStacks>0?[["Armor-Break ×"+b.armorStacks,"bad"]]:[])
 .concat(b.marked?[["Marked +25%","good"]]:[])
-.concat(b.round%3===2?[["⚠ "+b.contract.charged+" next round","bad"]]:[])
+.concat(charging?[["⚠ "+b.contract.charged+" next round — interrupt it","bad"]]:[])
 .concat(surviveTarget(b)>0?[["Survived "+(b.roundsSurvived||0)+"/"+surviveTarget(b)+" enemy turns",b.objectiveDone?"good":""]]:[])
-.concat(b.objectiveDone?[["Objective complete ✓","good"]]:[]))+'</div></div>'
-+(b.caravanMaxHp>0?'<div style="width:128px;flex-shrink:0"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>Caravan</span><span>'+b.caravanHp+'/'+b.caravanMaxHp+'</span></div>'+bar(b.caravanHp,b.caravanMaxHp,"#c29a4e","Caravan health")+'</div>':"")
-+'</div><p class="muted-sm" style="font-weight:500;margin:4px 0 0">Objective: '+esc(b.contract.objective)+(surviveTarget(b)>0?" — victory the moment the "+surviveTarget(b)+(surviveTarget(b)===3?"rd":surviveTarget(b)===4?"th":"th")+" enemy turn ends with "+(b.contract.targetsCaravan?"the caravan":"your team")+" standing":"")+'. Retreat salvage now: '+salvage+'G'
-+(b.contract.id==="emergency"?" (Emergency retreat always pays 0G · 0M)":b.round<=2?" (rounds 1–2 pay nothing)":b.objectiveDone?" (15% cap, once per contract)":" (objective incomplete)")+'.</p>'
-+'</div></section>';
-h+='<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">'
-+b.team.map(function(c){var def=heroDef(c.heroId);var isActive=active&&active.heroId===c.heroId;
-return '<article class="panel" style="overflow:hidden;'+(isActive?"box-shadow:0 0 0 2px #c29a4e":"")+(c.hp<=0?";opacity:.55":"")+'">'
-+heroImage(c.heroId,"height:112px;")+'<div style="padding:10px">'
-+'<div style="display:flex;align-items:center;justify-content:space-between;gap:4px"><span style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+def.name.split(" ")[0]+'</span><span class="chip" style="flex-shrink:0;text-transform:capitalize">'+c.position+'</span></div>'
-+'<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-top:4px"><span>HP</span><span>'+fmt(c.hp)+'/'+fmt(c.maxHp)+(c.shield>0?" · 🛡"+fmt(c.shield):"")+'</span></div>'
-+bar(c.hp,c.maxHp,c.hp/c.maxHp>0.35?"#426f50":"#aa493e",def.name+" health")
-+'<div style="margin-top:4px;font-size:11px;font-weight:600;color:var(--dim)">'+(c.hp<=0?"Fallen":c.acted?"Acted ✓":isActive?"Your move":"Waiting")+(c.taunt>0?" · taunting":"")+'</div>'
-+'</div></article>';}).join("")+'</div>';
+.concat(b.objectiveDone?[["Objective complete ✓","good"]]:[])
+.concat([["Weak: "+b.contract.weakness.map(function(t){return TAG_LABEL[t];}).join(" · "),"good"]]))
++'</div></section>'
++'<p class="small" style="margin:10px 2px 0"><strong>Objective:</strong> '+esc(b.contract.objective)
++(surviveTarget(b)>0?" — victory the moment the "+surviveTarget(b)+(surviveTarget(b)===3?"rd":surviveTarget(b)===4?"th":"th")+" enemy turn ends with "+(b.contract.targetsCaravan?"the caravan":"your team")+" standing":"")
++'. Retreat salvage now: <strong>'+salvage+'G</strong>'
++(b.contract.id==="emergency"?" (Emergency retreat always pays 0G · 0M)":b.round<=2?" (rounds 1–2 pay nothing)":b.objectiveDone?" (15% cap, once per contract)":" (objective incomplete)")+'.</p>';
 if(b.choicePending){
 h+='<section class="gold-frame" style="margin-top:12px;padding:16px" role="dialog" aria-label="The archive or Tomas">'
-+'<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--crimson)">The fire reaches the second floor</div>'
-+'<p style="font-size:15px"><strong>Ilyra: </strong>“The archive, or Tomas. He\'s bleeding out by the well. Choose — I can only cover one.”</p>'
-+'<div class="grid grid2" style="gap:8px">'
-+'<button type="button" data-act="story-choice" data-id="archive" class="btn-gold" style="padding:12px 16px;text-align:left" aria-label="Save the Archive">Save the Archive<span style="display:block;font-size:12px;font-weight:600;opacity:.8">Evidence survives. Tomas does not. His widow will come.</span></button>'
-+'<button type="button" data-act="story-choice" data-id="tomas" class="btn-ghost" style="padding:12px 16px;text-align:left" aria-label="Help the Wounded Guard Tomas">Help the Wounded Guard (Tomas)<span style="display:block;font-size:12px;font-weight:600;opacity:.8">A living witness. The archive burns; one page escapes.</span></button>'
++'<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--crimson)">🔥 The fire reaches the second floor</div>'
++'<div style="margin-top:10px">'+dialogueBox("ilyra",[["Ilyra","The archive, or Tomas. He's bleeding out by the well. Choose — I can only cover one."]],true)+'</div>'
++'<div class="grid grid2" style="gap:10px;margin-top:12px">'
++'<button type="button" data-act="story-choice" data-id="archive" class="choice-card btn-gold" aria-label="Save the Archive"><span class="ct">📜 Save the Archive</span><span style="display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px">Evidence survives. Tomas does not. His widow will come.</span></button>'
++'<button type="button" data-act="story-choice" data-id="tomas" class="choice-card" style="border:2px solid #426f50;background:linear-gradient(165deg,#ffffff,#e6f2e9);color:#23402f;animation-delay:.1s" aria-label="Help the Wounded Guard Tomas"><span class="ct">🩹 Help Tomas, the wounded guard</span><span style="display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px">A living witness. The archive burns; one page escapes.</span></button>'
 +'</div></section>';
 }else if(active&&activeDef){
 h+='<section class="panel" style="margin-top:12px;padding:16px" aria-label="'+esc(activeDef.name)+' actions">'
-+'<h3 class="font-display" style="font-size:20px;font-weight:700;margin:0">'+activeDef.name.split(" ")[0]+' — choose an action</h3>'
-+'<div class="grid grid3" style="margin-top:8px;gap:8px">'
++'<div style="display:flex;align-items:center;gap:10px">'+heroImage(active.heroId,"height:44px;width:36px;border-radius:9px;border:2px solid #c5a46d;flex-shrink:0;")
++'<h3 class="font-display" style="font-size:21px;font-weight:700;margin:0">'+activeDef.name.split(" ")[0]+' — choose an action</h3></div>'
++'<div class="grid grid3" style="margin-top:10px;gap:8px">'
 +abilitiesFor(activeDef.heroClass).map(function(a){var cd=active.cooldowns[a.id]||0;
-return '<button type="button" data-act="ability" data-id="'+a.id+'" data-hero="'+active.heroId+'" '+(cd>0?"disabled":"")+' aria-label="'+a.name+(cd>0?", cooldown "+cd:"")+'" class="'+(a.id==="basic"?"btn-ghost":"btn-gold")+'" style="padding:12px 14px;text-align:left">'
-+'<span style="display:block;font-weight:700">'+a.name+(cd>0?" · CD "+cd:"")+'</span>'
-+'<span style="display:block;font-size:12px;font-weight:500;opacity:.85">'+esc(a.desc)+'</span></button>';}).join("")
+return '<button type="button" data-act="ability" data-id="'+a.id+'" data-hero="'+active.heroId+'" '+(cd>0?"disabled":"")+' aria-label="'+a.name+(cd>0?", cooldown "+cd:"")+'" class="choice-card '+(a.id==="basic"?"btn-ghost":"btn-gold")+'" style="padding:12px 14px">'
++'<span style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px"><span aria-hidden="true" style="font-size:19px">'+(ABILITY_ICONS[a.id]||"⚔")+'</span>'+a.name+(cd>0?" · CD "+cd:"")+'</span>'
++'<span style="display:block;font-size:12.5px;font-weight:500;opacity:.88;margin-top:3px">'+esc(a.desc)+'</span></button>';}).join("")
 +'</div></section>';
 }else{
-h+='<p class="panel small dim" role="status" style="margin-top:12px;padding:16px;text-align:center;font-weight:600">'
-+(b.finished?"The battle is decided…":b.contract.enemy+" acts…")+'</p>';}
+h+='<p class="panel small dim" role="status" style="margin-top:12px;padding:16px;text-align:center;font-weight:700">'
++(b.finished?"The battle is decided…":"⚔ "+b.contract.enemy+" acts…")+'</p>';}
 h+='<section class="panel" style="margin-top:12px;padding:16px" aria-label="Battle log">'
 +'<h3 style="margin:0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">Battle Log</h3>'
 +'<ol class="clean small" style="margin-top:8px">'
-+b.log.slice(-9).map(function(line){return '<li style="display:flex;gap:8px;padding:3px 0"><span style="color:#c29a4e">◆</span><span>'+esc(line)+'</span></li>';}).join("")
++b.log.slice(-9).map(function(line,i,arr){var latest=i===arr.length-1;
+return '<li class="'+(latest?"log-latest":"")+'" style="display:flex;gap:8px;padding:3px 0"><span style="color:#c29a4e">◆</span><span>'+esc(line)+'</span></li>';}).join("")
 +'</ol></section>';return h;}
 function renderReport(){var el=document.getElementById("overlay");
 if(!report){el.innerHTML="";return;}
 var r=battleReport(report.battle);
-el.innerHTML='<div class="overlay" role="dialog" aria-label="Battle report"><section class="gold-frame sheet rise-in">'
+var nums=[];
+var gm=/\+([\d,]+) gold/.exec(report.rewardsText);
+var mm=/\+([\d,]+) materials/.exec(report.rewardsText);
+var rm=/\+([\d,]+) reputation/.exec(report.rewardsText);
+if(gm)nums.push(["🪙 Gold",parseInt(gm[1].replace(/,/g,""),10),"#a9823f"]);
+if(mm)nums.push(["◆ Materials",parseInt(mm[1].replace(/,/g,""),10),"#2e5f9e"]);
+if(rm)nums.push(["★ Reputation",parseInt(rm[1].replace(/,/g,""),10),"#426f50"]);
+var win=report.battle.finished==="win";
+el.innerHTML='<div class="overlay" role="dialog" aria-label="Battle report"><section class="gold-frame sheet rise-in" style="position:relative;overflow:hidden">'
 +'<div class="kicker">Battle Report</div>'
-+'<h2 class="font-display" style="font-size:30px;font-weight:700;margin:4px 0 0">'+r.headline+'</h2>'
++'<h2 class="font-display" style="font-size:34px;font-weight:700;margin:4px 0 0">'+(win?"🏆 ":"")+r.headline+'</h2>'
++(nums.length?'<div style="display:grid;grid-template-columns:repeat('+nums.length+',1fr);gap:8px;margin-top:14px">'
++nums.map(function(x){return '<div class="stat-box" style="padding:12px 6px"><div class="reward-big" style="color:'+x[2]+'">+<span data-countup="'+x[1]+'">0</span></div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-top:3px">'+x[0]+'</div></div>';}).join("")
++'</div>':"")
 +'<p class="small" style="font-weight:600;color:var(--emerald)">'+esc(report.rewardsText)+'</p>'
 +'<h3 style="margin:16px 0 0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)">What decided it</h3>'
 +'<ul class="clean small" style="margin-top:6px">'+r.factors.map(function(f){return '<li style="display:flex;gap:8px;padding:3px 0"><span style="color:#c29a4e">◆</span><span>'+esc(f)+'</span></li>';}).join("")+'</ul>'
@@ -813,17 +1113,19 @@ el.innerHTML='<div class="overlay" role="dialog" aria-label="Battle report"><sec
 +'<ul class="clean small" style="margin-top:6px">'+r.fixes.map(function(f){return '<li style="display:flex;gap:8px;padding:3px 0"><span style="color:var(--crimson)">▸</span><span>'+esc(f)+'</span></li>';}).join("")+'</ul>':"")
 +(report.notes.length?'<div class="small" style="margin-top:16px;border:1px solid var(--border);background:rgba(255,255,255,.8);border-radius:12px;padding:12px">'
 +report.notes.map(function(n){return '<p style="margin:0;padding:2px 0">'+esc(n)+'</p>';}).join("")+'</div>':"")
-+'<button type="button" data-act="report-continue" class="btn-gold" style="margin-top:20px;width:100%;padding:12px 20px;font-size:16px">Continue</button>'
++'<button type="button" data-act="report-continue" class="btn-gold" style="margin-top:20px;width:100%;padding:13px 20px;font-size:16px">Continue</button>'
 +'</section></div>';}
+
 function render(){renderHeader();renderNav();renderReport();renderToast();
 var app=document.getElementById("app");
 var html=battle?renderBattle():tab==="guild"?renderGuild():tab==="heroes"?renderHeroes():tab==="contracts"?renderContracts():tab==="forge"?renderForge():renderJournal();
-app.innerHTML='<div class="rise-in">'+html+'</div>';}
+app.innerHTML='<div class="'+(tabChanged?"tab-in":"rise-in")+'">'+html+'</div>';
+tabChanged=false;applyFx();animateHeader();animateReportRewards();}
 function scheduleEnemyTurn(){if(enemyTimer)clearTimeout(enemyTimer);
 if(!battle||battle.finished||battle.choicePending)return;
 var pending=battle.team.some(function(c){return c.hp>0&&!c.acted;});
 if(pending)return;
-enemyTimer=setTimeout(function(){if(battle&&!battle.finished){enemyTurn(game,battle);afterBattleChange();}},650);}
+enemyTimer=setTimeout(function(){if(battle&&!battle.finished){var before=snapshotBattle(battle);enemyTurn(game,battle);fx=battleFxFrom(before,battle,"enemy");afterBattleChange();}},950);}
 function afterBattleChange(){
 if(battle&&battle.finished&&!battleApplied){battleApplied=true;
 var outcome=applyBattleOutcome(game,battle);game.activeBattle=null;save();
@@ -837,13 +1139,14 @@ if(game.gold<12){notify("Preparation costs 12 gold. The Emergency Guild Contract
 game.gold-=12;game.pendingPrep={contractId:contract.id,gold:12};save();}
 battleApplied=false;
 battle=createBattle(game,contract,team,{storyId:storyId,scale:scale==null?1:scale});
+fx={acting:null,floaters:[],banner:"Round 1",hitEnemy:false,hitHeroes:[]};
 persistBattle();
 window.scrollTo(0,0);render();}
 document.addEventListener("click",function(ev){
 var el=ev.target.closest?ev.target.closest("[data-act]"):null;if(!el||el.disabled)return;
 var act=el.getAttribute("data-act"),id=el.getAttribute("data-id");
 switch(act){
-case "tab":tab=id;window.scrollTo(0,0);render();break;
+case "tab":tabChanged=tab!==id;tab=id;window.scrollTo(0,0);render();break;
 case "building-hotspot":ui.selectedBuilding=ui.selectedBuilding===id?null:id;render();
 if(ui.selectedBuilding){var panel=document.getElementById("building-detail");if(panel)panel.scrollIntoView({behavior:"smooth",block:"center"});}break;
 case "close-building":ui.selectedBuilding=null;render();break;
@@ -859,7 +1162,7 @@ var ilyra=findHero(draft,"ilyra");
 if(ilyra)ilyra.trust=ui.signaturePick==="honest"?70:ui.signaturePick==="guarded"?55:40;
 draft.stage="door";
 addJournal(draft,"Chapter I · A Home in Ruins","Foundation: "+(ui.foundationPick==="tavern"?"Tavern":"Blacksmith")+". Signature answer: "+ui.signaturePick+". Ilyra trust "+(ilyra?ilyra.trust:"")+". Someone is knocking at the gate — three someones.");});
-notify("The banner rises over Ravenwood. Three candidates are at the door.");break;
+notify("The banner rises over Ravenwood. Three candidates are at the door.");cityFx=true;applyFx();break;
 case "choose-hero":var def=heroDef(id);
 apply(function(draft){draft.secondHero=id;var h=freshHero(id,55);
 h.chronicle=["Signed with Ravenwood at the gate. "+def.bio];draft.heroes.push(h);
@@ -882,7 +1185,7 @@ if(draft.gold<cost.gold||draft.materials<cost.materials)return "Need "+cost.gold
 draft.gold-=cost.gold;draft.materials-=cost.materials;draft.buildings[id]=level+1;
 addJournal(draft,bdef.name+" — "+bdef.tiers[level+1],buildingEffect(id,level+1));
 return bdef.name+" is now "+bdef.tiers[level+1]+". "+buildingEffect(id,level+1)+".";});
-if(bmsg)notify(bmsg);break;
+if(bmsg){notify(bmsg);if(bmsg.indexOf("is now")>=0){cityFx=true;applyFx();}}break;
 case "buy-mats":var m1=apply(function(draft){
 if(draft.gold<draft.materialsPrice*5)return "5 materials cost "+(draft.materialsPrice*5)+" gold at today's price.";
 draft.gold-=draft.materialsPrice*5;draft.materials+=5;
@@ -943,9 +1246,11 @@ var teamList=Object.keys(ui.team).map(function(hid){return{heroId:hid,position:u
 var cs=game.contractState[sel.id];
 var dscale=sel.id==="emergency"?Math.max(0.55,Math.min(1,teamList.length/2)):1+((cs&&cs.wins)||0)*0.08+(cs&&cs.retreats>0&&cs.wins===0?0.1:0);
 startBattle(sel,teamList,null,dscale);break;
-case "forge-hero":ui.forgeHero=id;render();break;
+case "forge-hero":forgeFx=null;forgeTimers.forEach(clearTimeout);forgeTimers=[];ui.forgeHero=id;render();break;
 case "branch":ui.branchPick=id;render();break;
-case "forge-upgrade":var fmsg=apply(function(draft){var h=findHero(draft,ui.forgeHero);if(!h)return "Hero not found.";
+case "forge-upgrade":var forgeBefore=findHero(game,ui.forgeHero);
+var prevLevel=forgeBefore?forgeBefore.weaponLevel:0,prevBranch=forgeBefore?forgeBefore.branch:null;
+var fmsg=apply(function(draft){var h=findHero(draft,ui.forgeHero);if(!h)return "Hero not found.";
 if(draft.deferredWages>0)return "Deferred wages lock optional spending.";
 var cap=draft.buildings.blacksmith===0?0:draft.buildings.blacksmith===1?3:6;
 if(h.weaponLevel>=6)return "Prototype forge cap is +6. +9 arrives with the full slice.";
@@ -957,20 +1262,33 @@ if(h.weaponLevel===6)h.branch=ui.branchPick;
 h.chronicle.unshift("Weapon forged to +"+h.weaponLevel+(h.branch?" ("+BRANCH_INFO[h.branch].name+" branch)":"")+": "+weaponName(h.weaponLevel,h.branch)+".");
 addJournal(draft,"Forge: "+weaponName(h.weaponLevel,h.branch)+" +"+h.weaponLevel,heroDef(h.id).name+"'s weapon transformed — silhouette, guard, crystal and behavior, not just color."+(h.branch?" "+BRANCH_INFO[h.branch].desc:""));
 return weaponName(h.weaponLevel,h.branch)+" +"+h.weaponLevel+" forged for "+heroDef(h.id).name.split(" ")[0]+".";});
-if(fmsg)notify(fmsg);break;
+var forgeAfter=findHero(game,ui.forgeHero);
+if(forgeAfter&&forgeAfter.weaponLevel>prevLevel){
+forgeTimers.forEach(clearTimeout);forgeTimers=[];
+forgeFx={heroId:forgeAfter.id,fromLevel:prevLevel,fromBranch:prevBranch,toLevel:forgeAfter.weaponLevel,toBranch:forgeAfter.branch,phase:reducedMotion()?"morph":"hammer"};
+render();
+if(reducedMotion()){forgeBurst=true;applyFx();if(fmsg)notify(fmsg);
+forgeTimers.push(setTimeout(function(){forgeFx=null;render();},1500));}
+else{forgeTimers.push(setTimeout(function(){if(forgeFx){forgeFx.phase="morph";forgeBurst=true;render();applyFx();if(fmsg)notify(fmsg);}},900));
+forgeTimers.push(setTimeout(function(){forgeFx=null;render();},2700));}
+}else if(fmsg)notify(fmsg);break;
+case "goto-forge":ui.forgeHero=id;tabChanged=tab!=="forge";tab="forge";window.scrollTo(0,0);render();break;
 case "reset-ask":ui.confirmReset=true;render();break;
 case "reset-cancel":ui.confirmReset=false;render();break;
 case "reset-confirm":game=createInitialState();battle=null;report=null;tab="guild";
 ui={ilyraPos:"front",foundationPick:null,signaturePick:null,routePick:"main",heroSegment:"roster",selectedHero:null,selectedContract:null,team:{},forgeHero:"ilyra",branchPick:"titan",confirmReset:false,selectedBuilding:null};
 try{localStorage.removeItem(SAVE_KEY);}catch(e){}save();render();window.scrollTo(0,0);
 notify("A new guild is founded. The banner rises again.");break;
-case "ability":if(battle){heroAction(game,battle,el.getAttribute("data-hero"),id);afterBattleChange();}break;
+case "ability":if(battle){var beforeAct=snapshotBattle(battle);heroAction(game,battle,el.getAttribute("data-hero"),id);fx=battleFxFrom(beforeAct,battle,el.getAttribute("data-hero"));afterBattleChange();
+var stageEl=document.querySelector("[data-battle-stage]");
+if(stageEl)window.scrollTo({top:Math.max(0,stageEl.getBoundingClientRect().top+window.scrollY-104),behavior:reducedMotion()?"auto":"smooth"});}break;
 case "retreat":if(battle&&!battle.finished){battle.finished="retreat";
 battle.log.push("The guild retreats in good order. No hero is wounded.");afterBattleChange();}break;
 case "story-choice":apply(function(draft){draft.archiveChoice=id;
 if(id==="archive")addJournal(draft,"Decision: Save the Archive","The document chest survived. Tomas did not. His widow will come to the gate in time — and the archive will speak in Chapter II.");
 else addJournal(draft,"Decision: Help Tomas","Tomas lives, and owes the guild his life. The archive burned; one page survived, and someone will try to sell it.");});
 if(battle){battle.choicePending=false;
+fx={acting:null,floaters:[],banner:id==="archive"?"Archive Saved":"Tomas Saved",hitEnemy:false,hitHeroes:[]};
 battle.log.push(id==="archive"?"You cover Ilyra while she drags the document chest from the flames.":"You drag Tomas clear of the well while Ilyra holds the guards alone.");
 persistBattle();render();scheduleEnemyTurn();}break;
 case "report-continue":report=null;battle=null;game.activeBattle=null;save();tab="guild";window.scrollTo(0,0);render();break;
