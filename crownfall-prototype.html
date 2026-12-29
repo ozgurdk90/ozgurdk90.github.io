@@ -7,9 +7,9 @@
 <link rel="icon" href="data:," />
 <title>Hero Tycoon: Crownfall — Visual Quality Prototype</title>
 <style>
-:root{color-scheme:light;--bg:#f3eadb;--surface:#fffaf0;--text:#233c60;--dim:#5d6a80;--border:#d8c9a3;--accent:#c29a4e;--emerald:#426f50;--crimson:#aa493e;--radius:14px}
+:root{color-scheme:light;--bg:#f3eadb;--surface:#fffaf0;--text:#233c60;--dim:#5d6a80;--border:#d8c9a3;--accent:#c29a4e;--emerald:#426f50;--crimson:#aa493e;--radius:14px;--bottom-inset:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));--nav-clear:calc(104px + var(--bottom-inset))}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:var(--nav-clear)}
 body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#bfe3f7 0%,#eaf3fb 34%,#f7f3e3 78%,#eef4e2 100%);background-attachment:fixed;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;cursor:pointer;min-height:44px}
 button:disabled{cursor:default}
@@ -23,8 +23,8 @@ header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);ba
 .hsub{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;text-align:left}
 @media(min-width:640px){.hsub{font-size:11px;letter-spacing:.09em}}
 .pills{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700}
-main{max-width:768px;margin:0 auto;padding:0 12px 176px}
-@media(min-width:640px){main{padding:0 16px 176px}}
+main{max-width:768px;margin:0 auto;padding:0 12px calc(var(--nav-clear) + 72px)}
+@media(min-width:640px){main{padding:0 16px calc(var(--nav-clear) + 72px)}}
 .gold-frame{position:relative;border:1.5px solid #c5a46d;border-radius:var(--radius);background:linear-gradient(165deg,#fffdf6,#fffaf0 55%,#fdf0d5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 14px 34px rgba(90,110,140,.22)}
 .panel{border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(170deg,#fffdf6,#fff6e3);box-shadow:0 8px 22px rgba(90,110,140,.16)}
 .btn-gold{background:linear-gradient(180deg,#e8cf96,#c5a46d 48%,#a9823f);color:#2a1e08;font-weight:700;border:1px solid #96702c;border-radius:10px;box-shadow:0 5px 14px rgba(169,130,63,.35),inset 0 1px 0 rgba(255,255,255,.65);transition:filter .15s,transform .15s,opacity .15s}
@@ -60,10 +60,10 @@ nav.bottom .bar{display:flex;align-items:stretch;justify-content:space-between;p
 nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:transparent;border-radius:8px;padding:4px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
 nav.bottom button.active{background:#233c60;color:#fff}
 nav.bottom svg{width:20px;height:20px}
-.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(35,60,96,.4);padding:12px}
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(35,60,96,.4);padding:12px 12px calc(12px + var(--bottom-inset))}
 @media(min-width:640px){.overlay{align-items:center}}
-.sheet{max-height:88vh;width:100%;max-width:512px;overflow-y:auto;padding:20px}
-.toast{position:fixed;left:16px;right:16px;bottom:96px;z-index:50;margin:0 auto;max-width:448px;border-radius:12px;border:1px solid var(--accent);background:#fff;padding:12px 16px;text-align:center;font-size:14px;font-weight:500;box-shadow:0 18px 40px rgba(35,60,96,.3)}
+.sheet{max-height:calc(88dvh - var(--bottom-inset));width:100%;max-width:512px;overflow-y:auto;padding:20px;scroll-padding-bottom:24px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--bottom-inset));z-index:50;margin:0 auto;max-width:448px;border-radius:12px;border:1px solid var(--accent);background:#fff;padding:12px 16px;text-align:center;font-size:14px;font-weight:500;box-shadow:0 18px 40px rgba(35,60,96,.3)}
 .diamond{width:10px;height:10px;transform:rotate(45deg);border:1px solid #b9c4d4;background:#fff;display:inline-block}
 .diamond.on{border-color:var(--accent);background:var(--accent)}
 ul.clean{list-style:none;margin:0;padding:0}
