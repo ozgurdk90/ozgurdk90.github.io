@@ -93,7 +93,7 @@ ul.clean{list-style:none;margin:0;padding:0}
 @keyframes chargePulse{0%,100%{box-shadow:0 0 0 2px rgba(170,73,62,.55),0 14px 30px rgba(35,60,96,.4)}50%{box-shadow:0 0 0 5px rgba(220,80,60,.85),0 14px 34px rgba(170,73,62,.55)}}
 .tab-in{animation:tabIn .38s cubic-bezier(.22,1,.36,1) both}
 .fig{position:absolute;z-index:5;text-align:center;transition:opacity .4s,filter .4s}
-.fig .portrait{border:0;border-radius:0;clip-path:none;box-shadow:none;background-repeat:no-repeat;position:relative;overflow:hidden;background-color:transparent;filter:saturate(1.12) contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 61% 55% at 50% 47%,#000 60%,rgba(0,0,0,.62) 81%,transparent 98%),linear-gradient(90deg,transparent 0,#000 23%,#000 77%,transparent 100%),linear-gradient(180deg,transparent 0,#000 17%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 61% 55% at 50% 47%,#000 60%,rgba(0,0,0,.62) 81%,transparent 98%),linear-gradient(90deg,transparent 0,#000 23%,#000 77%,transparent 100%),linear-gradient(180deg,transparent 0,#000 17%,#000 82%,transparent 100%);mask-composite:intersect}.fig .portrait img{transform:scale(.96);transform-origin:50% 58%} .fig::before{content:"";position:absolute;left:8%;right:8%;bottom:34px;height:18px;border-radius:50%;background:rgba(20,42,68,.38);filter:blur(3px);z-index:-1}.fig .plate{margin-top:2px;background:rgba(24,45,74,.94);border:1.5px solid #e8cf96;color:#fff;border-radius:10px;padding:4px 6px 6px;box-shadow:0 8px 18px rgba(20,42,68,.42)}
+.fig .portrait{border:0;border-radius:0;clip-path:none;box-shadow:none;background-repeat:no-repeat;position:relative;overflow:hidden;background-color:transparent;filter:saturate(1.12) contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 61% 55% at 50% 47%,#000 60%,rgba(0,0,0,.62) 81%,transparent 98%),linear-gradient(90deg,transparent 0,#000 23%,#000 77%,transparent 100%),linear-gradient(180deg,transparent 0,#000 17%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 61% 55% at 50% 47%,#000 60%,rgba(0,0,0,.62) 81%,transparent 98%),linear-gradient(90deg,transparent 0,#000 23%,#000 77%,transparent 100%),linear-gradient(180deg,transparent 0,#000 17%,#000 82%,transparent 100%);mask-composite:intersect}.fig .portrait img{transform:scale(.96);transform-origin:50% 58%} .fig::before{content:"";position:absolute;left:8%;right:8%;bottom:34px;height:18px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(20,42,68,.42),rgba(20,42,68,.16) 58%,transparent 74%);z-index:-1}.fig .plate{margin-top:2px;background:rgba(24,45,74,.94);border:1.5px solid #e8cf96;color:#fff;border-radius:10px;padding:4px 6px 6px;box-shadow:0 8px 18px rgba(20,42,68,.42)}
 
 .fig.idle{animation:bob 2.8s ease-in-out infinite}
 .fig.acting-r{animation:lungeR .62s cubic-bezier(.22,1,.36,1)}
@@ -411,7 +411,7 @@ nav.bottom svg{width:18px;height:18px}
 .district-level{position:absolute;z-index:2;right:10px;top:10px;padding:4px 10px;border-radius:999px;background:rgba(24,45,74,.92);border:1.5px solid #e8cf96;color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 .district-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .district-actions button{padding:7px 10px;font-size:12.5px;min-height:44px}
-.architecture-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.architecture-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
 .architecture-step{border:1.5px solid var(--border);border-radius:10px;padding:7px 6px;text-align:center;background:#fff;color:var(--dim);font-size:11px;font-weight:800;line-height:1.2}
 .architecture-step.on{border-color:#c29a4e;background:#fdf0d5;color:#6e551f;box-shadow:0 5px 14px rgba(169,130,63,.22)}
 .district-models{position:absolute;left:8px;right:8px;bottom:66px;z-index:6;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;pointer-events:none}
@@ -807,6 +807,20 @@ nav button svg{width:22px;height:22px;flex:none}
 .battle-scene-img{animation:scenePan 28s ease-in-out infinite alternate;will-change:transform}
 .battle-sun{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 18% 8%,rgba(255,244,200,.5),rgba(255,244,200,0) 42%)}
 .battle-ground{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(24,45,74,.34),rgba(24,45,74,0) 78%)}
+/* Premium parity: arena ground patterns + lanes, contact-synced hit
+   reaction (~0.6s), colorblind HP stripes, banner separation. */
+.battle-ground::before{content:"";position:absolute;left:0;right:0;bottom:104px;height:3px;background:linear-gradient(90deg,transparent,rgba(255,250,235,.75) 18%,rgba(255,250,235,.75) 82%,transparent)}
+.battle-ground::after{content:"";position:absolute;left:0;right:0;bottom:142px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,250,235,.45) 22%,rgba(255,250,235,.45) 78%,transparent)}
+[data-arena="hollow"] .battle-ground{background:radial-gradient(ellipse 46% 30% at 22% 88%,rgba(66,111,80,.5),transparent 70%),radial-gradient(ellipse 40% 26% at 78% 90%,rgba(66,111,80,.45),transparent 70%),repeating-linear-gradient(96deg,transparent 0 46px,rgba(58,42,24,.4) 46px 50px,transparent 50px 92px),linear-gradient(to top,rgba(24,45,74,.34),rgba(24,45,74,0) 78%)}
+[data-arena="ember"] .battle-ground{background:linear-gradient(115deg,transparent 30%,rgba(255,140,40,.85) 31%,transparent 33%),linear-gradient(64deg,transparent 58%,rgba(255,110,30,.8) 59%,transparent 61%),linear-gradient(152deg,transparent 74%,rgba(255,170,60,.75) 75%,transparent 77%),radial-gradient(ellipse 52% 30% at 50% 96%,rgba(170,73,62,.5),transparent 72%),linear-gradient(to top,rgba(69,26,3,.4),rgba(69,26,3,0) 78%)}
+[data-arena="frost"] .battle-ground{background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.9) 23%,transparent 25%),linear-gradient(72deg,transparent 55%,rgba(190,230,255,.9) 56%,transparent 58%),linear-gradient(140deg,transparent 80%,rgba(255,255,255,.8) 81%,transparent 83%),radial-gradient(ellipse 60% 34% at 50% 94%,rgba(126,195,255,.45),transparent 72%),linear-gradient(to top,rgba(24,45,74,.3),rgba(24,45,74,0) 78%)}
+.fig.anim-hit .rig,.fig.anim-hit .rig-head{animation-duration:calc(.60s/var(--fx-speed));animation-delay:var(--contact-delay,0s)}
+.cinematic-banner{top:33%}
+.phase-banner{top:19%!important;z-index:25}
+body.cb-friendly .mini-fill,body.cb-friendly .bar-fill,body.cb-friendly .shield-fill{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)!important}
+body.cb-friendly .mini-bar,body.cb-friendly .bar-track{background-image:repeating-linear-gradient(45deg,rgba(35,60,96,.16) 0 5px,transparent 5px 10px)}
+.city-crossfade{transition:opacity 1.2s ease}
+@media(prefers-reduced-motion:reduce){.city-crossfade{transition:none}.fig.anim-hit .rig,.fig.anim-hit .rig-head{animation-delay:0s}}
 .battle-coach{margin-top:10px;border:1.5px solid #426f50;background:linear-gradient(120deg,#eef7ee,#fdf6e0);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#23402f}
 .battle-coach strong{color:#1e5631}
 .city-sparkles{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
@@ -20763,12 +20777,16 @@ function weaponProvenance(hero){var def=heroDef(hero.id);var branch=hero.branch?
 var title=hero.missions>=20?def.name.split(" ")[0]+"'s Oath":hero.weaponLevel>=9?"Crowned Edge":weaponName(hero.weaponLevel,hero.branch);
 return{smith:hero.weaponLevel>=6?"Borin's master anvil":"Ravenwood guild forge",kingdom:"Crownfall",previousOwner:hero.missions>=20?"No previous owner — it earned its title in Ravenwood hands":"Guild stores",battles:hero.missions||0,title:title,branch:branch};}
 function architectureScore(s){ensureDistricts(s);return restorationPct(s)+Object.keys(s.buildings).reduce(function(a,k){return a+s.buildings[k]*4;},0)+DISTRICTS.reduce(function(a,d){return a+districtLevel(s,d.id)*5;},0);}
-function cityArchitecture(s){var score=architectureScore(s),restore=restorationPct(s);
-if(score>=185)return{tier:4,name:"Legendary Kingdom",art:"cityTier4",next:"The crown itself answers to Ravenwood"};
-if(score>=105||restore>=78)return{tier:3,name:"Royal Palace",art:"cityTier3",next:"Legendary Kingdom at score 185 — districts and restoration together"};
-if(score>=45||restore>=34)return{tier:2,name:"Castle",art:"cityTier2",next:"Royal Palace at architecture score 105"};
-return{tier:1,name:"Small Guild",art:"cityTier1",next:"Castle at 34% restoration or architecture score 45"};}
-function guildTier(s){var arch=cityArchitecture(s);return{name:arch.name,next:arch.next+" · architecture "+architectureScore(s)};}
+function cityArchitecture(s){/* Name, ladder and painted stage share ONE measure:
+   core building levels (0/1/7/13/18 = Ruined/Inn/Fortress/Citadel/Celestial). */
+var info=cityTierInfo(s),art=["cityTier1","cityTier2","cityTier2","cityTier3","cityTier4"][info.tierIndex];
+return{tier:info.tierIndex+1,name:info.tier,art:art,next:info.nextTier?(info.levelsToNext+" building levels to "+info.nextTier):"The Celestial Kingdom stands complete"};}
+var CITY_TIERS=[{name:"Ruined Guild",short:"Ruined",at:0},{name:"Adventurer's Inn",short:"Inn",at:1},{name:"Guild Fortress",short:"Fortress",at:7},{name:"Royal Citadel",short:"Citadel",at:13},{name:"Celestial Kingdom",short:"Celestial",at:18}];
+function cityTierInfo(s){var levels=Object.keys(s.buildings||{}).reduce(function(a,k){return a+Math.max(0,Math.min(3,s.buildings[k]||0));},0);
+var idx=0;CITY_TIERS.forEach(function(t,i){if(levels>=t.at)idx=i;});
+var next=CITY_TIERS[idx+1]||null;
+return{levels:levels,total:18,tierIndex:idx,tier:CITY_TIERS[idx].name,nextTier:next?next.name:null,levelsToNext:next?next.at-levels:0};}
+function guildTier(s){var info=cityTierInfo(s);return{name:info.tier,next:info.nextTier?(info.levels+"/18 building levels · "+info.levelsToNext+" to "+info.nextTier):"18/18 building levels — the Celestial Kingdom stands complete."};}
 function careerTick(s,notes){
 s.career=s.career||{season:1,lastAgingWeek:1,conflicts:[],records:{}};
 if(s.week-(s.career.lastAgingWeek||1)>=12){s.career.lastAgingWeek=s.week;s.career.season=(s.career.season||1)+1;
@@ -20925,7 +20943,7 @@ if(!Array.isArray(s.contractLedger))s.contractLedger=[];
 if(!Array.isArray(s.pendingRivalCleanup))s.pendingRivalCleanup=[];
 if(s.partialWins==null)s.partialWins=0;
 if(!s.settings||typeof s.settings!=="object")s.settings={sound:false,battleSpeed:1,colorblind:false,readable:false,reduceMotion:false,contrast:false};
-s.settings.battleSpeed=[0.5,1,1.5,2].indexOf(Number(s.settings.battleSpeed))>=0?Number(s.settings.battleSpeed):1;
+s.settings.battleSpeed=[1,2,3].indexOf(Number(s.settings.battleSpeed))>=0?Number(s.settings.battleSpeed):(Number(s.settings.battleSpeed)>1?2:1);
 if(!s.world||typeof s.world!=="object")s.world={kingdom:"Peace",tradeRoute:"Open",mine:"Contested",famine:false,crisis:"None",alliances:[],cityOwners:{Millbrook:"Council",OreRoad:"Crimson Ravens",CrystalRoad:"Frostveil Houses"}};
 if(!Array.isArray(s.world.alliances))s.world.alliances=[];
 if(!s.world.cityOwners)s.world.cityOwners={Millbrook:"Council",OreRoad:"Crimson Ravens",CrystalRoad:"Frostveil Houses"};
@@ -21862,8 +21880,18 @@ function saveKeyFor(slot){return slot===1?SAVE_KEY:SAVE_KEY+"-slot-"+slot;}
 var game=null,tab="guild",battle=null,report=null,notice="",noticeTimer=null;
 var ui={openPanels:{},panelsAll:false,ilyraPos:"front",foundationPick:null,signaturePick:null,routePick:"main",heroSegment:"roster",selectedHero:null,selectedContract:null,team:{},forgeHero:null,branchPick:"titan",confirmReset:false,selectedBuilding:null,region:"hollow",gatePuzzle:false,gateSeq:[],orderSeq:[],orderMsg:"",marketBusy:false,marketQueue:[],marketStatus:"",collectionFilter:"all",simResult:null,simKey:"",codexFilter:"all",backupProof:"",audit:null,expeditionHero:null,courseHero:null,garrisonCaptain:null,merchFeatured:null,apprenticeMentor:null,tableHost:null,playhouseLead:null,menagerieKeeper:null,glassworksWright:null,mintMinter:null,apiaryBeekeeper:null,harborCaptain:null,postCourier:null,bathsBathkeeper:null,stablesRider:null,orchardOrchardist:null,loomworksWeaver:null,aquariumAquarist:null,vineyardVintner:null,kilnworksPotter:null,clockworksClockwright:null,saltworksSalter:null,dyehouseDyer:null,paperworksPapermaker:null,tanneryTanner:null,bakeryBaker:null,candleworksChandler:null,breweryBrewer:null,quarryQuarryman:null,sawmillSawyer:null,gemworksGemcutter:null,windmillMiller:null,perfumeryPerfumer:null,cooperageCooper:null,cartwrightCartwright:null,ropewalkRopemaker:null,apothecaryApothecary:null,saddlerySaddler:null,bookbinderyBinder:null,brickyardBrickmaker:null,soapworksSoapmaker:null,fletcheryFletcher:null,lockworksLocksmith:null,silverworksSilversmith:null,basketryBasketmaker:null,lanternworksLanternwright:null,shieldworksShieldwright:null,gloveworksGlover:null,millineryMilliner:null,distilleryDistiller:null,creameryCheesemaker:null,fisheryNetmaster:null,lighthouseLampkeeper:null,armouryArmourer:null,aviaryFalconer:null,silkworksSilkweaver:null,tailoryTailor:null,foundryCaster:null,herbariumHerbalist:null,mapworksCartographer:null,toyworksToymaker:null,inkworksInkmaker:null,bellworksBellfounder:null,sailworksSailmaker:null,woolworksWoolcomber:null,mirrorworksMirrorwright:null,laceworksLacemaker:null,mosaicworksMosaicist:null,joineryJoiner:null,enamelworksEnameller:null,coppersmithyCoppersmith:null,rugworksRugmaker:null,buttonworksButtonmaker:null,granaryThresher:null,hornworksHornworker:null,quiltworksQuilter:null,brushworksBrushmaker:null,networksNetmaker:null,flaxworksFlaxmaker:null,pitchworksPitchmaker:null,oarworksOarmaker:null,thatchworksThatcher:null,pewterworksPewterer:null,cobbleryCobbler:null,tileworksTiler:null,wireworksWiredrawer:null,chainworksChainsmith:null,cutleryCutler:null,plasterworksPlasterer:null,waxworksWaxwright:null,sunworksPolisher:null,coralworksCarver:null,pearlworksPearler:null,porcelainworksThrower:null,lacquerworksLacquerer:null,jadeworksJadier:null,opalworksOpaler:null,amberworksAmberwright:null,crystalworksCrystalwright:null,goldsmithyGoldsmith:null,tinsmithyTinsmith:null,bronzeworksBronzefounder:null,marbleworksStonecarver:null,velvetworksVelvetweaver:null,ebonyworksEbonist:null,ivoryworksIvorycarver:null,cedarworksCedarwright:null,flintworksFlintknapper:null,parchmentworksParchmenter:null,obsidianworksObsidiancarver:null,topazworksTopazcutter:null,quartzworksQuartzshaper:null,garnetworksGarnetsetter:null,moonstoneworksMoonstonecarver:null,sunstoneworksSunstonesetter:null,bloodstoneworksBloodstonecarver:null,lapisworksLapissetter:null,agateworksAgatecarver:null,onyxworksOnyxsetter:null,carnelianworksCarneliancarver:null,citrineworksCitrineshaper:null,hematiteworksHematitecarver:null,malachiteworksMalachitecarver:null,turquoiseworksTurquoisesetter:null,amethystworksAmethystshaper:null,sapphireworksSapphirecutter:null,rubyworksRubykindler:null,emeraldworksEmeraldcarver:null,diamondworksDiamondprismist:null,mithrilworksMithrilweaver:null,adamantworksAdamantgrinder:null,orichalcumworksSunbellfounder:null,electrumworksElectrumgilder:null,platinumworksPlatinumfletcher:null,palladiumworksPalladiumringer:null,iridiumworksIridiumsparker:null,rhodiumworksRhodiumrosier:null,osmiumworksOsmiumshaper:null,rutheniumworksRutheniumkindler:null,titaniumworksTitaniumwright:null,tungstenworksTungstenkeeper:null,cobaltworksCobaltkeeper:null,nickelworksNickelkeeper:null,chromiumworksChromekeeper:null,vanadiumworksVanadiumkeeper:null,zincworksZinckeeper:null,bismuthworksBismuthkeeper:null,antimonyworksAntimonykeeper:null,manganeseworksManganesekeeper:null,cadmiumworksCadmiumkeeper:null,telluriumworksTelluriumkeeper:null,seleniumworksSeleniumkeeper:null,germaniumworksGermaniumkeeper:null,galliumworksGalliumkeeper:null,indiumworksIndiumkeeper:null,thalliumworksThalliumkeeper:null,siliconworksSiliconkeeper:null,guildIndexFilter:"all"};
 var battleApplied=false,enemyTimer=null;
-function save(){try{var raw=JSON.stringify(game);localStorage.setItem(saveKeyFor(activeSaveSlot()),raw);
-localStorage.setItem(SAVE_KEY+"-backup-"+activeSaveSlot(),raw);}catch(e){}}
+var saveRetryTimer=null,saveFailNotified=false;
+function save(){var slot=activeSaveSlot(),raw;try{raw=JSON.stringify(game);}catch(e){return;}
+function write(){localStorage.setItem(saveKeyFor(slot),raw);localStorage.setItem(SAVE_KEY+"-backup-"+slot,raw);
+try{localStorage.setItem(SAVE_KEY+"-backup-meta-"+slot,JSON.stringify({at:Date.now(),week:game.week,heroes:game.heroes.length}));}catch(e){}}
+try{write();saveFailNotified=false;}catch(e){
+/* Failed write: keep the in-memory career, retry the captured slot
+   (never whichever slot is active later) up to 3 times, tell once. */
+var tries=0;if(saveRetryTimer)clearTimeout(saveRetryTimer);
+(function retry(){tries++;try{write();saveFailNotified=false;notify("Save recovered — slot "+slot+", week "+game.week+" is stored again.");}
+catch(e2){if(tries<3)saveRetryTimer=setTimeout(retry,1200*tries);
+else if(!saveFailNotified){saveFailNotified=true;notify("Save failed after 3 retries — progress is kept in this tab and the last on-device backup is intact. Free browser storage, then take any action to save again.");}}})();}}
+function backupMeta(slot){try{var m=JSON.parse(localStorage.getItem(SAVE_KEY+"-backup-meta-"+slot)||"null");return m&&m.at?m:null;}catch(e){return null;}}
 function persistBattle(){if(game){game.activeBattle=(battle&&!battle.finished)?battle:null;}save();}
 function findContractDef(id,storyId){if(storyId&&STORY_BATTLES[storyId])return STORY_BATTLES[storyId];
 if(id==="emergency")return EMERGENCY;
@@ -21871,7 +21899,8 @@ if(id&&id.indexOf("trial-")===0){var tt=parseInt(id.split("-")[1],10);if(isFinit
 for(var i=0;i<ALL_CONTRACTS.length;i++)if(ALL_CONTRACTS[i].id===id)return ALL_CONTRACTS[i];
 return null;}
 function load(){var raw=null;try{raw=localStorage.getItem(saveKeyFor(activeSaveSlot()));}catch(e){}
-if(raw){try{JSON.parse(raw);}catch(e){try{raw=localStorage.getItem(SAVE_KEY+"-backup-"+activeSaveSlot());}catch(e2){raw=null;}}}
+var restoredFromBackup=false;
+if(raw){try{JSON.parse(raw);}catch(e){try{raw=localStorage.getItem(SAVE_KEY+"-backup-"+activeSaveSlot());restoredFromBackup=!!raw;}catch(e2){raw=null;}}}
 if(raw){try{game=normalizeState(JSON.parse(raw));}catch(e){game=createInitialState();}}else game=createInitialState();
 /* P0-03: a saved mid-battle state resumes exactly — round, active hero,
    HP/shields/cooldowns/effects, caravan HP, objective progress and the
@@ -21910,7 +21939,8 @@ else game.activeBattle=null;}
 if(!battle&&game.pendingPrep){/* Legacy save from before battle persistence: nothing to resume. */
 game.gold+=game.pendingPrep.gold;game.pendingPrep=null;game.activeBattle=null;
 notice="An interrupted contract from an older save was cancelled and its preparation cost refunded.";}
-ui.forgeHero=game.heroes[0]?game.heroes[0].id:"ilyra";}
+ui.forgeHero=game.heroes[0]?game.heroes[0].id:"ilyra";
+if(restoredFromBackup&&!notice)notice="Your stored save was unreadable, so the on-device backup was restored — week "+game.week+", "+game.heroes.length+" hero(es), exactly as last saved on this device.";}
 /* P0-03: every mutation is one atomic draft + one save write. The lock
    makes re-entrant/double-fired handlers no-ops. */
 var applying=false;
@@ -22053,6 +22083,7 @@ case "gavel":noiseBurst(.06,.06,"bandpass",620,0,2.5);tone(190,.1,"triangle",.05
 case "decree":tone(392,.35,"triangle",.035);tone(523,.4,"triangle",.032,.14);tone(659,.55,"sine",.028,.28);playSound("bell");break;
 case "phase":tone(98,.7,"sawtooth",.045,0,65);noiseBurst(.5,.05,"lowpass",700);tone(147,.6,"triangle",.04,.12,98);break;
 case "roar":tone(82,.8,"sawtooth",.05,0,55);noiseBurst(.65,.055,"bandpass",420,0,1.2);tone(123,.7,"square",.022,.08,82);break;
+case "build":noiseBurst(.07,.055,"bandpass",620,0,2.5);tone(190,.12,"triangle",.05,0,120);noiseBurst(.07,.045,"bandpass",520,.18,2.5);tone(165,.14,"triangle",.045,.18,105);tone(880,.5,"sine",.02,.34);break;
 case "forge":noiseBurst(.08,.05,"highpass",2400);tone(420,.16,"square",.032);tone(840,.24,"triangle",.045,.05);tone(1260,.32,"sine",.028,.12);break;
 case "victory":[523,659,784,1046].forEach(function(f,i){tone(f,.34,"triangle",.04,i*.11);});tone(1318,.5,"sine",.026,.46);break;
 case "defeat":[392,330,262,196].forEach(function(f,i){tone(f,.42,"sine",.038,i*.17);});break;
@@ -22146,6 +22177,7 @@ else if(actorDef.heroClass==="Necromancer"||actorDef.heroClass==="Spirit Healer"
 else if(actorDef.heroClass==="Engineer")behavior="turret";}
 var crit=newLog.indexOf("CRIT")>=0;
 var bondPair=actor!=="enemy"?(b.bondPairs||[]).filter(function(p){var partner=p.a===actor?p.b:p.b===actor?p.a:null;return partner&&b.team.some(function(c){return c.heroId===partner&&c.hp>0&&c.acted;});})[0]:null;
+var phaseBanner=(banner&&banner.indexOf("Phase ")===0)?banner:null;
 var surge=newLog.indexOf("BANNER SURGE")>=0;
 var combo=surge||(enemyDmg>0&&((b.marked&&b.armorStacks>0)||newLog.indexOf("interrupts")>=0||newLog.indexOf("Shatterpoint")>=0||newLog.indexOf("counterattacks")>=0||!!bondPair));
 if(combo)b.combo=(b.combo||0)+1;
@@ -22154,7 +22186,15 @@ if(surge)banner="BANNER SURGE";
 else if(crit)banner="CRITICAL";
 else if(combo)banner=bondPair?"BOND COMBO x"+b.combo+" — "+heroDef(bondPair.a).name.split(" ")[0]+" + "+heroDef(bondPair.b).name.split(" ")[0]:"COMBO x"+b.combo;
 else if(b.finished==="win")banner=battleResult(b).label;
-return{acting:actor,actionKind:actionKind,behavior:behavior,crit:crit,combo:combo,breakFx:breakFx,floaters:floaters,banner:banner,hitEnemy:enemyDmg>0,
+/* Contact frame: the victim reacts when the blow lands, not when the
+   attacker starts moving. Enemy strike lands at 320ms; hero contact
+   follows class/ability weight. Reaction then reads ~0.6s. */
+var contactMs=actor==="enemy"?320:!actorDef?0:
+actionKind==="heavy"?360:actionKind==="block"||actionKind==="dodge"?240:
+(actorDef.heroClass==="Ranger"||actorDef.heroClass==="Duelist")?220:
+(actorDef.heroClass==="Arcane Mage"||actorDef.heroClass==="Necromancer"||actorDef.heroClass==="Spirit Healer")?340:300;
+contactMs=Math.round(contactMs/((game.settings&&game.settings.battleSpeed)||1));
+return{acting:actor,actionKind:actionKind,behavior:behavior,crit:crit,combo:combo,breakFx:breakFx,floaters:floaters,banner:banner,phaseBanner:phaseBanner,contactMs:contactMs,hitEnemy:enemyDmg>0,
 projectile:proj?{from:actor==="enemy"?"enemy":"hero-"+actor,to:actor==="enemy"?"hero-"+(b.team.filter(function(c){return c.hp>0;})[0]||{}).heroId:"enemy",kind:proj}:null,impact:enemyDmg>0||newLog.indexOf("Hollow Thrall")>=0,
 hitHeroes:b.team.filter(function(c){var p=before.team[c.heroId];return p&&c.hp<p.hp;}).map(function(c){return c.heroId;}),
 blockedHeroes:b.team.filter(function(c){var p=before.team[c.heroId];return p&&c.shield<p.shield&&c.hp>=p.hp;}).map(function(c){return c.heroId;})};}
@@ -22173,7 +22213,9 @@ if(cityFx){cityFx=false;burst(document.querySelector("[data-city-stage]"),18,"sp
 if(forgeBurst){forgeBurst=false;burst(document.querySelector("[data-forge-stage]"),26,"spark");}
 if(!fx)return;var f=fx;fx=null;
 var stage=document.querySelector("[data-battle-stage]");if(!stage)return;
-if(f.crit){stage.classList.add("crit-cinematic");haptic([35,40,70]);playSound("steel");playSound("bell");}
+var contactMs=reducedMotion()?0:(f.contactMs||0);
+function atContact(fn){if(contactMs>0)setTimeout(fn,contactMs);else fn();}
+if(f.crit){atContact(function(){stage.classList.add("crit-cinematic");haptic([35,40,70]);playSound("steel");playSound("bell");});}
 if(f.combo){stage.classList.add("combo-cinematic");haptic([25,35,25,35,60]);}
 if(f.behavior&&f.acting){var actorEl=stage.querySelector('[data-anchor="'+(f.acting==="enemy"?"enemy":"hero-"+f.acting)+'"]');
 if(actorEl){var cfx=document.createElement("span");cfx.className="class-fx "+f.behavior;cfx.setAttribute("aria-hidden","true");actorEl.appendChild(cfx);
@@ -22181,20 +22223,21 @@ setTimeout(function(){if(cfx.parentNode)cfx.parentNode.removeChild(cfx);},1050);
 if(f.breakFx){var enemyEl=stage.querySelector('[data-anchor="enemy"]');
 if(enemyEl){var bfx=document.createElement("span");bfx.className="class-fx break";bfx.setAttribute("aria-hidden","true");enemyEl.appendChild(bfx);
 setTimeout(function(){if(bfx.parentNode)bfx.parentNode.removeChild(bfx);},950);}playSound(battle&&battle.contract.region==="frost"?"crystal":"stone");haptic(45);}
-if(f.banner&&f.banner.indexOf("Phase")===0)playSound("phase");
+if(f.phaseBanner)atContact(function(){playSound("phase");});
 else if(f.banner&&battle&&battle.contract.charged&&f.banner===battle.contract.charged)playSound("roar");
-else if(f.acting&&f.acting!=="enemy"){
+else if(f.acting&&f.acting!=="enemy"){atContact(function(){
 if(f.projectile&&f.projectile.kind==="arrow")playSound("bow");
 else if(f.behavior==="symbols"||f.behavior==="summon"||f.behavior==="chain")playSound("magic");
 else if(f.behavior==="barrier")playSound("shield");
 else if(f.behavior==="turret")playSound("wood");
-else playSound("steel");}
-else if(f.acting==="enemy")playSound(battle&&battle.contract.region==="frost"?"crystal":battle&&battle.contract.region==="ember"?"stone":"leather");
+else playSound("steel");});}
+else if(f.acting==="enemy")atContact(function(){playSound(battle&&battle.contract.region==="frost"?"crystal":battle&&battle.contract.region==="ember"?"stone":"leather");});
 if(f.floaters&&f.floaters.some(function(fl){return fl.cls==="heal";}))playSound("heal");
 if(f.floaters&&f.floaters.some(function(fl){return fl.text.indexOf("Interrupted")>=0;}))playSound("interrupt");
-if(f.banner){var bn=document.createElement("div");bn.className=(f.crit||f.combo)?"cinematic-banner":"turn-banner";bn.textContent=f.banner;
-stage.appendChild(bn);
-setTimeout(function(){if(bn.parentNode)bn.parentNode.removeChild(bn);},1750);}
+function showBanner(text,cls,delay){setTimeout(function(){var bn=document.createElement("div");bn.className=cls;bn.textContent=text;
+stage.appendChild(bn);setTimeout(function(){if(bn.parentNode)bn.parentNode.removeChild(bn);},1750);},delay);}
+if(f.banner&&f.banner!==f.phaseBanner)showBanner(f.banner,(f.crit||f.combo)?"cinematic-banner":"turn-banner",contactMs);
+if(f.phaseBanner)showBanner(f.phaseBanner,"turn-banner phase-banner",contactMs+((f.crit||f.combo)?950:0));
 if(f.projectile&&!reducedMotion()){
 var fromEl=stage.querySelector('[data-anchor="'+f.projectile.from+'"]');
 var toEl=stage.querySelector('[data-anchor="'+f.projectile.to+'"]');
@@ -22209,15 +22252,15 @@ pr.style.setProperty("--dx",(fx1-fx0)+"px");pr.style.setProperty("--dy",(fy1-fy0
 stage.appendChild(pr);
 setTimeout(function(){if(pr.parentNode)pr.parentNode.removeChild(pr);},750);}
 if(f.impact){var im=document.createElement("div");im.className="impact-burst";im.setAttribute("aria-hidden","true");
-im.style.left=fx1+"px";im.style.top=fy1+"px";im.style.animationDelay=".28s";stage.appendChild(im);
-setTimeout(function(){if(im.parentNode)im.parentNode.removeChild(im);},950);}}}
+im.style.left=fx1+"px";im.style.top=fy1+"px";im.style.animationDelay=(contactMs/1000)+"s";stage.appendChild(im);
+setTimeout(function(){if(im.parentNode)im.parentNode.removeChild(im);},950+contactMs);}}}
 f.floaters.forEach(function(fl,i){
 var anchor=stage.querySelector('[data-anchor="'+fl.anchor+'"]');if(!anchor)return;
 var el=document.createElement("div");el.className="floater "+fl.cls;el.textContent=fl.text;
 el.style.left=(anchor.offsetLeft+anchor.offsetWidth/2+(Math.random()*34-17))+"px";
 el.style.top=Math.max(4,anchor.offsetTop-16-i*5)+"px";
-el.style.animationDelay=(i*0.13)+"s";stage.appendChild(el);
-setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2400);});}
+el.style.animationDelay=(contactMs/1000+i*0.13)+"s";stage.appendChild(el);
+setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2400+contactMs);});}
 function countUp(el,from,to,dur){if(!el)return;
 if(reducedMotion()||from===to){el.textContent=fmt(to);return;}
 var start=null;
@@ -22965,7 +23008,8 @@ var citizens=restore<=0?0:Math.min(7,1+Math.floor(restore/14));var citizenHtml=c
 var smokeHtml=game.buildings.blacksmith>=1?'<span class="smoke-puff" aria-hidden="true" style="right:16%;top:22%"></span><span class="smoke-puff" aria-hidden="true" style="right:18%;top:19%;animation-delay:1.25s"></span><span class="smoke-puff" aria-hidden="true" style="right:14%;top:25%;animation-delay:2.3s"></span>':"";
 h+='<section class="gold-frame" data-city-stage="'+arch.tier+'" style="margin-top:12px;overflow:hidden;position:relative" aria-label="Guild city: '+arch.name+', '+stageLabel+', restoration '+restore+' percent. Tap a building to manage it.">'
 +'<div class="city-stage" style="position:relative;overflow:hidden;background-image:url('+IMG[arch.art]+');background-size:cover;background-position:50% 42%">'
-+'<img class="crisp-img" fetchpriority="high" decoding="async" src="'+IMG[arch.art]+'" alt="'+arch.name+' architecture" style="width:100%;object-fit:cover;object-position:50% 42%;filter:'+cityFilter+'" />'
++'<img class="crisp-img" fetchpriority="high" decoding="async" src="'+IMG.cityTier1+'" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%" />'
++'<img class="crisp-img city-crossfade" fetchpriority="high" decoding="async" src="'+IMG[arch.art]+'" alt="'+arch.name+' architecture" style="position:relative;width:100%;object-fit:cover;object-position:50% 42%;filter:'+cityFilter+';opacity:'+(0.25+restore/100*0.75).toFixed(2)+'" />'
 +smokeHtml+citizenHtml+cityHeroHtml(restore)+districtModelsHtml()
 +'<div class="city-tier"><div style="font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e2c98f">Guild tier</div><div class="font-display" style="font-size:21px;font-weight:800;line-height:1">'+guildTier(game).name+'</div><div style="font-size:11px;color:#cfe0f2">'+guildTier(game).next+'</div></div>'
 +(restore>0&&restore<100?'<span class="city-scaffold" aria-hidden="true" style="left:16%;bottom:92px"></span><span class="city-crane" aria-hidden="true" style="left:15%;bottom:218px"></span>':"")
@@ -22991,7 +23035,7 @@ return '<button type="button" data-act="building-hotspot" data-id="'+spot.id+'" 
 +'<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700"><span>'+stageLabel+' — tap a building</span><span style="white-space:nowrap">Restoration '+restore+'%</span></div>'
 +'<div class="muted-sm" style="margin-top:2px">'+nextStage+(citizens?' · '+citizens+' citizens in the streets':"")+(game.buildings.blacksmith>=1?' · forge chimney smoking':"")+'</div>'
 +bar(restore,100,"#c29a4e","Guild restoration")
-+'<div class="architecture-strip" aria-label="City architecture tiers">'+["Small Guild","Castle","Royal Palace","Legendary Kingdom"].map(function(name,i){return '<span class="architecture-step'+(arch.tier===i+1?" on":"")+'">'+(i+1)+'. '+name+'</span>';}).join("")+'</div>'
++(function(){var info=cityTierInfo(game);return '<div class="architecture-strip" aria-label="City tiers: '+info.tier+', '+info.levels+' of 18 building levels'+(info.nextTier?', '+info.levelsToNext+' levels to '+info.nextTier:', complete')+'">'+CITY_TIERS.map(function(t,i){return '<span class="architecture-step'+(info.tierIndex===i?" on":"")+'">'+t.short+' · '+t.at+'</span>';}).join("")+'</div><div class="muted-sm" style="margin-top:4px">'+info.levels+'/18 building levels — '+(info.nextTier?info.levelsToNext+' level'+(info.levelsToNext===1?"":"s")+' to '+info.nextTier:'the Celestial Kingdom stands complete')+'</div>';})()
 +'</div></div></section>';
 h+=buildingDetailPanel();
 (function(){var traces=decisionTraces(game);if(!traces.length)return;
@@ -23663,11 +23707,11 @@ return '<article class="panel" style="padding:14px"><div style="display:flex;ali
 h+=sectionTitle("Settings & Career Saves","Generated sound, battle speed, readability, colorblind-safe colors and three career slots. Autosave writes a backup for corrupt-save recovery.");
 h+='<section class="panel" style="padding:16px" aria-label="Game settings"><div style="display:flex;flex-wrap:wrap;gap:8px">'
 +'<button type="button" data-act="sound-toggle" class="'+(game.settings.sound?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.sound+'">Sound '+(game.settings.sound?"on":"off")+' — region/boss themes, material hits, city ambience, auction gavel, forge, victory/defeat</button>'
-+[0.5,1,1.5,2].map(function(v){return '<button type="button" data-act="setting-speed" data-id="'+v+'" class="'+(game.settings.battleSpeed===v?"btn-gold":"btn-ghost")+'" style="padding:10px 14px" aria-label="Battle speed '+v+'x">Battle '+v+'x</button>';}).join("")
++[1,2,3].map(function(v){return '<button type="button" data-act="setting-speed" data-id="'+v+'" class="'+(game.settings.battleSpeed===v?"btn-gold":"btn-ghost")+'" style="padding:10px 14px" aria-label="Battle speed '+v+'x">Battle '+v+'x</button>';}).join("")
 +'<button type="button" data-act="setting-colorblind" class="'+(game.settings.colorblind?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.colorblind+'">Colorblind-safe '+(game.settings.colorblind?"on":"off")+'</button>'
 +'<button type="button" data-act="setting-motion" class="'+(game.settings.reduceMotion?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.reduceMotion+'">Reduce motion '+(game.settings.reduceMotion?"on":"off")+'</button>'
 +'<button type="button" data-act="setting-contrast" class="'+(game.settings.contrast?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.contrast+'">High contrast '+(game.settings.contrast?"on":"off")+'</button>'
-+'<button type="button" data-act="setting-readable\" class="'+(game.settings.readable?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.readable+'">Large readable text '+(game.settings.readable?"on":"off")+'</button>'
++'<button type="button" data-act="setting-readable" class="'+(game.settings.readable?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-pressed="'+!!game.settings.readable+'">Large readable text '+(game.settings.readable?"on":"off")+'</button>'
 +'</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">'
 +[1,2,3].map(function(slot){return '<button type="button" data-act="save-slot" data-id="'+slot+'" class="'+(activeSaveSlot()===slot?"btn-gold":"btn-ghost")+'" style="padding:10px 16px" aria-label="Career save slot '+slot+'">Career slot '+slot+(activeSaveSlot()===slot?" · active":"")+'</button>';}).join("")
 +'</div>'
@@ -23676,6 +23720,7 @@ h+='<section class="panel" style="padding:16px" aria-label="Game settings"><div 
 +'<div style="display:flex;flex-wrap:wrap;gap:8px">'
 +'<button type="button" data-act="save-export" class="btn-gold" style="padding:10px 16px">Download backup (slot '+activeSaveSlot()+', week '+game.week+')</button>'
 +'<button type="button" data-act="save-verify" class="btn-ghost" style="padding:10px 16px">Verify backup &amp; recovery</button>'
++(backupMeta(activeSaveSlot())?'<button type="button" data-act="save-restore-backup" class="btn-ghost" style="padding:10px 16px" aria-label="Restore on-device backup for slot '+activeSaveSlot()+', week '+backupMeta(activeSaveSlot()).week+'">Restore on-device backup (week '+backupMeta(activeSaveSlot()).week+', '+new Date(backupMeta(activeSaveSlot()).at).toLocaleString("en-US")+')</button>':"")
 +'<label class="btn-ghost" style="padding:10px 16px;cursor:pointer;display:inline-block">Import backup file<input type="file" id="save-import-file" accept="application/json,.json" style="display:none" aria-label="Import backup file" /></label>'
 +'</div>'
 +(ui.backupProof?'<p class="small" role="status" style="margin:10px 0 0;border:1px solid var(--emerald);background:#fff;border-radius:10px;padding:10px 12px">'+esc(ui.backupProof)+'</p>':"")
@@ -23715,7 +23760,8 @@ var heroLefts=n===1?[5]:n===2?[2,19]:n===3?[1,14,27]:[0,11.5,23,34.5];
 var crop=enemyArtFor(b.contract);
 var enemyW=b.contract.scenario==="dragon"?240:b.contract.boss?216:168;var pal=regionPalette(b.contract.region);
 var charging=b.round%3===2&&!b.finished;
-var h='<section class="gold-frame stage" data-battle-stage="1" style="margin-top:12px;height:504px;background-image:url('+scene+');background-size:cover;background-position:'+scenePos+'" aria-label="Battle against '+esc(b.contract.enemy)+'">'
+var arenaKey=b.contract.region==="ember"?"ember":b.contract.region==="frost"?"frost":"hollow";
+var h='<section class="gold-frame stage" data-battle-stage="1" data-arena="'+arenaKey+'" style="--contact-delay:'+((f&&f.contactMs||0)/1000)+'s;margin-top:12px;height:504px;background-image:url('+scene+');background-size:cover;background-position:'+scenePos+'" aria-label="Battle against '+esc(b.contract.enemy)+'">'
 +'<img class="crisp-img battle-scene-img" fetchpriority="high" decoding="async" src="'+scene+'" alt="'+sceneAlt+'" style="position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:'+scenePos+'" />'
 +'<span class="battle-sun" aria-hidden="true"></span><span class="battle-ground" aria-hidden="true"></span>'
 +(b.contract.id==="story-seal"?'<span class="scenario-prop archive-fire" aria-hidden="true"></span>':"")
@@ -23738,6 +23784,8 @@ var h='<section class="gold-frame stage" data-battle-stage="1" style="margin-top
 +'<h2 class="font-display" style="font-size:23px;font-weight:700;line-height:1.12;margin:0;overflow-wrap:anywhere">'+b.contract.title+'</h2></div>'
 +'<div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">'
 +'<button type="button" data-act="auto-battle" aria-pressed="'+(!!(game.settings&&game.settings.autoBattle))+'" aria-label="Toggle auto-battle. Auto-battle never answers story decisions and never retreats." style="border-radius:10px;border:1.5px solid '+(game.settings&&game.settings.autoBattle?"#e8cf96":"rgba(255,255,255,.75)")+';background:'+(game.settings&&game.settings.autoBattle?"linear-gradient(180deg,#e8cf96,#a9823f)":"rgba(35,60,96,.45)")+';padding:8px 10px;font-size:13px;font-weight:800;color:'+(game.settings&&game.settings.autoBattle?"#2a1e08":"#fff")+'">Auto '+(game.settings&&game.settings.autoBattle?"● on":"○ off")+'</button>'
++'<button type="button" data-act="setting-speed-cycle" aria-label="Battle speed '+((game.settings&&game.settings.battleSpeed)||1)+' times, tap to change" style="border-radius:10px;border:1.5px solid rgba(255,255,255,.75);background:rgba(35,60,96,.45);padding:8px 10px;font-size:13px;font-weight:800;color:#fff">'+((game.settings&&game.settings.battleSpeed)||1)+'×</button>'
++'<button type="button" data-act="sound-toggle" aria-pressed="'+!!(game.settings&&game.settings.sound)+'" aria-label="Toggle sound" style="border-radius:10px;border:1.5px solid rgba(255,255,255,.75);background:rgba(35,60,96,.45);padding:8px 10px;font-size:13px;font-weight:800;color:#fff">'+(game.settings&&game.settings.sound?"Sound on":"Muted")+'</button>'
 +'<button type="button" data-act="retreat" '+(b.finished?"disabled":"")+' aria-label="Retreat, salvage '+salvage+' gold" style="border-radius:10px;border:1.5px solid rgba(255,255,255,.75);background:rgba(35,60,96,.45);padding:8px 10px;font-size:13px;font-weight:700;color:#fff">Retreat · '+salvage+'G</button></div>'
 +'</div></div>'
 /* Enemy figure, right side of the field */
@@ -23979,7 +24027,7 @@ if(draft.materials<COSTS.marketLot)return "Sell failed: you need "+COSTS.marketL
 var gain=materialSellGain(draft);draft.materials-=COSTS.marketLot;draft.gold+=gain;
 return "Sold "+COSTS.marketLot+" materials for "+gain+" gold. Reserve "+draft.gold+"G · materials "+draft.materials+"M.";});
 ui.marketBusy=false;ui.marketStatus=msg||"Market transaction settled.";
-var next=ui.marketQueue.shift();render();if(msg)notify(msg);
+var next=ui.marketQueue.shift();render();if(msg){notify(msg);if(msg.indexOf("Bought")===0||msg.indexOf("Sold")===0)playSound("coin");}
 if(next)setTimeout(function(){marketTransact(next);},60);
 },240);}
 function transferTarget(r){var map={iron:["sigrid","branok"],golden:["pippa","theo"],arcane:["celestine","mirelle"],crimson:["sabine","kael"]};
@@ -26500,7 +26548,7 @@ if(draft.gold<cost.gold||draft.materials<cost.materials)return "Need "+cost.gold
 draft.gold-=cost.gold;draft.materials-=cost.materials;draft.buildings[id]=level+1;
 addJournal(draft,bdef.name+" — "+bdef.tiers[level+1],buildingEffect(id,level+1));
 return bdef.name+" is now "+bdef.tiers[level+1]+". "+buildingEffect(id,level+1)+".";});
-if(bmsg){notify(bmsg);if(bmsg.indexOf("is now")>=0){cityFx=true;applyFx();}}break;
+if(bmsg){notify(bmsg);if(bmsg.indexOf("is now")>=0){cityFx=true;applyFx();playSound("build");}}break;
 case "buy-mats":marketTransact("buy");break;
 case "sell-mats":marketTransact("sell");break;
 case "hero-segment":ui.heroSegment=id;render();break;
@@ -26509,7 +26557,7 @@ case "close-profile":ui.selectedHero=null;render();break;
 case "sell-item":var item=equipDef(id);if(!item)break;
 var smsg=apply(function(draft){draft.inventory=draft.inventory.filter(function(x){return x!==id;});
 draft.gold+=item.sell;return "Sold "+item.name+" for "+item.sell+"G.";});
-if(smsg)notify(smsg);break;
+if(smsg){notify(smsg);if(smsg.indexOf("Sold")===0)playSound("coin");}break;
 case "equip":var eitem=equipDef(id);if(!eitem||!ui.selectedHero)break;
 var emsg=apply(function(draft){var h=findHero(draft,ui.selectedHero);if(!h)return "Hero not found.";
 var previous=h.equipment[eitem.slot];
@@ -26627,6 +26675,7 @@ case "sound-toggle":apply(function(draft){draft.settings=draft.settings||{};draf
 if(game.settings.sound){ensureAudio();playSound(battle?"steel":"city");startMusic(battle?(battle.contract.king?"boss"+(battle.kingPhase>1?battle.kingPhase:""):battle.contract.region||"battle"):"city");notify("Generated sound on — region and boss themes, material hits, forge, auction gavel and city ambience.");}
 else{stopMusic();notify("Sound off.");}render();break;
 case "setting-speed":apply(function(draft){draft.settings.battleSpeed=Number(id);});notify("Battle speed "+id+"x.");break;
+case "setting-speed-cycle":apply(function(draft){var cur=draft.settings.battleSpeed||1;draft.settings.battleSpeed=cur===1?2:cur===2?3:1;});notify("Battle speed "+game.settings.battleSpeed+"x.");break;
 case "setting-colorblind":apply(function(draft){draft.settings.colorblind=!draft.settings.colorblind;});break;
 case "setting-readable":apply(function(draft){draft.settings.readable=!draft.settings.readable;});break;
 case "setting-motion":apply(function(draft){draft.settings.reduceMotion=!draft.settings.reduceMotion;});notify(game.settings.reduceMotion?"Reduce motion on — animations and transitions are stilled.":"Reduce motion off.");break;
@@ -26659,6 +26708,11 @@ try{var imported=importSaveText(pasteEl?pasteEl.value:"");
 game=imported;battle=null;report=null;save();tab="guild";render();window.scrollTo(0,0);
 notify("Backup imported — week "+game.week+", "+game.heroes.length+" hero(es), "+fmt(game.gold)+"G. Checksum and career shape verified.");}
 catch(e){notify("Import refused, career unchanged: "+e.message);}break;
+case "save-restore-backup":try{var rawB=localStorage.getItem(SAVE_KEY+"-backup-"+activeSaveSlot());
+if(!rawB){notify("No on-device backup for this slot yet.");break;}
+game=normalizeState(JSON.parse(rawB));battle=null;report=null;save();tab="guild";render();window.scrollTo(0,0);
+notify("On-device backup restored — week "+game.week+", "+game.heroes.length+" hero(es).");}
+catch(e){notify("Backup restore refused, career unchanged: "+e.message);}break;
 case "save-slot":var targetSlot=Number(id);save();
 try{localStorage.setItem("crownfall-active-slot",String(targetSlot));}catch(e){}
 battle=null;report=null;load();tab="guild";render();window.scrollTo(0,0);
@@ -27032,7 +27086,7 @@ addNews(draft,"Royal warrant decree: Ravenwood acts with the crown's seal. Crise
 return "Royal warrant decree issued: reputation +4, favor −"+favorCost+". While active, weekly crises grant favor +2 and reputation +3.";}
 return "District action unavailable.";});
 if(districtMsg){notify(districtMsg);
-playSound(act==="district-brew"||act==="district-prepare"?"potion":act.indexOf("auction")>=0?"gavel":act==="district-decree"||act==="district-petition"?"decree":act==="district-build"?"forge":act.indexOf("intel")>=0?"paper":"coin");
+playSound(act==="district-brew"||act==="district-prepare"?"potion":act.indexOf("auction")>=0?"gavel":act==="district-decree"||act==="district-petition"?"decree":act==="district-build"?"build":act.indexOf("intel")>=0?"paper":"coin");
 if(act==="district-build"){cityFx=true;applyFx();}}
 break;
 case "transfer-talks":var ttMsg=apply(function(draft){
