@@ -314,8 +314,8 @@ body.in-battle .cf-hbtns{display:none}
 <li>Patron-only guild hall decorations</li>
 </ul>
 <div class="cf-buyrow">
-<button class="cf-buy" data-cf-buy="Guild Patron (Monthly)">$4.99<small>per month</small></button>
-<button class="cf-buy" data-cf-buy="Guild Patron (Yearly)">$39.99<small>per year — save 33%</small></button>
+<button class="cf-buy" data-cf-buy="Guild Patron (Monthly)" data-cf-sku="crownfall_patron_monthly" data-cf-sku-key="patronMonthly">$4.99<small>per month</small></button>
+<button class="cf-buy" data-cf-buy="Guild Patron (Yearly)" data-cf-sku="crownfall_patron_yearly" data-cf-sku-key="patronYearly">$39.99<small>per year — save 33%</small></button>
 </div>
 </div>
 <div class="cf-card">
@@ -323,7 +323,7 @@ body.in-battle .cf-hbtns{display:none}
 <img class="cf-preview" data-cf-img="city-main.webp" alt="Preview: Ravenwood guild city with ceremonial banners" loading="lazy" decoding="async">
 <p class="cf-cap">Preview: ceremonial banners and hall ornaments over the Ravenwood guild city.</p>
 <p>One-time purchase. A bundle of guild finery for players who want to support Crownfall directly: ceremonial banner, armor dye collection, supporter title and guild hall ornaments. Cosmetic only, yours forever.</p>
-<div class="cf-buyrow"><button class="cf-buy" data-cf-buy="Supporter Pack">$9.99<small>one-time purchase</small></button></div>
+<div class="cf-buyrow"><button class="cf-buy" data-cf-buy="Supporter Pack" data-cf-sku="crownfall_supporter_pack" data-cf-sku-key="supporter">$9.99<small>one-time purchase</small></button></div>
 </div>
 <div class="cf-card">
 <h3>Cosmetic Packs</h3>
@@ -333,19 +333,19 @@ body.in-battle .cf-hbtns{display:none}
 <img class="cf-preview" data-cf-img="battle-sunspire.webp" alt="Preview: Sunspire Coast regalia in gold and sea-glass colors" loading="lazy" decoding="async">
 <h4>Sunspire Regalia</h4>
 <p>Gold-and-sea-glass ceremonial armor and banners in the Sunspire Coast style.</p>
-<button class="cf-buy" data-cf-buy="Sunspire Regalia Pack">$4.99<small>Sunspire Regalia</small></button>
+<button class="cf-buy" data-cf-buy="Sunspire Regalia Pack" data-cf-sku="crownfall_sunspire_regalia" data-cf-sku-key="sunspire">$4.99<small>Sunspire Regalia</small></button>
 </div>
 <div class="cf-cos">
 <img class="cf-preview" data-cf-img="battle-courtyard.webp" alt="Preview: Ravenwood court attire in the guild courtyard" loading="lazy" decoding="async">
 <h4>Ravenwood Court Attire</h4>
 <p>Court dress and formal guild colors for heroes and hall, Ravenwood style.</p>
-<button class="cf-buy" data-cf-buy="Ravenwood Court Attire Pack">$3.99<small>Ravenwood Court Attire</small></button>
+<button class="cf-buy" data-cf-buy="Ravenwood Court Attire Pack" data-cf-sku="crownfall_ravenwood_attire" data-cf-sku-key="ravenwood">$3.99<small>Ravenwood Court Attire</small></button>
 </div>
 <div class="cf-cos">
 <img class="cf-preview" data-cf-img="forge-plus9.webp" alt="Preview: Forge Master finery with a crowned +9 weapon" loading="lazy" decoding="async">
 <h4>Forge Master Finery</h4>
 <p>Smith-master aprons, ember trim and weapon display finery from the forge.</p>
-<button class="cf-buy" data-cf-buy="Forge Master Finery Pack">$2.99<small>Forge Master Finery</small></button>
+<button class="cf-buy" data-cf-buy="Forge Master Finery Pack" data-cf-sku="crownfall_forge_finery" data-cf-sku-key="forge">$2.99<small>Forge Master Finery</small></button>
 </div>
 </div>
 </div>
@@ -664,6 +664,628 @@ document.documentElement.lang=lang==="pt"?"pt-BR":lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 hookGold();injectSettings();decorate();applyI18n(document.body);
 setInterval(hookGold,1500);
+})();
+</script>
+<style id="cf-entitlements">
+/* ===== Crownfall entitlements: premium store vitrine + paid cosmetic delivery ===== */
+/* --- Store vitrine (always): sold items must outshine everything free --- */
+#cf-store .cf-panel{max-width:700px;border:2px solid #c5a46d;box-shadow:0 30px 80px rgba(10,20,40,.55),inset 0 0 0 1px #fff,inset 0 0 0 4px #f3e5c3}
+#cf-store .cf-title{font-size:34px}
+#cf-store .cf-card{position:relative;overflow:hidden;border-radius:18px;padding:20px 18px 18px;border:1.5px solid #c5a46d;box-shadow:0 18px 42px rgba(35,60,96,.20),inset 0 0 0 1px rgba(255,255,255,.7)}
+#cf-store .cf-card h3{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:27px;line-height:1.1;color:#1d3357}
+#cf-store .cf-patron h3{color:#f0d9a0;font-size:31px}
+#cf-store .cf-preview{height:222px;border:2px solid #c5a46d;border-radius:14px;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px #c5a46d,0 18px 38px rgba(35,60,96,.38);filter:saturate(1.12) contrast(1.05);cursor:zoom-in}
+#cf-store .cf-patron .cf-preview{height:244px;box-shadow:0 0 0 4px #16283f,0 0 0 6px #e8cf96,0 20px 44px rgba(0,0,0,.55)}
+#cf-store .cf-cos{padding:0;overflow:hidden;border-radius:16px;border:1.5px solid #c5a46d;box-shadow:0 16px 34px rgba(35,60,96,.18)}
+#cf-store .cf-cos .cf-preview{height:152px;border:0;border-bottom:2px solid #c5a46d;border-radius:0;box-shadow:none;margin:0}
+#cf-store .cf-cos h4{padding:12px 14px 0;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:20px;color:#1d3357}
+#cf-store .cf-cos p{padding:0 14px}
+#cf-store .cf-cos .cf-buy{margin:auto 12px 12px;width:calc(100% - 24px)}
+#cf-store .cf-buy{background:linear-gradient(180deg,#f6e5b4,#dcbc72 45%,#b98f45);border:1.5px solid #96702c;border-radius:13px;font-size:17px;box-shadow:0 10px 24px rgba(150,112,44,.45),inset 0 1px rgba(255,255,255,.85)}
+#cf-store .cf-buy:hover:not(:disabled){filter:brightness(1.07)}
+#cf-store .cf-buy:active:not(:disabled){transform:translateY(1px)}
+#cf-store .cf-badge{background:linear-gradient(90deg,#96702c,#c5a46d,#96702c);color:#fff7df;border:1px solid #e8cf96;letter-spacing:.08em}
+#cf-store .cf-patron::before,#cf-store .cf-card.cf-supporter-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,244,200,.28) 49%,transparent 64%);transform:translateX(-130%);animation:cf-shine 9s ease-in-out infinite}
+@keyframes cf-shine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){#cf-store .cf-patron::before,#cf-store .cf-card.cf-supporter-card::before{animation:none;display:none}}
+/* --- Owned state in store --- */
+button.cf-buy.cf-owned-btn:disabled{opacity:1!important;filter:none!important;border:1.5px solid #245c3a!important;border-radius:13px;background:linear-gradient(180deg,#478a63,#2e6b45)!important;color:#fff7df!important;cursor:default!important;box-shadow:0 10px 24px rgba(46,107,69,.40),inset 0 1px rgba(255,255,255,.35)!important}
+.cf-owned-ribbon{position:absolute;top:18px;right:-46px;z-index:4;transform:rotate(38deg);background:linear-gradient(90deg,#245c3a,#3f7d57,#245c3a);color:#fff7df;font-weight:900;letter-spacing:.16em;font-size:12px;padding:7px 54px;border-top:1.5px solid #e8cf96;border-bottom:1.5px solid #e8cf96;box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:none}
+.cf-owned-ribbon.patron{background:linear-gradient(90deg,#96702c,#dcbc72,#96702c);color:#2a1e08}
+#cf-store .cf-card.cf-is-owned{box-shadow:0 18px 42px rgba(46,107,69,.28),inset 0 0 0 2px #2e6b45}
+#cf-collection{margin:0 0 16px;padding:14px;border-radius:16px;background:linear-gradient(165deg,#243c63,#16283f);border:1.5px solid #c5a46d;color:#f7ead0;box-shadow:0 16px 36px rgba(10,20,40,.35)}
+#cf-collection h3{margin:0 0 4px;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:22px;color:#f0d9a0}
+#cf-collection p{margin:0 0 10px;font-size:13px;color:#c9d8ec}
+.cf-collection-row{display:flex;flex-wrap:wrap;gap:10px}
+.cf-collection-item{display:flex;align-items:center;gap:9px;background:rgba(255,250,240,.08);border:1px solid rgba(232,207,150,.55);border-radius:12px;padding:6px 12px 6px 6px}
+.cf-collection-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1.5px solid #e8cf96}
+.cf-collection-item b{display:block;font-size:13.5px;line-height:1.2}
+.cf-collection-item span{display:block;font-size:11.5px;color:#c9d8ec}
+#cf-patron-month{margin:14px 0 4px;border-radius:14px;overflow:hidden;border:1.5px solid #e8cf96;background:rgba(255,250,240,.06)}
+#cf-patron-month img{width:100%;height:168px;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.05)}
+#cf-patron-month .cf-pm-body{padding:10px 14px 12px}
+#cf-patron-month .cf-pm-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#e8cf96}
+#cf-patron-month .cf-pm-name{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:23px;font-weight:700;color:#fff7df;line-height:1.15}
+#cf-patron-month .cf-pm-desc{font-size:13px;color:#c9d8ec;line-height:1.5;margin-top:2px}
+.cf-credited{margin:10px 0 2px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#fdf3d7,#f7ead0);border:1.5px solid #c5a46d;color:#5a4310;font-size:14px}
+.cf-credited b{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:18px;color:#1d3357}
+#cf-lightbox{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;background:rgba(10,20,40,.88);padding:20px}
+#cf-lightbox.open{display:flex}
+#cf-lightbox figure{margin:0;max-width:min(920px,100%);text-align:center}
+#cf-lightbox img{max-width:100%;max-height:78dvh;border-radius:16px;border:2px solid #c5a46d;box-shadow:0 0 0 5px rgba(255,250,240,.15),0 30px 80px rgba(0,0,0,.6);object-fit:cover}
+#cf-lightbox figcaption{margin-top:12px;color:#f0d9a0;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:24px;font-weight:700}
+/* --- Header badges --- */
+#cf-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 4px 0}
+.cf-badge-pill{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.03em;color:#2a1e08;background:linear-gradient(180deg,#f9efD6,#e8cf96);border:1.5px solid #96702c;box-shadow:0 4px 12px rgba(150,112,44,.40)}
+.cf-badge-pill img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid #fffaf0}
+.cf-badge-pill.patron{background:linear-gradient(180deg,#2b4a7a,#16283f);color:#f0d9a0;border-color:#c5a46d}
+.cf-badge-pill.supporter{background:linear-gradient(180deg,#478a63,#2e6b45);color:#fff7df;border-color:#e8cf96}
+/* --- City stage regalia --- */
+body.cf-has-regalia .city-stage{border-radius:14px;box-shadow:0 0 0 2px #c5a46d,0 0 0 5px #fffaf0,0 0 0 7.5px #96702c,0 24px 48px rgba(35,60,96,.40)}
+.cf-regalia-rail{position:absolute;top:10px;left:10px;right:10px;z-index:6;display:flex;gap:14px;align-items:center;padding:7px 12px;border-radius:13px;background:linear-gradient(180deg,rgba(22,40,63,.92),rgba(22,40,63,.82));border:1.5px solid #c5a46d;box-shadow:0 14px 30px rgba(10,20,40,.5),inset 0 1px rgba(255,255,255,.18);pointer-events:none;color:#f7ead0;overflow:hidden}
+.cf-rail-title{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-weight:800;color:#f0d9a0;font-size:15px;white-space:nowrap;line-height:1.1}
+.cf-rail-title small{display:block;font-family:inherit;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9d8ec}
+.cf-rail-item{display:flex;align-items:center;gap:8px;min-width:0}
+.cf-rail-item img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1.5px solid #e8cf96;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cf-rail-item b{display:block;font-size:12px;line-height:1.15;white-space:nowrap}
+.cf-rail-item span{display:block;font-size:10.5px;color:#c9d8ec;white-space:nowrap}
+@media (max-width:620px){.cf-rail-item>div{display:none}.cf-regalia-rail{gap:10px;justify-content:center;padding:6px 10px}.cf-rail-item img{width:36px;height:36px}}
+.cf-hotspot-crest{position:absolute;top:-9px;right:-9px;z-index:5;width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #e8cf96;box-shadow:0 5px 14px rgba(10,20,40,.55);pointer-events:none}
+/* --- Guild regalia showcase panel --- */
+#cf-regalia-showcase{margin:16px 0;padding:18px;border-radius:18px;background:linear-gradient(170deg,#fffdf6,#fdf0d5);border:2px solid #c5a46d;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 4px #f3e5c3,0 20px 44px rgba(35,60,96,.22)}
+#cf-regalia-showcase h2{margin:0;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:29px;color:#1d3357;line-height:1.1}
+#cf-regalia-showcase .cf-show-sub{margin:4px 0 14px;color:#5d6a80;font-size:13.5px;line-height:1.5}
+.cf-show-grid{display:grid;gap:14px}
+@media (min-width:560px){.cf-show-grid{grid-template-columns:repeat(2,1fr)}}
+.cf-show-card{border-radius:16px;overflow:hidden;border:1.5px solid #c5a46d;background:#fffdf6;box-shadow:0 16px 36px rgba(35,60,96,.20)}
+.cf-show-card img{width:100%;height:172px;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.05)}
+.cf-show-body{padding:12px 14px 14px}
+.cf-show-name{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:22px;font-weight:700;color:#1d3357;line-height:1.15}
+.cf-show-desc{font-size:13.5px;color:#43536b;line-height:1.55;margin:4px 0 10px}
+.cf-equipped{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#478a63,#2e6b45);color:#fff7df;font-size:11.5px;font-weight:900;letter-spacing:.05em;border:1px solid #e8cf96}
+/* --- Hero attire frames + crests --- */
+body.cf-own-ravenwood main .heroimg{box-shadow:0 0 0 2.5px #2e6b45,0 0 0 5px #e8cf96,0 14px 30px rgba(35,60,96,.35);border-radius:12px}
+body.cf-own-sunspire main .heroimg{box-shadow:0 0 0 2.5px #1f8a8a,0 0 0 5px #e8cf96,0 14px 30px rgba(35,60,96,.35);border-radius:12px}
+body.cf-own-sunspire.cf-own-ravenwood main .heroimg{box-shadow:0 0 0 2.5px #1f8a8a,0 0 0 5px #2e6b45,0 0 0 7.5px #e8cf96,0 14px 30px rgba(35,60,96,.35)}
+body.cf-own-sunspire .speaker-thumb{border-color:#1f8a8a;box-shadow:0 0 0 2px #e8cf96,0 5px 14px rgba(35,60,96,.3)}
+body.cf-own-ravenwood .speaker-thumb{border-color:#2e6b45;box-shadow:0 0 0 2px #e8cf96,0 5px 14px rgba(35,60,96,.3)}
+.cf-crest-row{position:absolute;left:6px;bottom:6px;z-index:6;display:flex;gap:5px;pointer-events:none}
+.cf-crest-row img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #e8cf96;box-shadow:0 5px 14px rgba(10,20,40,.55)}
+/* --- Forge finery --- */
+body.cf-own-forge .forge-stage{box-shadow:0 0 0 2px #c96a3a,0 0 0 5px #fffaf0,0 0 0 7.5px #96702c,0 24px 48px rgba(60,30,10,.45);border-radius:14px}
+body.cf-own-forge .forge-stage .weapon-layer{filter:saturate(1.15) brightness(1.05) drop-shadow(0 0 22px rgba(255,180,80,.55))}
+.forge-stage>img.cf-forge-display{position:absolute;right:3%!important;left:auto!important;bottom:92px!important;z-index:4;height:168px!important;width:auto!important;pointer-events:none;background:linear-gradient(170deg,#fffdf6,#fdf0d5);padding:8px;border:2px solid #c5a46d;border-radius:14px;box-shadow:0 0 0 4px rgba(255,250,240,.25),0 20px 40px rgba(20,10,0,.55),0 0 26px rgba(255,190,90,.45);transform:rotate(3deg)}
+.cf-forge-plate{position:absolute;top:12px;left:12px;z-index:5;pointer-events:none;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(43,29,18,.92),rgba(43,29,18,.82));border:1.5px solid #e8cf96;color:#f7ead0;box-shadow:0 12px 28px rgba(20,10,0,.5)}
+.cf-forge-plate b{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:18px;color:#f0d9a0;display:block;line-height:1.1}
+.cf-forge-plate span{font-size:11px;color:#e8d9b8;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+/* --- Supporter credits --- */
+#cf-credits{margin:16px 0 4px;border-radius:16px;overflow:hidden;border:2px solid #c5a46d;box-shadow:0 18px 40px rgba(35,60,96,.25)}
+#cf-credits img{width:100%;height:150px;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.05)}
+#cf-credits .cf-credits-body{padding:14px 16px 16px;background:linear-gradient(170deg,#243c63,#16283f);color:#f7ead0;text-align:center}
+#cf-credits .cf-credits-kicker{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#e8cf96}
+#cf-credits .cf-credits-name{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:32px;font-weight:700;line-height:1.15;color:#fff7df;margin:4px 0 2px}
+#cf-credits .cf-credits-title{font-size:13.5px;color:#c9d8ec;line-height:1.55}
+</style>
+<script>
+(function(){
+"use strict";
+/* Crownfall entitlement delivery (QA10 P0-01).
+   The native shell writes purchased SKUs to localStorage "crownfall-entitlements"
+   (JSON array of SKU strings; object forms tolerated). This module reads it,
+   unlocks the paid cosmetics visibly in game, marks store items Owned, and
+   live-updates on storage events + polling. With no entitlements (web) the
+   game behaves exactly as before. Save data is never touched. */
+var KEY="crownfall-entitlements";
+var EARNED_KEY="crownfall-patron-earned";
+var NAME_KEY="crownfall-supporter-name";
+var SKU={
+  supporter:"crownfall_supporter_pack",
+  sunspire:"crownfall_sunspire_regalia",
+  ravenwood:"crownfall_ravenwood_attire",
+  forge:"crownfall_forge_finery",
+  patronMonthly:"crownfall_patron_monthly",
+  patronYearly:"crownfall_patron_yearly"
+};
+var SETS={
+  supporter:{name:"Supporter Pack",short:"Supporter",title:"Supporter of Crownfall",img:"city-main.webp",accent:"#2e6b45",
+    desc:"Ceremonial banners and hall ornaments over the guild city, a supporter crest beside the guild name, and your name in the credits — forever."},
+  sunspire:{name:"Sunspire Regalia",short:"Sunspire Regalia",title:"Gold & sea-glass regalia",img:"battle-sunspire.webp",accent:"#1f8a8a",
+    desc:"Gold-and-sea-glass ceremonial regalia: sunlit banners over the guild city and sea-glass frames on every hero portrait."},
+  ravenwood:{name:"Ravenwood Court Attire",short:"Ravenwood Attire",title:"Court dress of the guild",img:"battle-courtyard.webp",accent:"#2e6b45",
+    desc:"Emerald court dress and formal guild colors: emerald-and-gold portrait frames for your heroes and a court crest on the tavern."},
+  forge:{name:"Forge Master Finery",short:"Forge Finery",title:"Ember trim & crowned display",img:"building-blacksmith-l3.webp",accent:"#c96a3a",
+    desc:"Smith-master finery: the crowned display blade stands in your forge, ember trim frames the stage, and your weapon glows."}
+};
+var MONTH_NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHLY=[
+  {name:"Frost Sentinel Set",img:"battle-frozen.webp",accent:"#5b93b8",desc:"Ice-blue banners and silver trim from the frozen sentinel halls."},
+  {name:"Rose Chapel Set",img:"battle-chapel.webp",accent:"#c96f8a",desc:"Rose-glass chapel colors, gilt arches and ceremonial ribbons."},
+  {name:"Hollowwood Court Set",img:"battle-hollow-woods.webp",accent:"#4d8a5f",desc:"Verdant court dress from the hollow woods, moss-green and gold."},
+  {name:"Tournament Banners Set",img:"battle-tournament.webp",accent:"#b5524a",desc:"Heraldic tournament banners, lion shields and festival pennants."},
+  {name:"Fountain Court Set",img:"city-fortress.webp",accent:"#3f7fbf",desc:"Fountain-court finery in azure and gold, fresh from the guild city."},
+  {name:"Sunspire Terrace Set",img:"battle-sunspire.webp",accent:"#d9a441",desc:"Sunlit terrace regalia above the sea-glass coast."},
+  {name:"Ember Foundry Set",img:"battle-ember.webp",accent:"#c96a3a",desc:"Ember-forged trim and foundry banners from the Dominion works."},
+  {name:"Crown Gate Set",img:"battle-gate.webp",accent:"#8a6420",desc:"Crown-gate heraldry: emerald banners under a gilded arch."},
+  {name:"Harvest Tavern Set",img:"building-tavern-l3.webp",accent:"#a85f35",desc:"Harvest-home tavern dress, warm lanterns and guild-ale heraldry."},
+  {name:"Boss Arena Set",img:"battle-boss-arena.webp",accent:"#6b4a8a",desc:"Arena-champion regalia in violet and bronze."},
+  {name:"Treasury Vault Set",img:"building-treasury-l3.webp",accent:"#2f8a6b",desc:"Vault-keeper finery among gold piles and emerald glass."},
+  {name:"Crowned Arsenal Set",img:"weapons.webp",accent:"#aa493e",desc:"Six legendary blades in crowned display — the guild arsenal dressed for legend."}
+];
+function img(key){return (window.Uo&&window.Uo[key])||"";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function parseEntitlements(raw){
+  var out={skus:[],name:null};
+  if(!raw)return out;
+  try{
+    var v=JSON.parse(raw);
+    if(Array.isArray(v)){out.skus=v.filter(function(s){return typeof s==="string";});return out;}
+    if(v&&typeof v==="object"){
+      var list=v.skus||v.owned||v.entitlements||v.products||null;
+      if(Array.isArray(list))out.skus=list.filter(function(s){return typeof s==="string";});
+      else out.skus=Object.keys(v).filter(function(k){return v[k]===true;});
+      out.name=v.supporterName||v.name||null;
+      return out;
+    }
+    if(typeof v==="string"){out.skus=[v];return out;}
+  }catch(e){}
+  out.skus=String(raw).split(/[,\s]+/).filter(Boolean);
+  return out;
+}
+function monthId(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+function readEarned(){
+  try{
+    var v=JSON.parse(lsGet(EARNED_KEY)||"[]");
+    if(Array.isArray(v))return v.filter(function(s){return /^\d{4}-\d{2}$/.test(s);});
+  }catch(e){}
+  return [];
+}
+var state=null;      /* current entitlement state */
+var lastRaw=null;    /* raw signature for change detection */
+var firstApply=true;
+
+function computeState(){
+  var parsed=parseEntitlements(lsGet(KEY));
+  var has=function(sku){return parsed.skus.indexOf(sku)>=0;};
+  var owned={
+    supporter:has(SKU.supporter),
+    sunspire:has(SKU.sunspire),
+    ravenwood:has(SKU.ravenwood),
+    forge:has(SKU.forge),
+    patronMonthly:has(SKU.patronMonthly),
+    patronYearly:has(SKU.patronYearly)
+  };
+  var patronActive=owned.patronMonthly||owned.patronYearly;
+  var earned=readEarned();
+  if(patronActive){
+    var cur=monthId(new Date());
+    if(earned.indexOf(cur)<0){earned.push(cur);earned.sort();lsSet(EARNED_KEY,JSON.stringify(earned));}
+  }
+  var name=parsed.name||lsGet(NAME_KEY)||null;
+  if(name)name=String(name).slice(0,60);
+  return {owned:owned,patronActive:patronActive,earned:earned,name:name,skus:parsed.skus};
+}
+function guildName(){
+  var h=document.querySelector(".hname");
+  return (h&&h.textContent.trim())||"Ravenwood Guild";
+}
+function supporterName(){return (state&&state.name)||guildName();}
+function currentMonthly(){return MONTHLY[new Date().getMonth()];}
+function earnedSets(){
+  return state.earned.map(function(id){
+    var parts=id.split("-"),m=parseInt(parts[1],10)-1;
+    var set=MONTHLY[m]||MONTHLY[0];
+    return {id:id,name:set.name,img:set.img,accent:set.accent,desc:set.desc,label:"Patron set · "+MONTH_NAMES[m]+" "+parts[0]};
+  });
+}
+function ownedSetList(){
+  /* Ordered list of unlocked cosmetic sets for showcase/collection/rail. */
+  var list=[];
+  ["supporter","sunspire","ravenwood","forge"].forEach(function(k){
+    if(state.owned[k])list.push({key:k,name:SETS[k].name,short:SETS[k].short,img:SETS[k].img,desc:SETS[k].desc,label:SETS[k].title});
+  });
+  earnedSets().forEach(function(s){
+    list.push({key:"patron-"+s.id,name:s.name,short:s.name.replace(/ Set$/,""),img:s.img,desc:s.desc,label:s.label});
+  });
+  return list;
+}
+function anyOwned(){
+  var o=state.owned;
+  return o.supporter||o.sunspire||o.ravenwood||o.forge||state.patronActive||state.earned.length>0;
+}
+function signature(){
+  return JSON.stringify([state.owned,state.earned,state.name]);
+}
+
+/* ---------- Store ---------- */
+var BUY_MAP={
+  "Guild Patron (Monthly)":"patronMonthly",
+  "Guild Patron (Yearly)":"patronYearly",
+  "Supporter Pack":"supporter",
+  "Sunspire Regalia Pack":"sunspire",
+  "Ravenwood Court Attire Pack":"ravenwood",
+  "Forge Master Finery Pack":"forge"
+};
+function storeButtons(){
+  return Array.prototype.slice.call(document.querySelectorAll("#cf-store [data-cf-buy]"));
+}
+function buttonKey(btn){
+  return btn.getAttribute("data-cf-sku-key")||BUY_MAP[btn.getAttribute("data-cf-buy")]||null;
+}
+function applyStore(){
+  var store=document.getElementById("cf-store");
+  if(!store)return;
+  storeButtons().forEach(function(btn){
+    var key=buttonKey(btn);
+    if(!key)return;
+    if(!btn.dataset.cfOrig)btn.dataset.cfOrig=btn.innerHTML;
+    var card=btn.closest(".cf-card,.cf-cos");
+    var owned=false,label="",sub="",ribbon="";
+    if(key==="patronMonthly"){
+      if(state.owned.patronMonthly){owned=true;label="✓ Active";sub="Guild Patron · monthly";ribbon="ACTIVE";}
+      else if(state.owned.patronYearly){owned=true;label="✓ Included";sub="With Yearly Patron";ribbon="ACTIVE";}
+    }else if(key==="patronYearly"){
+      if(state.owned.patronYearly){owned=true;label="✓ Active";sub="Guild Patron · yearly";ribbon="ACTIVE";}
+    }else if(state.owned[key]){owned=true;label="✓ Owned";sub="In your collection";ribbon="OWNED";}
+    if(owned){
+      btn.disabled=true;
+      btn.classList.add("cf-owned-btn");
+      btn.setAttribute("aria-disabled","true");
+      btn.innerHTML=esc(label)+"<small>"+esc(sub)+"</small>";
+    }else{
+      btn.disabled=false;
+      btn.classList.remove("cf-owned-btn");
+      btn.removeAttribute("aria-disabled");
+      btn.innerHTML=btn.dataset.cfOrig;
+    }
+    if(card){
+      var isPatronCard=card.classList.contains("cf-patron");
+      var cardOwned=isPatronCard?state.patronActive:owned;
+      card.classList.toggle("cf-is-owned",!!cardOwned);
+      var existing=card.querySelector(":scope > .cf-owned-ribbon");
+      if(cardOwned){
+        var text=isPatronCard?"ACTIVE":ribbon;
+        if(!existing){
+          existing=document.createElement("span");
+          existing.className="cf-owned-ribbon"+(isPatronCard?" patron":"");
+          card.appendChild(existing);
+        }
+        existing.textContent=text;
+        existing.className="cf-owned-ribbon"+(isPatronCard?" patron":"");
+      }else if(existing){existing.remove();}
+    }
+  });
+  /* Supporter card marker for shine + credited line */
+  var supBtn=storeButtons().filter(function(b){return buttonKey(b)==="supporter";})[0];
+  if(supBtn){
+    var supCard=supBtn.closest(".cf-card");
+    if(supCard){
+      supCard.classList.add("cf-supporter-card");
+      var credited=supCard.querySelector("#cf-credited");
+      if(state.owned.supporter){
+        if(!credited){
+          credited=document.createElement("div");
+          credited.id="cf-credited";credited.className="cf-credited";
+          var row=supCard.querySelector(".cf-buyrow");
+          if(row)supCard.insertBefore(credited,row);else supCard.appendChild(credited);
+        }
+        credited.innerHTML="Credited in the guild chronicle as <b>"+esc(supporterName())+"</b> — Supporter of Crownfall.";
+      }else if(credited){credited.remove();}
+    }
+  }
+  /* Patron monthly set showcase (always visible: this month's set is the offer) */
+  var patronCard=store.querySelector(".cf-patron");
+  if(patronCard){
+    var pm=patronCard.querySelector("#cf-patron-month");
+    var set=currentMonthly();
+    var earned=earnedSets();
+    var html='<img src="'+img(set.img)+'" alt="Preview: '+esc(set.name)+'">'
+      +'<div class="cf-pm-body"><div class="cf-pm-kicker">'+(state.patronActive?"Your Patron set this month":"This month's Patron set")+" · "+MONTH_NAMES[new Date().getMonth()]+'</div>'
+      +'<div class="cf-pm-name">'+esc(set.name)+'</div>'
+      +'<div class="cf-pm-desc">'+esc(set.desc)+" Included with Guild Patron — and yours to keep forever, even if you cancel."
+      +(earned.length?"<br><b>Sets you have earned:</b> "+earned.map(function(s){return esc(s.name);}).join(" · "):"")
+      +"</div></div>";
+    if(!pm){
+      pm=document.createElement("div");pm.id="cf-patron-month";
+      var buyrow=patronCard.querySelector(".cf-buyrow");
+      if(buyrow)patronCard.insertBefore(pm,buyrow);else patronCard.appendChild(pm);
+    }
+    if(pm.dataset.sig!==html){pm.innerHTML=html;pm.dataset.sig=html;}
+  }
+  /* Collection strip */
+  var list=ownedSetList();
+  var coll=store.querySelector("#cf-collection");
+  if(list.length){
+    if(!coll){
+      coll=document.createElement("div");coll.id="cf-collection";
+      var promise=store.querySelector(".cf-promise");
+      if(promise&&promise.parentNode)promise.parentNode.insertBefore(coll,promise.nextSibling);
+      else store.querySelector(".cf-panel").appendChild(coll);
+    }
+    var collHtml="<h3>Your Collection</h3><p>Unlocked on this device and worn by your guild right now.</p>"
+      +'<div class="cf-collection-row">'
+      +list.map(function(s){
+        return '<div class="cf-collection-item"><img src="'+img(s.img)+'" alt=""><div><b>'+esc(s.name)+"</b><span>"+esc(s.label)+"</span></div></div>";
+      }).join("")
+      +"</div>";
+    if(coll.dataset.sig!==collHtml){coll.innerHTML=collHtml;coll.dataset.sig=collHtml;}
+  }else if(coll){coll.remove();}
+}
+
+/* ---------- Header badges ---------- */
+function applyBadges(){
+  var header=document.getElementById("header");
+  if(!header)return;
+  var pills=[];
+  if(state.patronActive)pills.push({cls:"patron",img:"building-hall-l3.webp",label:"Guild Patron"});
+  if(state.owned.supporter)pills.push({cls:"supporter",img:"city-main.webp",label:"Supporter"});
+  ["sunspire","ravenwood","forge"].forEach(function(k){
+    if(state.owned[k])pills.push({cls:"",img:SETS[k].img,label:SETS[k].short});
+  });
+  var earned=earnedSets();
+  if(earned.length){
+    var latest=earned[earned.length-1];
+    pills.push({cls:"patron",img:latest.img,label:latest.name});
+  }
+  var existing=header.querySelector("#cf-badges");
+  if(!pills.length){if(existing)existing.remove();return;}
+  var html=pills.map(function(p){
+    return '<span class="cf-badge-pill '+p.cls+'"><img src="'+img(p.img)+'" alt="">'+esc(p.label)+"</span>";
+  }).join("");
+  if(!existing){
+    existing=document.createElement("div");existing.id="cf-badges";
+    header.appendChild(existing);
+  }
+  if(existing.dataset.sig!==html){existing.innerHTML=html;existing.dataset.sig=html;}
+}
+
+/* ---------- Credits (Settings) ---------- */
+function applyCredits(){
+  var settings=document.getElementById("cf-settings");
+  if(!settings)return;
+  var existing=settings.querySelector("#cf-credits");
+  if(!state.owned.supporter&&!state.patronActive){if(existing)existing.remove();return;}
+  var titles=[];
+  if(state.owned.supporter)titles.push("Supporter of Crownfall");
+  if(state.patronActive)titles.push("Guild Patron");
+  var html='<img src="'+img("city-main.webp")+'" alt="The Ravenwood guild city in ceremonial colors">'
+    +'<div class="cf-credits-body"><div class="cf-credits-kicker">Credits · With thanks to</div>'
+    +'<div class="cf-credits-name">'+esc(supporterName())+"</div>"
+    +'<div class="cf-credits-title">'+esc(titles.join(" · "))+"<br>Your patronage keeps Ravenwood's banners flying. Cosmetics only — power is earned, never bought.</div></div>";
+  if(!existing){
+    existing=document.createElement("section");existing.id="cf-credits";
+    var panel=settings.querySelector(".cf-panel");
+    var notice=panel?panel.querySelector(".cf-notice"):null;
+    if(panel&&notice)panel.insertBefore(existing,notice.nextSibling);
+    else if(panel)panel.appendChild(existing);
+  }
+  if(existing.dataset.sig!==html){existing.innerHTML=html;existing.dataset.sig=html;}
+}
+
+/* ---------- In-game decor (main re-renders; re-applied by observer) ---------- */
+var decorSig="";
+function decorateMain(){
+  var sig=signature();
+  var list=ownedSetList();
+  /* City stage rail + hotspot crests + showcase */
+  var stage=document.querySelector(".city-stage");
+  if(stage&&list.length){
+    var rail=stage.querySelector(".cf-regalia-rail");
+    if(!rail||rail.dataset.sig!==sig){
+      if(rail)rail.remove();
+      rail=document.createElement("div");
+      rail.className="cf-regalia-rail";rail.dataset.sig=sig;
+      rail.setAttribute("aria-label","Guild regalia equipped: "+list.map(function(s){return s.name;}).join(", "));
+      var railList=list.slice(0,5);
+      rail.innerHTML='<div class="cf-rail-title"><small>Guild</small>Regalia</div>'
+        +railList.map(function(s){
+          return '<div class="cf-rail-item"><img src="'+img(s.img)+'" alt=""><div><b>'+esc(s.short)+"</b><span>"+esc(s.label)+"</span></div></div>";
+        }).join("")
+        +(list.length>5?'<div class="cf-rail-item"><div><b>+'+(list.length-5)+' more</b><span>in the showcase below</span></div></div>':"");
+      stage.appendChild(rail);
+    }
+    var crestFor={tavern:state.owned.ravenwood?"battle-courtyard.webp":null,
+      blacksmith:state.owned.forge?"building-blacksmith-l3.webp":null,
+      hall:state.patronActive?"building-hall-l3.webp":(state.owned.supporter?"city-main.webp":null)};
+    Object.keys(crestFor).forEach(function(id){
+      if(!crestFor[id])return;
+      var btn=stage.querySelector('[data-act="building-hotspot"][data-id="'+id+'"]');
+      if(btn&&!btn.querySelector(".cf-hotspot-crest")){
+        var c=document.createElement("img");
+        c.className="cf-hotspot-crest";c.src=img(crestFor[id]);c.alt="";
+        btn.appendChild(c);
+      }
+    });
+    var frame=stage.closest(".gold-frame")||stage.parentElement;
+    var show=document.getElementById("cf-regalia-showcase");
+    if(frame&&(!show||show.dataset.sig!==sig)){
+      if(show)show.remove();
+      show=document.createElement("section");
+      show.id="cf-regalia-showcase";show.dataset.sig=sig;
+      show.innerHTML="<h2>Guild Regalia</h2>"
+        +'<p class="cf-show-sub">The finest colors in Ravenwood — unlocked, equipped, and on display for every visitor to the guild.</p>'
+        +'<div class="cf-show-grid">'
+        +list.map(function(s){
+          return '<article class="cf-show-card"><img src="'+img(s.img)+'" alt="'+esc(s.name)+'">'
+            +'<div class="cf-show-body"><div class="cf-show-name">'+esc(s.name)+"</div>"
+            +'<p class="cf-show-desc">'+esc(s.desc)+"</p>"
+            +'<span class="cf-equipped">✓ Equipped · '+esc(s.label)+"</span></div></article>";
+        }).join("")
+        +"</div>";
+      frame.parentNode.insertBefore(show,frame.nextSibling);
+    }
+  }else{
+    var stale=document.getElementById("cf-regalia-showcase");
+    if(stale&&!stage){/* keep showcase only with city view; remove when leaving */}
+    if(stale&&!list.length)stale.remove();
+  }
+  /* Hero portrait crests */
+  var crests=[];
+  if(state.owned.sunspire)crests.push({img:SETS.sunspire.img,label:SETS.sunspire.name});
+  if(state.owned.ravenwood)crests.push({img:SETS.ravenwood.img,label:SETS.ravenwood.name});
+  if(crests.length){
+    document.querySelectorAll("main .heroimg").forEach(function(h){
+      var row=h.querySelector(".cf-crest-row");
+      if(row&&row.dataset.sig===sig)return;
+      if(row)row.remove();
+      row=document.createElement("span");
+      row.className="cf-crest-row";row.dataset.sig=sig;
+      row.innerHTML=crests.map(function(c){
+        return '<img src="'+img(c.img)+'" alt="" title="'+esc(c.label)+'">';
+      }).join("");
+      h.appendChild(row);
+    });
+  }
+  /* Forge finery display */
+  var forge=document.querySelector(".forge-stage");
+  if(forge&&state.owned.forge){
+    if(!forge.querySelector(".cf-forge-display")){
+      var sword=document.createElement("img");
+      sword.className="cf-forge-display";
+      sword.src=img("forge-plus9.webp");
+      sword.alt="Forge Master Finery: the crowned display blade";
+      forge.appendChild(sword);
+      var plate=document.createElement("div");
+      plate.className="cf-forge-plate";
+      plate.innerHTML="<span>Forge Master Finery</span><b>The Crowned Display</b>";
+      forge.appendChild(plate);
+    }
+  }
+  decorSig=sig;
+}
+
+/* ---------- Apply + live updates ---------- */
+function applyAll(announceFrom){
+  var prev=announceFrom;
+  document.body.classList.toggle("cf-own-supporter",state.owned.supporter);
+  document.body.classList.toggle("cf-own-sunspire",state.owned.sunspire);
+  document.body.classList.toggle("cf-own-ravenwood",state.owned.ravenwood);
+  document.body.classList.toggle("cf-own-forge",state.owned.forge);
+  document.body.classList.toggle("cf-patron-active",state.patronActive);
+  document.body.classList.toggle("cf-has-regalia",anyOwned());
+  applyStore();applyBadges();applyCredits();decorateMain();
+  if(prev&&window.We){
+    var names=[];
+    ["supporter","sunspire","ravenwood","forge"].forEach(function(k){
+      if(state.owned[k]&&!prev.owned[k])names.push(SETS[k].name);
+    });
+    if(state.patronActive&&!prev.patronActive)names.push("Guild Patron — "+currentMonthly().name);
+    if(names.length)window.We("✦ "+names.join(" · ")+" unlocked — your guild wears it now.");
+  }
+}
+function refresh(announce){
+  var raw=(lsGet(KEY)||"")+"|"+(lsGet(EARNED_KEY)||"")+"|"+(lsGet(NAME_KEY)||"");
+  if(raw===lastRaw&&state)return;
+  var prev=state;
+  lastRaw=raw;
+  state=computeState();
+  /* earned-key write inside computeState changes raw; resync */
+  lastRaw=(lsGet(KEY)||"")+"|"+(lsGet(EARNED_KEY)||"")+"|"+(lsGet(NAME_KEY)||"");
+  applyAll(announce&&!firstApply?prev:null);
+  firstApply=false;
+}
+window.addEventListener("storage",function(e){
+  if(!e||e.key===null||e.key===KEY||e.key===EARNED_KEY||e.key===NAME_KEY)refresh(true);
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh(true);});
+window.addEventListener("focus",function(){refresh(true);});
+setInterval(function(){refresh(true);},2000);
+
+/* Re-apply decor after game re-renders (tab switches, actions). */
+var pending=false;
+function scheduleDecor(){
+  if(pending||!state)return;
+  pending=true;
+  requestAnimationFrame(function(){
+    pending=false;
+    try{applyBadges();decorateMain();}catch(e){}
+  });
+}
+var app=document.getElementById("app");
+if(app&&window.MutationObserver){
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      if(muts[i].addedNodes.length){scheduleDecor();return;}
+    }
+  }).observe(app,{childList:true,subtree:true});
+}
+var headerEl=document.querySelector("header");
+if(headerEl&&window.MutationObserver){
+  new MutationObserver(function(){scheduleDecor();}).observe(headerEl,{childList:true,subtree:true});
+}
+
+/* Store guards: owned items cannot be re-bought; restore/manage reflect reality. */
+document.addEventListener("click",function(e){
+  var buy=e.target.closest?e.target.closest("[data-cf-buy]"):null;
+  if(buy&&buy.disabled&&buy.classList.contains("cf-owned-btn")){
+    e.preventDefault();e.stopPropagation();
+    return;
+  }
+  if(!state)return;
+  var restore=e.target.closest?e.target.closest("[data-cf-restore]"):null;
+  if(restore&&anyOwned()){
+    e.preventDefault();e.stopPropagation();
+    var ov=restore.closest(".cf-ov");
+    var n=ov?ov.querySelector(".cf-notice"):null;
+    if(n){
+      n.textContent="Restore Purchases: your purchases are active on this device — "
+        +ownedSetList().map(function(s){return s.name;}).join(", ")
+        +(state.patronActive?"; Guild Patron is active.":".");
+      n.classList.add("show");ov.scrollTop=0;
+    }
+    return;
+  }
+  var manage=e.target.closest?e.target.closest("[data-cf-manage]"):null;
+  if(manage&&state.patronActive){
+    e.preventDefault();e.stopPropagation();
+    var ov2=manage.closest(".cf-ov");
+    var n2=ov2?ov2.querySelector(".cf-notice"):null;
+    if(n2){
+      n2.textContent="Guild Patron is active ("+(state.owned.patronYearly?"yearly":"monthly")
+        +"). To manage or cancel, open iOS Settings, tap your name, then Subscriptions. "
+        +"Cosmetic sets you have earned stay yours even after cancelling.";
+      n2.classList.add("show");ov2.scrollTop=0;
+    }
+  }
+},true);
+
+/* Premium preview lightbox */
+var lightbox=null;
+function ensureLightbox(){
+  if(lightbox)return lightbox;
+  lightbox=document.createElement("div");
+  lightbox.id="cf-lightbox";lightbox.setAttribute("role","dialog");lightbox.setAttribute("aria-label","Cosmetic preview");
+  lightbox.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>';
+  lightbox.addEventListener("click",function(){lightbox.classList.remove("open");});
+  document.body.appendChild(lightbox);
+  return lightbox;
+}
+document.addEventListener("click",function(e){
+  var pic=e.target.closest?e.target.closest("#cf-store .cf-preview"):null;
+  if(!pic||!pic.src)return;
+  var card=pic.closest(".cf-card,.cf-cos");
+  var title=card?card.querySelector("h3,h4"):null;
+  var lb=ensureLightbox();
+  lb.querySelector("img").src=pic.src;
+  lb.querySelector("figcaption").textContent=title?title.textContent.trim():"";
+  lb.classList.add("open");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&lightbox&&lightbox.classList.contains("open")){
+    e.stopPropagation();lightbox.classList.remove("open");
+  }
+},true);
+
+/* Public hook for the native shell / QA. */
+window.CrownfallEntitlements={
+  refresh:function(){lastRaw=null;refresh(true);},
+  ownedSkus:function(){return state?state.skus.slice():[];},
+  earnedSets:function(){return state?state.earned.slice():[];},
+  skus:SKU
+};
+
+refresh(false);
 })();
 </script>
 </body>
