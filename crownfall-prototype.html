@@ -752,6 +752,7 @@ body.cf-own-ravenwood .speaker-thumb{border-color:#2e6b45;box-shadow:0 0 0 2px #
 .cf-crest-row{position:absolute;left:6px;bottom:6px;z-index:6;display:flex;gap:5px;pointer-events:none}
 .cf-crest-row img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #e8cf96;box-shadow:0 5px 14px rgba(10,20,40,.55)}
 /* --- Forge finery --- */
+.cf-forge-plate{z-index:7!important}
 body.cf-own-forge .forge-stage{box-shadow:0 0 0 2px #c96a3a,0 0 0 5px #fffaf0,0 0 0 7.5px #96702c,0 24px 48px rgba(60,30,10,.45);border-radius:14px}
 body.cf-own-forge .forge-stage .weapon-layer{filter:saturate(1.15) brightness(1.05) drop-shadow(0 0 22px rgba(255,180,80,.55))}
 .forge-stage>img.cf-forge-display{position:absolute;right:3%!important;left:auto!important;bottom:92px!important;z-index:4;height:168px!important;width:auto!important;pointer-events:none;background:linear-gradient(170deg,#fffdf6,#fdf0d5);padding:8px;border:2px solid #c5a46d;border-radius:14px;box-shadow:0 0 0 4px rgba(255,250,240,.25),0 20px 40px rgba(20,10,0,.55),0 0 26px rgba(255,190,90,.45);transform:rotate(3deg)}
@@ -1288,5 +1289,637 @@ window.CrownfallEntitlements={
 refresh(false);
 })();
 </script>
+<style id="cf-regalia-v2">
+/* ===== Crownfall Regalia v2: paid sets visibly transform city / hall / tavern / forge ===== */
+/* --- Hero frames: sun gold + raven violet (overrides earlier sea-glass/emerald) --- */
+body.cf-own-sunspire main .heroimg{box-shadow:0 0 0 2.5px #d9a441,0 0 0 5px #fff3cf,0 0 0 7px #96702c,0 16px 34px rgba(150,112,44,.45);border-radius:12px}
+body.cf-own-ravenwood main .heroimg{box-shadow:0 0 0 2.5px #6b4a9e,0 0 0 5px #e6dcff,0 0 0 7px #4a2f78,0 16px 34px rgba(74,47,120,.45);border-radius:12px}
+body.cf-own-sunspire.cf-own-ravenwood main .heroimg{box-shadow:0 0 0 2.5px #d9a441,0 0 0 5px #6b4a9e,0 0 0 7.5px #e8cf96,0 16px 34px rgba(74,47,120,.4)}
+body.cf-own-ravenwood .speaker-thumb{border-color:#6b4a9e;box-shadow:0 0 0 2px #e6dcff,0 5px 14px rgba(74,47,120,.35)}
+body.cf-own-sunspire .speaker-thumb{border-color:#d9a441;box-shadow:0 0 0 2px #fff3cf,0 5px 14px rgba(150,112,44,.35)}
+.cf2-hero-title{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:7;pointer-events:none;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;padding:3px 12px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#fff7df;background:linear-gradient(180deg,rgba(122,84,16,.95),rgba(84,56,8,.95));border:1.5px solid #e8cf96;box-shadow:0 6px 16px rgba(10,20,40,.5)}
+.cf2-hero-title.raven{background:linear-gradient(180deg,rgba(74,47,120,.96),rgba(46,28,82,.96));border-color:#c9b3f2}
+.cf2-hero-title.both{background:linear-gradient(90deg,rgba(122,84,16,.96),rgba(74,47,120,.96));border-color:#e8cf96}
+/* --- Shared decor layer (city stage, store stage, showcase, forge) --- */
+.cf2-decor{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;border-radius:inherit}
+.cf2-garland{position:absolute;left:-2%;right:-2%;top:0;height:44px;filter:drop-shadow(0 4px 6px rgba(10,20,40,.35))}
+.cf2-garland.row2{top:16px;opacity:.96}
+.cf2-garland.row3{top:32px;opacity:.92}
+.cf2-sun{position:absolute;top:52px;right:5%;width:104px;height:104px;filter:drop-shadow(0 0 26px rgba(255,205,80,.85)) drop-shadow(0 8px 16px rgba(120,70,0,.45))}
+.cf2-sun .rays{transform-origin:50% 50%;animation:cf2-spin 46s linear infinite}
+@keyframes cf2-spin{to{transform:rotate(360deg)}}
+.cf2-moon{position:absolute;top:56px;left:4%;width:78px;height:78px;filter:drop-shadow(0 0 22px rgba(150,110,255,.8)) drop-shadow(0 8px 16px rgba(40,20,90,.5))}
+.cf2-raven{position:absolute;filter:drop-shadow(0 6px 10px rgba(30,16,70,.55));animation:cf2-bob 3.6s ease-in-out infinite}
+@keyframes cf2-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.cf2-banner{position:absolute;top:38px;width:52px;height:118px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:14px;box-shadow:0 10px 22px rgba(10,20,40,.4);animation:cf2-sway 4.4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes cf2-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.cf2-banner svg{width:34px;height:34px}
+.cf2-banner.sun-l{left:14px;background:linear-gradient(180deg,#f6e5b4,#dcbc72 55%,#b98f45)}
+.cf2-banner.sun-r{right:14px;background:linear-gradient(180deg,#f6e5b4,#dcbc72 55%,#b98f45);animation-delay:-2.2s}
+.cf2-banner.rav-l{left:14px;background:linear-gradient(180deg,#5b3f96,#3d2769 60%,#2c1c50)}
+.cf2-banner.rav-r{right:14px;background:linear-gradient(180deg,#5b3f96,#3d2769 60%,#2c1c50);animation-delay:-2.2s}
+.cf2-banner.sup-l{left:14px;background:linear-gradient(180deg,#2e6b45,#1f4d30 60%,#173d25)}
+.cf2-banner.sup-r{right:14px;background:linear-gradient(180deg,#2e6b45,#1f4d30 60%,#173d25);animation-delay:-2.2s}
+.cf2-banner.pat-l{left:14px;background:linear-gradient(180deg,#243c63,#16283f 60%,#0f1e33)}
+.cf2-banner.pat-r{right:14px;background:linear-gradient(180deg,#243c63,#16283f 60%,#0f1e33);animation-delay:-2.2s}
+.cf2-lantern{position:absolute;top:40px;width:30px;height:52px;animation:cf2-sway 3.8s ease-in-out infinite;transform-origin:50% 0;filter:drop-shadow(0 0 16px rgba(167,124,255,.95))}
+.cf2-crest{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:88px;height:88px;filter:drop-shadow(0 10px 20px rgba(10,20,40,.55)) drop-shadow(0 0 20px rgba(232,207,150,.65))}
+.cf2-seal{position:absolute;right:16px;bottom:14px;width:76px;height:76px;filter:drop-shadow(0 10px 20px rgba(10,20,40,.55)) drop-shadow(0 0 18px rgba(232,207,150,.6))}
+.cf2-plaque{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;padding:6px 18px;border-radius:999px;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:17px;font-weight:800;letter-spacing:.02em;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#e8cf96 55%,#c5a46d);border:1.5px solid #96702c;box-shadow:0 10px 24px rgba(10,20,40,.5),inset 0 1px rgba(255,255,255,.9)}
+.cf2-plaque.raven{color:#f1eaff;background:linear-gradient(180deg,#5b3f96,#3d2769);border-color:#c9b3f2}
+.cf2-plaque.patron{color:#f0d9a0;background:linear-gradient(180deg,#243c63,#16283f);border-color:#c5a46d}
+.cf2-spark{position:absolute;width:16px;height:16px;animation:cf2-twinkle 2.6s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,220,120,.95))}
+@keyframes cf2-twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(24deg)}}
+.cf2-ember{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff3cf,#ffb03a 55%,rgba(255,120,30,0) 75%);animation:cf2-rise 3.2s ease-in infinite}
+@keyframes cf2-rise{0%{opacity:0;transform:translateY(0)}18%{opacity:1}100%{opacity:0;transform:translateY(-88px) translateX(10px)}}
+.cf2-goldwash{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(255,220,130,.34),rgba(255,220,130,0) 60%),linear-gradient(180deg,rgba(255,240,200,0) 55%,rgba(150,112,44,.22));mix-blend-mode:screen}
+.cf2-violetwash{position:absolute;inset:0;background:radial-gradient(80% 65% at 18% 0%,rgba(150,110,255,.34),rgba(150,110,255,0) 62%),linear-gradient(180deg,rgba(90,60,160,0) 55%,rgba(60,36,120,.26));mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.cf2-sun .rays,.cf2-raven,.cf2-banner,.cf2-lantern,.cf2-spark,.cf2-ember{animation:none!important}}
+@media (max-width:620px){.cf2-sun{width:80px;height:80px;top:48px}.cf2-moon{width:60px;height:60px;top:50px}.cf2-crest{width:68px;height:68px;top:50px}.cf2-banner{width:40px;height:92px}.cf2-plaque{font-size:14.5px;padding:5px 13px}.cf2-seal{width:58px;height:58px}}
+.cf2-decor.cf2-city .cf2-garland{top:56px;height:38px}
+.cf2-decor.cf2-city .cf2-banner{top:198px;height:82px;width:42px}
+.cf2-decor.cf2-city .cf2-sun{top:140px;right:17%;width:74px;height:74px}
+.cf2-decor.cf2-city .cf2-moon{top:130px;left:18%;width:56px;height:56px}
+.cf2-decor.cf2-city .cf2-crest{top:94px;width:60px;height:60px}
+.cf2-decor.cf2-city .cf2-lantern{top:94px;width:24px;height:42px}
+.cf2-decor.cf2-city .cf2-plaque{left:auto;right:12px;transform:none;max-width:54%;font-size:15px;padding:5px 14px}
+/* --- Building hotspot transformation tags --- */
+.cf2-hot-tag{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);z-index:8;pointer-events:none;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#e8cf96);border:1.5px solid #96702c;box-shadow:0 6px 14px rgba(10,20,40,.5)}
+.cf2-hot-tag.raven{color:#f1eaff;background:linear-gradient(180deg,#5b3f96,#3d2769);border-color:#c9b3f2}
+.cf2-hot-tag.align-l{left:-4px;transform:none}
+.cf2-hot-tag.align-r{left:auto;right:-4px;transform:none}
+.cf2-hot-tag.forge{color:#fff3e0;background:linear-gradient(180deg,#b45a28,#7a3a14);border-color:#ffcf9a}
+button[data-act="building-hotspot"].cf2-hot-gold{box-shadow:0 0 0 3px #e8cf96,0 0 0 6px rgba(150,112,44,.85),0 0 26px rgba(255,205,80,.95),0 8px 18px rgba(10,20,40,.55)!important}
+button[data-act="building-hotspot"].cf2-hot-raven{box-shadow:0 0 0 3px #c9b3f2,0 0 0 6px rgba(91,63,150,.9),0 0 26px rgba(150,110,255,.95),0 8px 18px rgba(10,20,40,.55)!important}
+button[data-act="building-hotspot"].cf2-hot-forge{box-shadow:0 0 0 3px #ffcf9a,0 0 0 6px rgba(180,90,40,.9),0 0 26px rgba(255,160,70,.95),0 8px 18px rgba(10,20,40,.55)!important}
+/* --- Store: before/after vitrine --- */
+#cf-store .cf-cos-grid{grid-template-columns:1fr;gap:16px}
+#cf-store .cf-cos h4{font-size:23px;padding:14px 16px 2px}
+#cf-store .cf-cos p{padding:0 16px;font-size:14px}
+#cf-store .cf-cos .cf-buy{margin:12px 16px 16px;width:calc(100% - 32px)}
+.cf2-ba-hint{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#fdf3d7,#f7ead0);border:1.5px dashed #c5a46d;color:#5a4310;font-size:13.5px;font-weight:700;text-align:center}
+.cf2-ba{--pos:34%;position:relative;height:252px;margin:12px 0 6px;border-radius:16px;overflow:hidden;border:2px solid #c5a46d;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px #c5a46d,0 20px 42px rgba(35,60,96,.4);background:#e9dcbc;touch-action:pan-y}
+.cf-cos .cf2-ba{height:238px;margin:10px 16px 6px}
+.cf2-ba>img.cf2-after-img,.cf2-ba .cf2-before>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.cf2-ba>img.cf2-after-img{filter:saturate(1.18) contrast(1.06)}
+.cf2-ba .cf2-before{position:absolute;inset:0;z-index:7;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cf2-ba .cf2-before>img{filter:saturate(.88) contrast(.98) brightness(.97)}
+.cf2-ba .cf2-decor{z-index:6}
+.cf2-ba .cf2-medal{position:absolute;right:12px;bottom:12px;z-index:8;width:92px;height:92px;object-fit:cover;object-position:50% 28%;border-radius:50%;border:3px solid #e8cf96;box-shadow:0 0 0 3px rgba(22,40,63,.85),0 14px 30px rgba(10,20,40,.55)}
+.cf2-ba .cf2-ba-plaque{position:absolute;left:12px;bottom:12px;z-index:8;max-width:72%;padding:6px 14px;border-radius:12px;font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:18px;font-weight:800;line-height:1.15;color:#fff7df;background:linear-gradient(180deg,rgba(22,40,63,.92),rgba(22,40,63,.82));border:1.5px solid #c5a46d;box-shadow:0 10px 24px rgba(10,20,40,.5)}
+.cf2-ba .cf2-ba-plaque small{display:block;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e8cf96}
+.cf2-ba-tag{position:absolute;top:12px;z-index:9;pointer-events:none;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 16px rgba(10,20,40,.45)}
+.cf2-ba-tag.before{left:12px;color:#e8eef7;background:rgba(22,40,63,.85);border:1.5px solid rgba(255,255,255,.55)}
+.cf2-ba-tag.after{right:12px;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#e8cf96);border:1.5px solid #96702c}
+.cf2-ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);z-index:10;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,#fff7df,#c5a46d,#fff7df);box-shadow:0 0 14px rgba(10,20,40,.6);pointer-events:none}
+.cf2-ba-handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#dcbc72);border:2px solid #96702c;box-shadow:0 10px 24px rgba(10,20,40,.55)}
+.cf2-ba input[type=range]{position:absolute;inset:0;z-index:11;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent}
+.cf2-ba:focus-within{outline:3px solid #96702c;outline-offset:3px}
+.cf2-ba .cf2-equipped-ribbon{position:absolute;top:46px;right:12px;z-index:9;pointer-events:none;padding:5px 14px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff7df;background:linear-gradient(180deg,#478a63,#2e6b45);border:1.5px solid #e8cf96;box-shadow:0 8px 20px rgba(10,20,40,.5);display:none}
+.cf2-ba.is-equipped .cf2-equipped-ribbon{display:block}
+@media (max-width:620px){.cf2-ba{height:218px}.cf-cos .cf2-ba{height:210px}.cf2-ba .cf2-medal{width:70px;height:70px}.cf2-ba .cf2-ba-plaque{font-size:15.5px;max-width:66%}}
+/* --- What unlocks list --- */
+.cf2-unlocks{margin:10px 0 12px;padding:12px 14px 8px;border-radius:14px;background:linear-gradient(170deg,rgba(255,253,246,.96),rgba(253,240,213,.96));border:1.5px solid #d8c9a3}
+.cf-cos .cf2-unlocks{margin:8px 16px 2px}
+.cf-patron .cf2-unlocks{background:linear-gradient(170deg,rgba(255,250,240,.1),rgba(255,250,240,.05));border-color:rgba(232,207,150,.6)}
+.cf2-unlocks h5{margin:0 0 8px;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8a6420}
+.cf-patron .cf2-unlocks h5{color:#e8cf96}
+.cf2-unlocks ul{list-style:none;margin:0;padding:0}
+.cf2-unlocks li{position:relative;padding:0 0 7px 30px;font-size:14px;line-height:1.45;color:#33415c;font-weight:600}
+.cf-patron .cf2-unlocks li{color:#e6eef9}
+.cf2-unlocks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff7df;background:linear-gradient(180deg,#478a63,#2e6b45);border:1.5px solid #e8cf96;box-shadow:0 4px 10px rgba(46,107,69,.4)}
+.cf2-unlocks li b{color:#1d3357}
+.cf-patron .cf2-unlocks li b{color:#f0d9a0}
+.cf2-no-power{margin:2px 0 10px;font-size:12.5px;font-weight:800;color:#2c4a35}
+.cf-patron .cf2-no-power{color:#bfe3cc}
+/* --- Showcase media + chronicle entry --- */
+.cf2-show-media{position:relative;overflow:hidden}
+.cf2-show-media img{width:100%;height:190px;object-fit:cover;display:block;filter:saturate(1.16) contrast(1.05)}
+.cf2-show-media .cf2-decor{z-index:5}
+.cf-show-card .cf2-unlocks{margin:0 0 10px;padding:10px 12px 4px}
+.cf-show-card .cf2-unlocks li{font-size:13px;padding-bottom:5px}
+.cf2-chronicle{margin:16px 0 0;padding:18px;border-radius:16px;background:linear-gradient(165deg,#243c63,#16283f);border:2px solid #c5a46d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 5px rgba(197,164,109,.25),0 20px 44px rgba(10,20,40,.4);color:#f7ead0;text-align:center;position:relative;overflow:hidden}
+.cf2-chronicle .cf2-chron-seal{width:84px;height:84px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(232,207,150,.55))}
+.cf2-chronicle .cf2-chron-kicker{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#e8cf96}
+.cf2-chronicle .cf2-chron-name{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:31px;font-weight:800;line-height:1.15;color:#fff7df;margin:4px 0 2px}
+.cf2-chronicle p{margin:6px auto 0;max-width:520px;font-size:14px;line-height:1.6;color:#dbe7f5}
+.cf2-chronicle .cf2-chron-badge{display:inline-block;margin-top:12px;padding:5px 16px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#dcbc72);border:1.5px solid #96702c}
+/* --- Sheet / building detail strip + forge smith title --- */
+.cf2-sheet-strip{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 16px;border-radius:14px;color:#fff7df;background:linear-gradient(90deg,#7a5410,#b98f45);border:1.5px solid #e8cf96;box-shadow:0 14px 30px rgba(10,20,40,.35)}
+.cf2-sheet-strip.raven{background:linear-gradient(90deg,#3d2769,#5b3f96);border-color:#c9b3f2}
+.cf2-sheet-strip.forge{background:linear-gradient(90deg,#7a3a14,#b45a28);border-color:#ffcf9a}
+.cf2-sheet-strip.patron{background:linear-gradient(90deg,#16283f,#243c63);border-color:#c5a46d}
+.cf2-sheet-strip svg{width:44px;height:44px;flex:0 0 auto}
+.cf2-sheet-strip b{font-family:Cormorant Garamond,Playfair Display,Georgia,serif;font-size:21px;line-height:1.1;display:block}
+.cf2-sheet-strip span{font-size:12.5px;color:#f7ead0;line-height:1.45;display:block;margin-top:2px}
+.cf2-smith-title{position:absolute;top:66px;right:12px;z-index:7;font-size:11px;pointer-events:none;padding:7px 15px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#2a1e08;background:linear-gradient(180deg,#f9efd6,#dcbc72);border:1.5px solid #96702c;box-shadow:0 10px 24px rgba(20,10,0,.5)}
+body.cf-own-forge .forge-stage{box-shadow:0 0 0 2px #d9a441,0 0 0 5px #fff3cf,0 0 0 7.5px #96702c,0 26px 52px rgba(60,30,10,.5)}
+</style>
+<script>
+(function(){
+"use strict";
+/* Crownfall Regalia v2 — paid sets must be worth it at first glance.
+   Pure presentation layer over CrownfallEntitlements body classes +
+   localStorage "crownfall-entitlements". No stats, no save writes. */
+var SKU={supporter:"crownfall_supporter_pack",sunspire:"crownfall_sunspire_regalia",
+  ravenwood:"crownfall_ravenwood_attire",forge:"crownfall_forge_finery",
+  patronMonthly:"crownfall_patron_monthly",patronYearly:"crownfall_patron_yearly"};
+var MONTH_SETS=["Frost Sentinel Set","Rose Chapel Set","Hollowwood Court Set","Tournament Banners Set",
+  "Fountain Court Set","Sunspire Terrace Set","Ember Foundry Set","Crown Gate Set",
+  "Harvest Tavern Set","Boss Arena Set","Treasury Vault Set","Crowned Arsenal Set"];
+var MONTH_NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function img(k){return (window.Uo&&window.Uo[k])||"";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function readState(){
+  var skus=[],name=null;
+  try{
+    var v=JSON.parse(lsGet("crownfall-entitlements")||"null");
+    if(Array.isArray(v))skus=v;
+    else if(v&&typeof v==="object"){
+      var list=v.skus||v.owned||v.entitlements||v.products;
+      skus=Array.isArray(list)?list:Object.keys(v).filter(function(k){return v[k]===true;});
+      name=v.supporterName||v.name||null;
+    }
+  }catch(e){}
+  if(!name)name=lsGet("crownfall-supporter-name");
+  var has=function(k){return skus.indexOf(SKU[k])>=0;};
+  var h=document.querySelector(".hname");
+  return {supporter:has("supporter"),sunspire:has("sunspire"),ravenwood:has("ravenwood"),
+    forge:has("forge"),patron:has("patronMonthly")||has("patronYearly"),
+    name:(name?String(name).slice(0,60):null)||((h&&h.textContent.trim())||"Ravenwood Guild")};
+}
+function sigOf(st){return [st.supporter,st.sunspire,st.ravenwood,st.forge,st.patron,st.name].join("|");}
+
+/* ---------- Authored SVG emblems ---------- */
+function sunSVG(cls){
+  var rays="";
+  for(var i=0;i<12;i++){
+    rays+='<path d="M50 2 L56 26 L44 26 Z" fill="'+(i%2?"#dcbc72":"#f2c94c")+'" transform="rotate('+(i*30)+' 50 50)"/>';
+  }
+  return '<svg class="'+cls+'" viewBox="0 0 100 100" aria-hidden="true"><g class="rays">'+rays+'</g>'
+    +'<circle cx="50" cy="50" r="27" fill="#f6c453" stroke="#96702c" stroke-width="3"/>'
+    +'<circle cx="50" cy="50" r="19" fill="#ffe9a8" stroke="#c98f1f" stroke-width="2"/>'
+    +'<path d="M50 36 l3.4 8.6 9.2.7 -7.1 5.9 2.2 9 -7.7 -4.9 -7.7 4.9 2.2 -9 -7.1 -5.9 9.2 -.7Z" fill="#d9a441" stroke="#96702c" stroke-width="1.4"/></svg>';
+}
+function ravenSVG(cls,style){
+  return '<svg class="'+cls+'" style="'+(style||"")+'" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<path d="M34 72 L12 94 L26 92 L20 82 L36 88 L34 74Z" fill="#1d1238" stroke="#8f6fd6" stroke-width="1.6"/>'
+    +'<path d="M40 84 Q22 58 34 38 Q44 22 62 24 Q78 27 78 44 Q78 68 58 82 Q46 90 40 84Z" fill="#33205e" stroke="#a98ae0" stroke-width="2"/>'
+    +'<path d="M38 46 Q58 34 70 50 Q62 70 44 70 Q34 58 38 46Z" fill="#5b3f96"/>'
+    +'<path d="M42 52 Q56 44 64 54 M42 62 Q54 56 60 63" fill="none" stroke="#c9b3f2" stroke-width="3" stroke-linecap="round"/>'
+    +'<circle cx="70" cy="26" r="13" fill="#33205e" stroke="#a98ae0" stroke-width="2"/>'
+    +'<path d="M81 21 L99 28 L81 35 Q77 28 81 21Z" fill="#120b26" stroke="#8f6fd6" stroke-width="1.4"/>'
+    +'<circle cx="73" cy="23" r="3.2" fill="#f2c94c"/>'
+    +'<path d="M48 86 L46 96 M58 84 L59 96" stroke="#120b26" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function moonSVG(cls){
+  return '<svg class="'+cls+'" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<path d="M66 8 A42 42 0 1 0 66 92 A33 33 0 1 1 66 8Z" fill="#e6dcff" stroke="#8f6fd6" stroke-width="3"/>'
+    +'<path d="M74 22 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#e8cf96"/></svg>';
+}
+function crestSVG(cls,field,trim){
+  return '<svg class="'+cls+'" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<path d="M28 22 L36 8 L46 19 L50 5 L54 19 L64 8 L72 22 L68 30 L32 30Z" fill="#f2c94c" stroke="#96702c" stroke-width="2.5"/>'
+    +'<path d="M50 28 L82 36 V58 Q82 82 50 96 Q18 82 18 58 V36Z" fill="'+field+'" stroke="'+trim+'" stroke-width="4"/>'
+    +'<path d="M50 36 L74 42 V58 Q74 76 50 88 Q26 76 26 58 V42Z" fill="none" stroke="'+trim+'" stroke-width="2" opacity=".75"/>'
+    +'<path d="M50 44 l4.6 10.4 11.4 1.2 -8.5 7.7 2.4 11.2 -9.9 -5.8 -9.9 5.8 2.4 -11.2 -8.5 -7.7 11.4 -1.2Z" fill="#f6c453" stroke="#96702c" stroke-width="1.6"/></svg>';
+}
+function swordsSVG(cls){
+  return '<svg class="'+cls+'" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<g stroke="#96702c" stroke-width="3" stroke-linecap="round">'
+    +'<path d="M24 12 L70 66" stroke="#e8eef7" stroke-width="7"/><path d="M76 12 L30 66" stroke="#e8eef7" stroke-width="7"/>'
+    +'<path d="M58 58 L78 78 M42 58 L22 78" stroke="#b45a28" stroke-width="6"/>'
+    +'<circle cx="82" cy="82" r="6" fill="#f2c94c"/><circle cx="18" cy="82" r="6" fill="#f2c94c"/></g>'
+    +'<path d="M50 30 q7 12 0 20 q-7 -8 0 -20Z" fill="#ff9a3c" stroke="#b45a28" stroke-width="2"/></svg>';
+}
+function sparkSVG(style){
+  return '<svg class="cf2-spark" style="'+style+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9Z" fill="#ffe9a8" stroke="#d9a441" stroke-width="1"/></svg>';
+}
+function garland(colors,rowCls){
+  var n=15,pen="",w=600;
+  for(var i=0;i<n;i++){
+    var x=(i+0.5)*(w/n),sag=Math.sin((i+0.5)/n*Math.PI)*16;
+    pen+='<path d="M'+(x-17)+' '+(4+sag)+' L'+(x+17)+' '+(4+sag)+' L'+x+' '+(40+sag)+' Z" fill="'+colors[i%colors.length]+'" stroke="rgba(255,247,223,.85)" stroke-width="1.6"/>';
+  }
+  return '<svg class="cf2-garland '+(rowCls||"")+'" viewBox="0 0 600 58" preserveAspectRatio="none" aria-hidden="true">'
+    +'<path d="M0 4 Q300 30 600 4" fill="none" stroke="#96702c" stroke-width="3"/>'+pen+'</svg>';
+}
+function lantern(style){
+  return '<svg class="cf2-lantern" style="'+style+'" viewBox="0 0 30 52" aria-hidden="true">'
+    +'<path d="M15 0 V10" stroke="#4a2f78" stroke-width="3"/>'
+    +'<path d="M6 14 H24 L21 42 H9Z" fill="#3d2769" stroke="#c9b3f2" stroke-width="2"/>'
+    +'<ellipse cx="15" cy="28" rx="6" ry="10" fill="#c9a6ff"/>'
+    +'<ellipse cx="15" cy="28" rx="2.6" ry="5.5" fill="#f1eaff"/></svg>';
+}
+function sparks(positions){
+  return positions.map(function(p,i){
+    return sparkSVG("left:"+p[0]+"%;top:"+p[1]+"%;animation-delay:"+(-i*0.55)+"s");
+  }).join("");
+}
+
+/* ---------- Decor per theme (single = store/showcase, combined = city) ---------- */
+function themeDecor(theme,st,compact){
+  var h="";
+  if(theme==="sunspire"){
+    h+='<div class="cf2-goldwash"></div>'+garland(["#f2c94c","#1f8a8a","#fff3cf","#dcbc72"])
+      +sunSVG("cf2-sun")
+      +'<div class="cf2-banner sun-l">'+sunSVG("")+'</div><div class="cf2-banner sun-r">'+sunSVG("")+'</div>'
+      +sparks([[22,30],[38,18],[64,34],[82,58],[14,62]]);
+  }else if(theme==="ravenwood"){
+    h+='<div class="cf2-violetwash"></div>'+garland(["#5b3f96","#8f6fd6","#2c1c50","#c9b3f2"])
+      +moonSVG("cf2-moon")
+      +ravenSVG("cf2-raven","left:11%;top:52px;width:74px;height:74px")
+      +ravenSVG("cf2-raven","right:9%;top:64px;width:56px;height:56px;animation-delay:-1.4s;transform:scaleX(-1)")
+      +ravenSVG("cf2-raven","right:24%;top:44px;width:40px;height:40px;animation-delay:-2.3s;transform:scaleX(-1)")
+      +'<div class="cf2-banner rav-l">'+ravenSVG("")+'</div><div class="cf2-banner rav-r">'+ravenSVG("")+'</div>'
+      +lantern("left:20%")+lantern("right:20%;animation-delay:-1.9s")
+      +sparks([[34,26],[56,18],[72,40]]);
+  }else if(theme==="forge"){
+    h+='<div class="cf2-goldwash"></div>'+garland(["#b45a28","#f2c94c","#7a3a14","#ffcf9a"])
+      +'<div class="cf2-banner sun-l">'+swordsSVG("")+'</div><div class="cf2-banner sun-r">'+swordsSVG("")+'</div>'
+      +'<svg class="cf2-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgba(43,29,18,.92)" stroke="#e8cf96" stroke-width="3.5"/></svg>'
+      +swordsSVG("cf2-seal")
+      +sparks([[26,34],[48,20],[70,36]]);
+    for(var i=0;i<7;i++){
+      h+='<span class="cf2-ember" style="left:'+(12+i*12)+'%;bottom:'+(8+(i%3)*6)+'%;animation-delay:'+(-i*0.45)+'s"></span>';
+    }
+  }else if(theme==="supporter"){
+    h+='<div class="cf2-goldwash"></div>'+garland(["#2e6b45","#f2c94c","#fff3cf","#478a63"])
+      +crestSVG("cf2-crest","#1f4d30","#e8cf96")
+      +'<div class="cf2-banner sup-l">'+crestSVG("","#1f4d30","#e8cf96")+'</div><div class="cf2-banner sup-r">'+crestSVG("","#1f4d30","#e8cf96")+'</div>'
+      +sparks([[24,36],[76,36],[50,20]]);
+    if(!compact)h+='<div class="cf2-plaque">'+esc(st.name)+' · Supporter of Crownfall</div>';
+  }else if(theme==="patron"){
+    h+='<div class="cf2-goldwash"></div>'+garland(["#243c63","#f2c94c","#16283f","#e8cf96"])
+      +crestSVG("cf2-crest","#16283f","#e8cf96")
+      +'<div class="cf2-banner pat-l">'+crestSVG("","#16283f","#e8cf96")+'</div><div class="cf2-banner pat-r">'+crestSVG("","#16283f","#e8cf96")+'</div>'
+      +sparks([[24,36],[76,36],[50,20]]);
+    if(!compact)h+='<div class="cf2-plaque patron">Guild Patron · '+esc(MONTH_SETS[new Date().getMonth()])+'</div>';
+  }
+  return h;
+}
+function cityDecor(st){
+  var rows=[],h="";
+  if(st.sunspire)rows.push(["#f2c94c","#1f8a8a","#fff3cf","#dcbc72"]);
+  if(st.ravenwood)rows.push(["#5b3f96","#8f6fd6","#2c1c50","#c9b3f2"]);
+  if(st.supporter)rows.push(["#2e6b45","#f2c94c","#fff3cf","#478a63"]);
+  if(st.patron)rows.push(["#243c63","#f2c94c","#16283f","#e8cf96"]);
+  if(st.forge)rows.push(["#b45a28","#f2c94c","#7a3a14","#ffcf9a"]);
+  if(rows.length){
+    var mixed=[];
+    rows.forEach(function(c){mixed.push(c[0],c[1]);});
+    h+=garland(mixed,"");
+  }
+  if(st.sunspire){
+    h+='<div class="cf2-goldwash"></div>'+sunSVG("cf2-sun")
+      +(st.ravenwood?"":'<div class="cf2-banner sun-l">'+sunSVG("")+'</div>')
+      +sparks([[30,26],[58,16],[84,52]]);
+  }
+  if(st.ravenwood){
+    h+='<div class="cf2-violetwash"></div>'+moonSVG("cf2-moon")
+      +ravenSVG("cf2-raven","left:25%;top:152px;width:54px;height:54px")
+      +ravenSVG("cf2-raven","left:36%;top:140px;width:36px;height:36px;animation-delay:-1.6s")
+      +(st.sunspire?"":'<div class="cf2-banner rav-r">'+ravenSVG("")+'</div>')
+      +lantern("left:33%")+lantern("right:33%;animation-delay:-1.9s");
+  }
+  if(st.supporter){
+    h+=crestSVG("cf2-crest","#1f4d30","#e8cf96")
+      +'<div class="cf2-plaque">'+esc(st.name)+' · Supporter</div>';
+  }
+  if(st.patron){
+    if(!st.supporter)h+=crestSVG("cf2-crest","#16283f","#e8cf96");
+    h+='<div class="cf2-plaque patron" style="bottom:'+(st.supporter?52:12)+'px">Patron · '+esc(MONTH_SETS[new Date().getMonth()].replace(/ Set$/,""))+'</div>';
+  }
+  if(st.forge){
+    var sealStyle=(st.supporter||st.patron)?' style="bottom:104px"':"";
+    h+='<svg class="cf2-seal"'+sealStyle+' viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgba(43,29,18,.92)" stroke="#e8cf96" stroke-width="3.5"/></svg>'
+      +swordsSVG("cf2-seal").replace('class="cf2-seal"','class="cf2-seal"'+sealStyle);
+    for(var i=0;i<6;i++){
+      h+='<span class="cf2-ember" style="left:'+(58+i*7)+'%;bottom:'+(10+(i%3)*7)+'%;animation-delay:'+(-i*0.5)+'s"></span>';
+    }
+  }
+  return h;
+}
+
+/* ---------- Store vitrine ---------- */
+var PRODUCTS={
+  patron:{theme:"patron",base:"building-hall-l3.webp",medal:null,
+    plaque:"The Patron Hall",plaqueSub:"Your hall, dressed for honor",
+    desc:"A living hall of honor: a new set every month that stays yours forever, Patron decor across city and hall, and your name sealed into the guild chronicle.",
+    unlocks:["<b>A new exclusive set every month</b> — earned sets stay yours forever, even if you cancel",
+      "<b>Patron Hall transformation</b> — navy-and-gold crest, banners and seal over city and hall",
+      "<b>Special chronicle entry</b> with your name and the Patron badge beside the guild name",
+      "<b>Early previews</b> of upcoming cosmetic collections"]},
+  supporter:{theme:"supporter",base:"city-main.webp",medal:"building-hall-l3.webp",
+    plaque:"The Supporter City",plaqueSub:"Golden crest over Ravenwood",
+    desc:"One-time purchase, yours forever. The city itself thanks you: a golden guild crest over Ravenwood, supporter banners in the hall, and your name written into the credits.",
+    unlocks:["<b>Your name in the credits</b> and the guild chronicle — Supporter of Crownfall",
+      "<b>Golden guild crest</b> raised over the city, with your supporter name plaque",
+      "<b>Supporter hall decor</b> — emerald-and-gold banners and ornaments",
+      "<b>Supporter badge</b> beside the guild name, on every screen"]},
+  sunspire:{theme:"sunspire",base:"city-main.webp",medal:"battle-sunspire.webp",
+    plaque:"Sunspire over Ravenwood",plaqueSub:"The city in golden sun",
+    desc:"The city itself changes: a golden sun rises over Ravenwood, the Guild Hall is gilded, and every hero portrait wears the sun frame.",
+    unlocks:["<b>Golden sun &amp; banners</b> over the whole city — visible the moment you open the game",
+      "<b>Guild Hall gilded</b> in Sunspire gold, marked on the city map",
+      "<b>Sun frame &amp; title</b> on every hero portrait — Sunspire Regalia",
+      "<b>Showcase plaque</b> in Guild Regalia for every visitor to see"]},
+  ravenwood:{theme:"ravenwood",base:"building-tavern-l3.webp",medal:"battle-hollow-woods.webp",
+    plaque:"The Ravenwood Tavern",plaqueSub:"Violet, mysterious, unmistakable",
+    desc:"Ravenwood turns mysterious: violet raven banners and lanterns over the city, a transformed tavern, and court frames on your heroes.",
+    unlocks:["<b>Raven banners, lanterns &amp; moon</b> over the city in deep court violet",
+      "<b>Tavern transformation</b> — dressed in Ravenwood violet, marked on the city map",
+      "<b>Raven frame &amp; court title</b> on every hero portrait",
+      "<b>Showcase plaque</b> in Guild Regalia for every visitor to see"]},
+  forge:{theme:"forge",base:"building-blacksmith-l3.webp",medal:"forge-plus9.webp",
+    plaque:"The Gilded Forge",plaqueSub:"A showpiece smithy",
+    desc:"Your forge becomes a showpiece: a gilded ember stage, the crowned display blade on its stand, and the Smith-Master title over the anvil.",
+    unlocks:["<b>Forge stage gilded</b> in ember gold, with rising sparks and finery banners",
+      "<b>Crowned display blade</b> standing in your forge, on its golden stand",
+      "<b>Smith-Master of Ravenwood</b> title and crossed-swords seal on the city",
+      "<b>Weapon glow</b> on the forge stage while you craft"]}
+};
+function unlocksHTML(list){
+  return '<div class="cf2-unlocks"><h5>What unlocks</h5><ul>'
+    +list.map(function(u){return "<li>"+u+"</li>";}).join("")
+    +'</ul></div><p class="cf2-no-power">Cosmetic only — no stats, no power, no pay-to-win.</p>';
+}
+function buildStore(st){
+  var store=document.getElementById("cf-store");
+  if(!store||store.dataset.cf2Built)return;
+  store.dataset.cf2Built="1";
+  var hint=document.createElement("div");
+  hint.className="cf2-ba-hint";
+  hint.textContent="Drag each preview to compare before and after — this is exactly what changes in your guild.";
+  var promise=store.querySelector(".cf-promise");
+  if(promise&&promise.parentNode)promise.parentNode.insertBefore(hint,promise.nextSibling);
+  Object.keys(PRODUCTS).forEach(function(key){
+    var p=PRODUCTS[key];
+    var btn=store.querySelector('[data-cf-sku-key="'+(key==="patron"?"patronMonthly":key)+'"]');
+    if(!btn)return;
+    var card=btn.closest(".cf-card,.cf-cos");
+    if(!card)return;
+    card.dataset.cf2Theme=p.theme;
+    var oldPreview=card.querySelector(":scope > .cf-preview");
+    if(oldPreview)oldPreview.style.display="none";
+    var cap=card.querySelector(":scope > .cf-cap");
+    if(cap)cap.style.display="none";
+    var oldUl=card.querySelector(":scope > ul");
+    if(oldUl)oldUl.style.display="none";
+    var desc=card.querySelector(":scope > p:not(.cf-cap)");
+    if(desc)desc.textContent=p.desc;
+    var stage=document.createElement("div");
+    stage.className="cf2-ba";stage.dataset.cf2Key=key;
+    var medal=p.medal?'<img class="cf2-medal" src="'+img(p.medal)+'" alt="">':"";
+    stage.innerHTML='<img class="cf2-after-img" src="'+img(p.base)+'" alt="After: '+esc(p.plaque)+'">'
+      +'<div class="cf2-decor">'+themeDecor(p.theme,st,true)+"</div>"+medal
+      +'<div class="cf2-ba-plaque"><small>'+esc(p.plaqueSub)+"</small>"+esc(p.plaque)+"</div>"
+      +'<div class="cf2-before"><img src="'+img(p.base)+'" alt="Before: plain Ravenwood"></div>'
+      +'<span class="cf2-ba-tag before">Before</span><span class="cf2-ba-tag after">After</span>'
+      +'<span class="cf2-equipped-ribbon">✓ Equipped in your guild</span>'
+      +'<div class="cf2-ba-handle"></div>'
+      +'<input type="range" min="0" max="100" value="34" aria-label="Compare before and after: '+esc(p.plaque)+'">';
+    var title=card.querySelector("h3,h4");
+    if(title&&title.nextSibling)card.insertBefore(stage,title.nextSibling);
+    else card.insertBefore(stage,card.firstChild);
+    var unlocks=document.createElement("div");
+    unlocks.innerHTML=unlocksHTML(p.unlocks);
+    if(desc&&desc.nextSibling)card.insertBefore(unlocks,desc.nextSibling);
+    else card.appendChild(unlocks);
+    var range=stage.querySelector("input[type=range]");
+    range.addEventListener("input",function(){
+      stage.style.setProperty("--pos",range.value+"%");
+    });
+    /* Tapping the stage must not open the old preview lightbox. */
+    stage.addEventListener("click",function(e){e.stopPropagation();});
+  });
+}
+function syncStore(st){
+  document.querySelectorAll("#cf-store .cf2-ba").forEach(function(stage){
+    var key=stage.dataset.cf2Key;
+    var owned=key==="patron"?st.patron:!!st[key];
+    var was=stage.classList.contains("is-equipped");
+    stage.classList.toggle("is-equipped",owned);
+    if(owned&&!was){
+      var range=stage.querySelector("input[type=range]");
+      if(range){range.value="0";stage.style.setProperty("--pos","0%");}
+    }
+  });
+}
+
+/* ---------- In-game transformation ---------- */
+function decorateCity(st,sig){
+  var stage=document.querySelector(".city-stage");
+  if(!stage)return;
+  var any=st.supporter||st.sunspire||st.ravenwood||st.forge||st.patron;
+  var decor=stage.querySelector(":scope > .cf2-decor");
+  if(!any){if(decor)decor.remove();}
+  else if(!decor||decor.dataset.sig!==sig){
+    if(decor)decor.remove();
+    decor=document.createElement("div");
+    decor.className="cf2-decor cf2-city";decor.dataset.sig=sig;
+    decor.setAttribute("aria-hidden","true");
+    decor.innerHTML=cityDecor(st);
+    stage.appendChild(decor);
+  }
+  /* Building pins carry the transformation too. */
+  var tags={hall:null,tavern:null,blacksmith:null};
+  if(st.sunspire)tags.hall={cls:"",label:"✦ Gilded Hall"};
+  if(st.supporter)tags.hall={cls:"",label:"✦ Supporter Hall"};
+  if(st.patron)tags.hall={cls:"",label:"✦ Patron Hall"};
+  if(st.ravenwood)tags.tavern={cls:"raven",label:"Ravenwood Tavern"};
+  if(st.forge)tags.blacksmith={cls:"forge",label:"✦ Gilded Forge"};
+  Object.keys(tags).forEach(function(id){
+    var btn=stage.querySelector('[data-act="building-hotspot"][data-id="'+id+'"]');
+    if(!btn)return;
+    btn.classList.remove("cf2-hot-gold","cf2-hot-raven","cf2-hot-forge");
+    var tag=btn.querySelector(".cf2-hot-tag");
+    if(!tags[id]){if(tag)tag.remove();return;}
+    btn.classList.add(tags[id].cls==="raven"?"cf2-hot-raven":tags[id].cls==="forge"?"cf2-hot-forge":"cf2-hot-gold");
+    if(!tag){tag=document.createElement("span");btn.appendChild(tag);}
+    tag.className="cf2-hot-tag "+tags[id].cls+(id==="tavern"?" align-l":" align-r");
+    if(tag.textContent!==tags[id].label)tag.textContent=tags[id].label;
+  });
+}
+function decorateHeroes(st,sig){
+  if(!st.sunspire&&!st.ravenwood)return;
+  var label=st.sunspire&&st.ravenwood?"Sunspire · Ravenwood"
+    :st.sunspire?"Sunspire Regalia":"Ravenwood Court";
+  var cls=st.sunspire&&st.ravenwood?"both":st.ravenwood?"raven":"";
+  document.querySelectorAll("main .heroimg").forEach(function(h){
+    var t=h.querySelector(".cf2-hero-title");
+    if(t&&t.dataset.sig===sig)return;
+    if(t)t.remove();
+    t=document.createElement("span");
+    t.className="cf2-hero-title "+cls;t.dataset.sig=sig;t.textContent=label;
+    h.appendChild(t);
+  });
+}
+function decorateForge(st,sig){
+  var forge=document.querySelector(".forge-stage");
+  if(!forge||!st.forge)return;
+  var decor=forge.querySelector(":scope > .cf2-decor");
+  if(!decor||decor.dataset.sig!==sig){
+    if(decor)decor.remove();
+    decor=document.createElement("div");
+    decor.className="cf2-decor";decor.dataset.sig=sig;
+    decor.setAttribute("aria-hidden","true");
+    decor.innerHTML=themeDecor("forge",st,true);
+    forge.appendChild(decor);
+  }
+  if(!forge.querySelector(".cf2-smith-title")){
+    var t=document.createElement("div");
+    t.className="cf2-smith-title";t.textContent="Smith-Master of Ravenwood";
+    forge.appendChild(t);
+  }
+  var plate=forge.querySelector(".cf-forge-plate b");
+  if(plate&&plate.textContent.indexOf("Smith-Master")<0)
+    plate.textContent="The Crowned Display";
+}
+function themeOfShowName(name){
+  if(/Sunspire Regalia/.test(name))return "sunspire";
+  if(/Ravenwood/.test(name))return "ravenwood";
+  if(/Forge/.test(name))return "forge";
+  if(/Supporter/.test(name))return "supporter";
+  return "patron";
+}
+function decorateShowcase(st,sig){
+  var show=document.getElementById("cf-regalia-showcase");
+  if(!show)return;
+  show.querySelectorAll(".cf-show-card").forEach(function(card){
+    if(card.dataset.cf2Done===sig)return;
+    var nameEl=card.querySelector(".cf-show-name");
+    var theme=themeOfShowName(nameEl?nameEl.textContent:"");
+    var pic=card.querySelector(":scope > img");
+    if(pic&&!card.querySelector(".cf2-show-media")){
+      var wrap=document.createElement("div");
+      wrap.className="cf2-show-media";
+      card.insertBefore(wrap,pic);wrap.appendChild(pic);
+      var decor=document.createElement("div");
+      decor.className="cf2-decor";decor.setAttribute("aria-hidden","true");
+      decor.innerHTML=themeDecor(theme,st,true);
+      wrap.appendChild(decor);
+    }
+    var desc=card.querySelector(".cf-show-desc");
+    if(desc&&theme==="ravenwood")
+      desc.textContent="Violet raven banners and lanterns over the city, the tavern dressed in court violet, and raven frames on every hero.";
+    if(desc&&theme==="sunspire")
+      desc.textContent="A golden sun over the city, the Guild Hall gilded, and sun frames with the Regalia title on every hero.";
+    if(desc&&theme==="forge")
+      desc.textContent="The forge gilded in ember gold, the crowned display blade on its stand, and the Smith-Master title over the anvil.";
+    if(desc&&theme==="supporter")
+      desc.textContent="Golden guild crest over the city, supporter banners in the hall, and "+st.name+" written into the credits.";
+    var body=card.querySelector(".cf-show-body");
+    if(body&&PRODUCTS[theme]&&!body.querySelector(".cf2-unlocks")){
+      var u=document.createElement("div");
+      u.innerHTML=unlocksHTML(PRODUCTS[theme].unlocks);
+      var eq=body.querySelector(".cf-equipped");
+      if(eq)body.insertBefore(u,eq);else body.appendChild(u);
+    }
+    card.dataset.cf2Done=sig;
+  });
+  /* Patron chronicle entry + supporter credits, sealed in the showcase. */
+  var existing=show.querySelector(".cf2-chronicle");
+  if(!st.patron&&!st.supporter){if(existing)existing.remove();return;}
+  var month=MONTH_NAMES[new Date().getMonth()];
+  var setName=MONTH_SETS[new Date().getMonth()];
+  var html=crestSVG("cf2-chron-seal",st.patron?"#16283f":"#1f4d30","#e8cf96")
+    +'<div class="cf2-chron-kicker">Chronicle of Ravenwood · '+(st.patron?"Patron Entry":"Credits")+"</div>"
+    +'<div class="cf2-chron-name">'+esc(st.name)+"</div>"
+    +(st.patron
+      ?"<p>Let it be recorded: in "+month+", <b>"+esc(st.name)+"</b> stood as Guild Patron of Ravenwood and received the <b>"+esc(setName)+"</b> — kept forever, whatever the seasons bring. The Patron Hall flies navy and gold in their honor.</p>"
+      :"<p>Let it be recorded: <b>"+esc(st.name)+"</b> raised the golden crest over Ravenwood as a Supporter of Crownfall. The hall banners fly emerald and gold in their honor.</p>")
+    +'<span class="cf2-chron-badge">'+(st.patron?"✦ Guild Patron":"✦ Supporter of Crownfall")+"</span>";
+  if(!existing){
+    existing=document.createElement("article");
+    existing.className="cf2-chronicle";
+    show.appendChild(existing);
+  }
+  if(existing.dataset.sig!==sig+month){existing.innerHTML=html;existing.dataset.sig=sig+month;}
+}
+function decorateSheet(st){
+  var heads=document.querySelectorAll("main h1,main h2,main h3");
+  for(var i=0;i<heads.length;i++){
+    var head=heads[i],text=head.textContent;
+    if(head.dataset.cf2Strip)continue;
+    var strip=null;
+    if(st.ravenwood&&/tavern/i.test(text))
+      strip={cls:"raven",icon:ravenSVG(""),title:"The Ravenwood Tavern",sub:"Dressed in court violet — raven banners, lanterns and moonlight, courtesy of your Ravenwood Court Attire."};
+    else if(st.forge&&/(blacksmith|the forge)/i.test(text))
+      strip={cls:"forge",icon:swordsSVG(""),title:"The Gilded Forge",sub:"Smith-Master of Ravenwood — ember-gold stage and the crowned display blade, courtesy of Forge Master Finery."};
+    else if((st.patron||st.supporter||st.sunspire)&&/hall/i.test(text))
+      strip=st.patron
+        ?{cls:"patron",icon:crestSVG("","#16283f","#e8cf96"),title:"The Patron Hall",sub:"Navy-and-gold banners and the Patron seal — "+st.name+", Guild Patron of Ravenwood."}
+        :st.supporter
+        ?{cls:"",icon:crestSVG("","#1f4d30","#e8cf96"),title:"The Supporter Hall",sub:"Emerald-and-gold banners under the golden crest of "+st.name+", Supporter of Crownfall."}
+        :{cls:"",icon:sunSVG(""),title:"The Gilded Hall",sub:"Sunspire gold over the Guild Hall — banners, sun and ceremony, courtesy of Sunspire Regalia."};
+    if(!strip)continue;
+    if(head.previousElementSibling&&head.previousElementSibling.classList.contains("cf2-sheet-strip")){
+      head.dataset.cf2Strip="1";continue;
+    }
+    var el=document.createElement("div");
+    el.className="cf2-sheet-strip "+strip.cls;
+    el.innerHTML=strip.icon+"<div><b>"+esc(strip.title)+"</b><span>"+esc(strip.sub)+"</span></div>";
+    head.parentNode.insertBefore(el,head);
+    head.dataset.cf2Strip="1";
+  }
+}
+function decorateChronicle(st,sig){
+  if(!st.patron&&!st.supporter)return;
+  var heads=document.querySelectorAll("main h1,main h2,main h3");
+  for(var i=0;i<heads.length;i++){
+    if(/chronicle/i.test(heads[i].textContent)&&!heads[i].closest("#cf-regalia-showcase")){
+      var host=heads[i].parentElement;
+      if(!host||host.querySelector(":scope > .cf2-chronicle"))return;
+      var month=MONTH_NAMES[new Date().getMonth()];
+      var el=document.createElement("article");
+      el.className="cf2-chronicle";el.dataset.sig=sig;
+      el.innerHTML=crestSVG("cf2-chron-seal",st.patron?"#16283f":"#1f4d30","#e8cf96")
+        +'<div class="cf2-chron-kicker">Chronicle Entry · '+month+"</div>"
+        +'<div class="cf2-chron-name">'+esc(st.name)+"</div>"
+        +(st.patron
+          ?"<p>Guild Patron of Ravenwood — the <b>"+esc(MONTH_SETS[new Date().getMonth()])+"</b> is theirs to keep forever, and the Patron Hall flies navy and gold in their honor.</p>"
+          :"<p>Supporter of Crownfall — the golden crest flies over Ravenwood in their honor.</p>")
+        +'<span class="cf2-chron-badge">'+(st.patron?"✦ Guild Patron":"✦ Supporter of Crownfall")+"</span>";
+      host.insertBefore(el,heads[i].nextSibling);
+      return;
+    }
+  }
+}
+
+/* ---------- Apply loop ---------- */
+var lastSig="";
+function apply(){
+  var st=readState(),sig=sigOf(st);
+  buildStore(st);
+  syncStore(st);
+  decorateCity(st,sig);
+  decorateHeroes(st,sig);
+  decorateForge(st,sig);
+  decorateShowcase(st,sig);
+  decorateSheet(st);
+  decorateChronicle(st,sig);
+  lastSig=sig;
+}
+var pending=false;
+function schedule(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;try{apply();}catch(e){}});
+}
+var app=document.getElementById("app");
+if(app&&window.MutationObserver)
+  new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
+if(window.MutationObserver)
+  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});
+window.addEventListener("storage",schedule);
+setInterval(function(){
+  var st=readState();
+  if(sigOf(st)!==lastSig)schedule();
+},2000);
+apply();
+})();
+</script>
+
 </body>
 </html>
